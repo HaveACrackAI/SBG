@@ -49,7 +49,7 @@ not promise automatic updates inside SketchUp. See [Updating](UPDATING.md).
 - [Support and reporting a problem](SUPPORT.md)
 - [Release notes](RELEASE_NOTES.md)
 
-The Have a Crack AI demonstration video will be linked here after publication.
+[Watch the SBG demonstration on YouTube](https://www.youtube.com/watch?v=8HVHkOlM5dA).
 
 ## Build from source
 
