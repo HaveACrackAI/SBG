@@ -68,6 +68,7 @@ module PublicReleaseSecurityTest
     recovery_module = fixture.const_get(:RecoveryFixtures)
     job = Module.new
     recovery_module.const_set(:JobInfo, job)
+    FileUtils.mkdir_p(File.join(root, 'tmp'))
     Dir.mktmpdir('sbg-public-recovery-', File.join(root, 'tmp')) do |directory|
       output = File.join(directory, 'own-company-output')
       job.define_singleton_method(:output_folder) { output }
