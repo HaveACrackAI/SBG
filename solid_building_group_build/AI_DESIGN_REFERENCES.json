@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "title": "SBG linked design references",
+  "purpose": "Retrieve a few relevant examples and study spatial relationships before developing the client design.",
+  "use": {
+    "content": "Links, factual metadata and original study questions only. No plan images, PDFs, CAD or traced geometry included.",
+    "dimensions": "Published overall building dimensions are not lot dimensions, setbacks or guaranteed minimum lot widths. Floor area is not building footprint or site area.",
+    "selection": "Match the actual brief and each dwelling programme; use the directories when no example is close. Verify facts and inspect the linked plan before applying a lesson.",
+    "climate_and_controls": "Use the actual site, orientation, jurisdiction and climate. These examples are not worldwide numeric rules.",
+    "licensing_url": "https://www.australianhousedesigns.com.au/pages/copyright-agreement",
+    "rights": "Source plans remain with their owner. Obtain appropriate permission before reproducing plans in a shared library."
+  },
+  "references": [
+    {
+      "id": "ahdg-d2001",
+      "title": "D2001 duplex design",
+      "kind": "example",
+      "url": "https://www.australianhousedesigns.com.au/products/d2001-duplex-design",
+      "tags": [
+        "duplex",
+        "single_storey",
+        "side_by_side",
+        "study",
+        "storage",
+        "open_plan"
+      ],
+      "published_facts": {
+        "total_floor_area_m2": 318.8,
+        "dwellings": [
+          {
+            "bedrooms": 2,
+            "storeys": 1
+          },
+          {
+            "bedrooms": 2,
+            "storeys": 1
+          }
+        ],
+        "overall_building_width_m": 22.81,
+        "overall_building_length_m": 16.41
+      },
+      "fact_sources": [
+        "https://www.australianhousedesigns.com.au/products/d2001-duplex-design",
+        "https://www.australianhousedesigns.com.au/collections/duplex-dual-occupancy-home-designs/dual-occupancy+duplex"
+      ],
+      "study_prompts": [
+        "Compare separate entrances and outdoor connections for each household.",
+        "Locate the studies and garage storage without treating either as required in every brief.",
+        "Check how much frontage this arrangement would need on the actual proposed lots."
+      ],
+      "reviewed_on": "2026-10-31",
+      "review_scope": "Published description and ground-floor public preview; upper-floor geometry and dimensioned plans not audited.",
+      "fit_status": "reference_only_not_a_site_fit_result"
+    },
+    {
+      "id": "ahdg-d3003",
+      "title": "D3003 duplex design",
+      "kind": "example",
+      "url": "https://www.australianhousedesigns.com.au/products/d3003-duplex-design",
+      "tags": [
+        "duplex",
+        "townhouses",
+        "two_storey",
+        "different_households",
+        "under_stair_storage",
+        "open_plan",
+        "alfresco"
+      ],
+      "published_facts": {
+        "total_floor_area_m2": 255.3,
+        "dwellings": [
+          {
+            "bedrooms": 3,
+            "storeys": 2
+          },
+          {
+            "bedrooms": 2,
+            "storeys": 2
+          }
+        ],
+        "overall_building_width_m": 10.95,
+        "overall_building_length_m": 14.29
+      },
+      "fact_sources": [
+        "https://www.australianhousedesigns.com.au/products/d3003-duplex-design",
+        "https://www.australianhousedesigns.com.au/collections/duplex-dual-occupancy-home-designs/dual-occupancy+duplex"
+      ],
+      "study_prompts": [
+        "Follow each entrance to its living space and alfresco.",
+        "Inspect the stairs beside the living areas and the under-stair stores.",
+        "Compare unequal dwelling programmes; do not duplicate one room list across both homes."
+      ],
+      "reviewed_on": "2026-10-31",
+      "review_scope": "Published description and ground-floor public preview; upper-floor geometry and dimensioned plans not audited.",
+      "fit_status": "reference_only_not_a_site_fit_result"
+    },
+    {
+      "id": "ahdg-d3006",
+      "title": "D3006 duplex design",
+      "kind": "example",
+      "url": "https://www.australianhousedesigns.com.au/products/d3006-duplex-design",
+      "tags": [
+        "dual_occupancy",
+        "mixed_storeys",
+        "different_households",
+        "courtyard",
+        "tandem_garage",
+        "linen",
+        "open_plan"
+      ],
+      "published_facts": {
+        "total_floor_area_m2": 342.1,
+        "dwellings": [
+          {
+            "bedrooms": 3,
+            "storeys": 2
+          },
+          {
+            "bedrooms": 2,
+            "storeys": 1
+          }
+        ],
+        "overall_building_width_m": 11.67,
+        "overall_building_length_m": 20.92
+      },
+      "fact_sources": [
+        "https://www.australianhousedesigns.com.au/products/d3006-duplex-design",
+        "https://www.australianhousedesigns.com.au/collections/duplex-dual-occupancy-home-designs/dual-occupancy+duplex"
+      ],
+      "study_prompts": [
+        "Compare the main home with the single-storey secondary home.",
+        "Study outdoor openings and courtyard placement without assuming they satisfy local open-space controls.",
+        "Check tandem parking and upper-floor linen against the household brief."
+      ],
+      "reviewed_on": "2026-10-31",
+      "review_scope": "Published description and ground-floor public preview; upper-floor geometry and dimensioned plans not audited.",
+      "fit_status": "reference_only_not_a_site_fit_result"
+    },
+    {
+      "id": "ahdg-m3005",
+      "title": "M3005 Modern Design",
+      "kind": "example",
+      "url": "https://www.australianhousedesigns.com.au/products/m3005-modern-design",
+      "tags": [
+        "detached",
+        "two_storey",
+        "study",
+        "void",
+        "large_home",
+        "pantry",
+        "alfresco"
+      ],
+      "published_facts": {
+        "total_floor_area_m2": 367.1,
+        "dwellings": [
+          {
+            "bedrooms": 3,
+            "storeys": 2
+          }
+        ],
+        "overall_building_width_m": null,
+        "overall_building_length_m": null
+      },
+      "fact_sources": [
+        "https://www.australianhousedesigns.com.au/products/m3005-modern-design"
+      ],
+      "study_prompts": [
+        "Study the entry/stair relationship to kitchen, dining and living.",
+        "Compare the pantry and alfresco connections with the client priorities.",
+        "Account for the large floor area and upper void; bedroom count alone does not establish a suitable footprint or budget."
+      ],
+      "reviewed_on": "2026-10-31",
+      "review_scope": "Published description and ground-floor public preview; upper-floor geometry and dimensioned plans not audited.",
+      "fit_status": "reference_only_not_a_site_fit_result"
+    },
+    {
+      "id": "ahdg-all",
+      "title": "Australian House Designs collection",
+      "kind": "directory",
+      "url": "https://www.australianhousedesigns.com.au/collections/all",
+      "tags": [
+        "browse_more",
+        "width",
+        "bedrooms",
+        "storeys",
+        "styles"
+      ],
+      "purpose": "Find more relevant examples when this small selection does not match the brief.",
+      "reviewed_on": "2026-10-31"
+    },
+    {
+      "id": "ahdg-duplex",
+      "title": "Duplex and dual occupancy collection",
+      "kind": "directory",
+      "url": "https://www.australianhousedesigns.com.au/collections/duplex-dual-occupancy-home-designs/dual-occupancy+duplex",
+      "tags": [
+        "browse_more",
+        "duplex",
+        "dual_occupancy",
+        "townhouses"
+      ],
+      "purpose": "Compare further multi-dwelling arrangements; verify each dwelling programme on its product page.",
+      "reviewed_on": "2026-10-31"
+    }
+  ]
+}

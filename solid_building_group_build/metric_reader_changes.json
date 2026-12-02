@@ -1,0 +1,17 @@
+{
+  "approved_scope": "Metric reader upgrade and shared linework extraction authorised by the owner; no live deployment yet",
+  "source_exceptions": [
+    {
+      "path": "backend/unit_plan_alignment.py",
+      "sha256_lf": "e40cab975094952d0eb012cd96b71e35cbed9c03383ceda38ecf33fdabd7bfad",
+      "reason": "Both readers use one source-corner extractor; fixed-scale matching and downstream workflow unchanged."
+    }
+  ],
+  "source_additions": [
+    {
+      "path": "backend/drawing_label_rules.py",
+      "sha256_lf": "d467237781c09c64875f64900c54cca2b0c74e2e2e14951fc7fbcc437c78d8dc",
+      "reason": "The owner authorised matching room-label and numbered heading-order corrections in both importers; downstream tools unchanged."
+    }
+  ]
+}

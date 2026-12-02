@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "generic_property_reference_not_trained",
+  "description": "Generic graphical examples, not learned wall types or a construction standard. Numeric thresholds are local advisory heuristics.",
+  "sources": [
+    "https://help.autodesk.com/cloudhelp/2025/ENU/Revit-HaveYouTried/files/GUID-1F4FD579-7C30-4BC1-8610-8FB0F5AF9D6A.htm",
+    "https://helpcenter.graphisoft.com/user-guide/77391/",
+    "https://help.sketchup.com/en/layout/styling-sketchup-linework",
+    "https://www.unsw.edu.au/estate/contractor-resources/design-documents",
+    "https://www.brisbane.qld.gov.au/building-and-planning/supporting-documents-and-online-tools/planning-guidelines/brisbane-standard-drawings"
+  ],
+  "patterns": {
+    "solid": {
+      "dash_example": [],
+      "description": "Continuous native stroke."
+    },
+    "dash": {
+      "dash_example": [
+        6,
+        3
+      ],
+      "description": "Repeated separated dashes."
+    },
+    "dot": {
+      "dash_example": [
+        0,
+        3
+      ],
+      "description": "Short or zero-length on intervals separated by gaps; actual appearance also depends on line caps."
+    },
+    "dash_dot": {
+      "dash_example": [
+        6,
+        2,
+        1,
+        2
+      ],
+      "description": "Alternating long and short on intervals."
+    },
+    "double_dash": {
+      "dash_example": [
+        6,
+        2,
+        6,
+        6
+      ],
+      "description": "Paired dashes separated by a larger gap."
+    },
+    "hairline": {
+      "linewidth_example": 0,
+      "description": "Zero-width native PDF stroke, device-dependent hairline."
+    },
+    "curve": {
+      "description": "Native path contains a curve command; no wall meaning implied."
+    },
+    "unknown": {
+      "description": "Insufficient original style information, including raster segments."
+    }
+  },
+  "advisory_thresholds": {
+    "minimum_candidate_length_points": 5,
+    "dot_on_to_gap_ratio": 0.5,
+    "short_to_long_ratio": 0.3,
+    "paired_gap_ratio": 2,
+    "thin_width_ratio": 0.5,
+    "heavy_width_ratio": 1.5
+  }
+}

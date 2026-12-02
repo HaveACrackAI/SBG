@@ -1,0 +1,580 @@
+[
+  {
+    "id": "au.fresh.0522f3a09e9d9231ce82a009",
+    "name": "Bradford SoundScreen with Comfort Touch Technology Wall Batts R2.5 1200mm x 600mm [493937]",
+    "category": "Insulation / Sarking",
+    "brand": "Bradford",
+    "country": "AU",
+    "subgroup": "",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "floor.insulation",
+      "roof.insulation",
+      "wall.insulation"
+    ],
+    "thickness": 88.0,
+    "uom": "pack",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      211,
+      185,
+      92
+    ],
+    "texture_width": "1000mm",
+    "texture_height": "281.25mm",
+    "texture_repeat_width": 1000.0,
+    "texture_repeat_height": 281.25,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "r_value": 2.5,
+    "starter_image": "au.fresh.0522f3a09e9d9231ce82a009.png"
+  },
+  {
+    "id": "au.fresh.0b0c3ed2c61de3f8fcc7961c",
+    "name": "PGH Velour Choc Tan",
+    "category": "Brickwork / Block Walls",
+    "brand": "PGH Bricks & Pavers",
+    "country": "AU",
+    "subgroup": "Bricks",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "wall.external.brick"
+    ],
+    "uom": null,
+    "asset_kind": "surface_texture",
+    "texture_width": "720mm",
+    "texture_height": "516mm",
+    "texture_repeat_width": 720,
+    "texture_repeat_height": 516,
+    "texture_repeat_units": "mm",
+    "starter_image": "au.fresh.0b0c3ed2c61de3f8fcc7961c.jpg"
+  },
+  {
+    "id": "au.fresh.19a0edc0b0ea826f8e67e1d4",
+    "name": "Bradford Gold Wall Insulation Batts R2.5 1160mm x 420mm [181430^]",
+    "category": "Insulation / Sarking",
+    "brand": "Bradford",
+    "country": "AU",
+    "subgroup": "",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "floor.insulation",
+      "roof.insulation",
+      "wall.insulation"
+    ],
+    "thickness": 90.0,
+    "uom": "pack",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      211,
+      185,
+      92
+    ],
+    "texture_width": "1000mm",
+    "texture_height": "281.25mm",
+    "texture_repeat_width": 1000.0,
+    "texture_repeat_height": 281.25,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "r_value": 2.5,
+    "starter_image": "au.fresh.19a0edc0b0ea826f8e67e1d4.png"
+  },
+  {
+    "id": "au.fresh.298958da62c8375ad42683ab",
+    "name": "Bradford Thermoseal Tile Roof and Roof Tile Plus Sarking 1500mm x 30m [15110]",
+    "category": "Insulation / Sarking",
+    "brand": "Bradford",
+    "country": "AU",
+    "subgroup": "",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "roof.membrane",
+      "wall.membrane"
+    ],
+    "thickness": null,
+    "uom": "pack",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      185,
+      185,
+      185
+    ],
+    "texture_width": "1000mm",
+    "texture_height": "281.25mm",
+    "texture_repeat_width": 1000.0,
+    "texture_repeat_height": 281.25,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "r_value": null,
+    "starter_image": "au.fresh.298958da62c8375ad42683ab.png"
+  },
+  {
+    "id": "au.fresh.3543312d359c5358eeb7c278",
+    "name": "Bradford Thermoseal ResiWrap 30m x 1350mm [108879]",
+    "category": "Insulation / Sarking",
+    "brand": "Bradford",
+    "country": "AU",
+    "subgroup": "",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "roof.membrane",
+      "wall.membrane"
+    ],
+    "thickness": null,
+    "uom": "pack",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      185,
+      185,
+      185
+    ],
+    "texture_width": "1000mm",
+    "texture_height": "281.25mm",
+    "texture_repeat_width": 1000.0,
+    "texture_repeat_height": 281.25,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "r_value": null,
+    "starter_image": "au.fresh.3543312d359c5358eeb7c278.png"
+  },
+  {
+    "id": "au.fresh.532fde9b4a3ea699c49599cf",
+    "name": "Bradford Anticon Antiglare Roofing Blanket Insulation 1.8 10m x 1200mm [17632]",
+    "category": "Insulation / Sarking",
+    "brand": "Bradford",
+    "country": "AU",
+    "subgroup": "",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "floor.insulation",
+      "roof.insulation",
+      "wall.insulation"
+    ],
+    "thickness": 80.0,
+    "uom": "pack",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      185,
+      185,
+      185
+    ],
+    "texture_width": "1000mm",
+    "texture_height": "281.25mm",
+    "texture_repeat_width": 1000.0,
+    "texture_repeat_height": 281.25,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "r_value": 1.8,
+    "starter_image": "au.fresh.532fde9b4a3ea699c49599cf.png"
+  },
+  {
+    "id": "au.fresh.5629074761aecc11c76a30e2",
+    "name": "Hyne T2 Blue framing 90 × 45 mm",
+    "category": "Framing",
+    "brand": "Hyne Timber",
+    "country": "AU",
+    "subgroup": "Timber framing",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "floor.bearers",
+      "floor.joists",
+      "roof.framing",
+      "wall.framing"
+    ],
+    "section_depth_mm": 90,
+    "section_width_mm": 45,
+    "section_thickness_mm": 45,
+    "height": 90,
+    "width": 45,
+    "thickness": 45,
+    "treatment": "T2 Blue",
+    "uom": "m",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      115,
+      151,
+      164
+    ],
+    "texture_width": "45mm",
+    "texture_height": "12.6562mm",
+    "texture_repeat_width": 45.0,
+    "texture_repeat_height": 12.65625,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "starter_image": "au.fresh.5629074761aecc11c76a30e2.png"
+  },
+  {
+    "id": "au.fresh.56a7992cbd2e8b87886daedd",
+    "name": "Concrete N25 (25 MPa)",
+    "category": "Slabs and Footings",
+    "brand": "Generic",
+    "country": "AU",
+    "subgroup": "Concrete",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "floor.concrete"
+    ],
+    "uom": "m3",
+    "asset_kind": "surface_texture",
+    "material_rgb": [
+      170,
+      170,
+      170
+    ],
+    "texture_width": "1100mm",
+    "texture_height": "550mm",
+    "texture_repeat_width": 1100,
+    "texture_repeat_height": 550,
+    "texture_repeat_units": "mm",
+    "starter_image": "au.fresh.56a7992cbd2e8b87886daedd.jpg"
+  },
+  {
+    "id": "au.fresh.59f1504bdcd965459e5484ac",
+    "name": "Bradford Core Ceiling Batts R4.1 1160mm x 580mm [478260]",
+    "category": "Insulation / Sarking",
+    "brand": "Bradford",
+    "country": "AU",
+    "subgroup": "",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "floor.insulation",
+      "roof.insulation",
+      "wall.insulation"
+    ],
+    "thickness": 195.0,
+    "uom": "pack",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      211,
+      185,
+      92
+    ],
+    "texture_width": "1000mm",
+    "texture_height": "281.25mm",
+    "texture_repeat_width": 1000.0,
+    "texture_repeat_height": 281.25,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "r_value": 4.1,
+    "starter_image": "au.fresh.59f1504bdcd965459e5484ac.png"
+  },
+  {
+    "id": "au.fresh.69e7380fd9353d7a40f2013d",
+    "name": "Austral Access Ash",
+    "category": "Brickwork / Block Walls",
+    "brand": "Austral Bricks",
+    "country": "AU",
+    "subgroup": "Bricks",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "wall.external.brick"
+    ],
+    "uom": null,
+    "asset_kind": "surface_texture",
+    "texture_width": "772.604484mm",
+    "texture_height": "505.135451mm",
+    "texture_repeat_width": 772.604484255514,
+    "texture_repeat_height": 505.1354513760416,
+    "texture_repeat_units": "mm",
+    "starter_image": "au.fresh.69e7380fd9353d7a40f2013d.jpg"
+  },
+  {
+    "id": "au.fresh.79c4b2b747e163b54e6d55da",
+    "name": "Weathertex Classic Smooth 200mm 3660 × 200 mm",
+    "category": "Cladding",
+    "brand": "Weathertex",
+    "country": "AU",
+    "subgroup": "Weathertex",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "wall.external.cladding"
+    ],
+    "width": 200.0,
+    "length": 3660.0,
+    "thickness": 9.5,
+    "uom": "sheet",
+    "asset_kind": "surface_texture",
+    "texture_width": "717.275mm",
+    "texture_height": "354mm",
+    "texture_repeat_width": 717.2751091703057,
+    "texture_repeat_height": 354,
+    "texture_repeat_units": "mm",
+    "starter_image": "au.fresh.79c4b2b747e163b54e6d55da.png"
+  },
+  {
+    "id": "au.fresh.9baf1a010c34e199ad896c34",
+    "name": "Hyne T3 Green H3 framing 70 × 35 mm",
+    "category": "Framing",
+    "brand": "Hyne Timber",
+    "country": "AU",
+    "subgroup": "Timber framing",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "floor.bearers",
+      "floor.joists",
+      "roof.framing",
+      "wall.framing"
+    ],
+    "section_depth_mm": 70,
+    "section_width_mm": 35,
+    "section_thickness_mm": 35,
+    "height": 70,
+    "width": 35,
+    "thickness": 35,
+    "treatment": "T3 Green H3",
+    "uom": "m",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      142,
+      166,
+      118
+    ],
+    "texture_width": "35mm",
+    "texture_height": "9.84375mm",
+    "texture_repeat_width": 35.0,
+    "texture_repeat_height": 9.84375,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "starter_image": "au.fresh.9baf1a010c34e199ad896c34.png"
+  },
+  {
+    "id": "au.fresh.a4fead6b0dd7b0f1a1e13f92",
+    "name": "Bradford Enviroseal CW Wall Wrap 50m x 1500mm [134863]",
+    "category": "Insulation / Sarking",
+    "brand": "Bradford",
+    "country": "AU",
+    "subgroup": "",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "roof.membrane",
+      "wall.membrane"
+    ],
+    "thickness": null,
+    "uom": "pack",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      185,
+      185,
+      185
+    ],
+    "texture_width": "1000mm",
+    "texture_height": "281.25mm",
+    "texture_repeat_width": 1000.0,
+    "texture_repeat_height": 281.25,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "r_value": null,
+    "starter_image": "au.fresh.a4fead6b0dd7b0f1a1e13f92.png"
+  },
+  {
+    "id": "au.fresh.bb84950272e2f0b4b1715508",
+    "name": "StyroPod 1090 × 1090 × 300 mm",
+    "category": "Slabs and Footings",
+    "brand": "Foamex",
+    "country": "AU",
+    "subgroup": "Waffle pods",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "floor.pods"
+    ],
+    "height": 300.0,
+    "width": 1090.0,
+    "length": 1090.0,
+    "uom": "each",
+    "asset_kind": "solid_colour",
+    "material_rgb": [
+      245,
+      245,
+      245
+    ],
+    "starter_image": "au.fresh.bb84950272e2f0b4b1715508.png"
+  },
+  {
+    "id": "au.fresh.c1f1e9a34634380ec0895e77",
+    "name": "Bradford Thermoseal Wall Wrap 30m x 1350mm [40483]",
+    "category": "Insulation / Sarking",
+    "brand": "Bradford",
+    "country": "AU",
+    "subgroup": "",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "roof.membrane",
+      "wall.membrane"
+    ],
+    "thickness": null,
+    "uom": "pack",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      185,
+      185,
+      185
+    ],
+    "texture_width": "1000mm",
+    "texture_height": "281.25mm",
+    "texture_repeat_width": 1000.0,
+    "texture_repeat_height": 281.25,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "r_value": null,
+    "starter_image": "au.fresh.c1f1e9a34634380ec0895e77.png"
+  },
+  {
+    "id": "au.fresh.c301098f11c8df6a594f6aa1",
+    "name": "Bradford Enviroseal Aero Wall Wrap 1350mm x 30m [488644]",
+    "category": "Insulation / Sarking",
+    "brand": "Bradford",
+    "country": "AU",
+    "subgroup": "",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "roof.membrane",
+      "wall.membrane"
+    ],
+    "thickness": null,
+    "uom": "pack",
+    "asset_kind": "identification_texture",
+    "material_rgb": [
+      185,
+      185,
+      185
+    ],
+    "texture_width": "1000mm",
+    "texture_height": "281.25mm",
+    "texture_repeat_width": 1000.0,
+    "texture_repeat_height": 281.25,
+    "texture_repeat_units": "mm",
+    "representation": "New labelled technical swatch, matching the established identification-material convention.",
+    "r_value": null,
+    "starter_image": "au.fresh.c301098f11c8df6a594f6aa1.png"
+  },
+  {
+    "id": "au.fresh.e2f6613d91416cfeeff3e6ef",
+    "name": "Hardie Flex Sheet 2400 × 900 × 4.5 mm",
+    "category": "Sheet Linings",
+    "brand": "James Hardie",
+    "country": "AU",
+    "subgroup": "Exterior fibre cement substrates",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "wall.external.substrate",
+      "wall.internal.lining",
+      "ceiling.lining"
+    ],
+    "width": 900.0,
+    "length": 2400.0,
+    "thickness": 4.5,
+    "uom": "sheet",
+    "asset_kind": "solid_colour",
+    "material_rgb": [
+      210,
+      210,
+      210
+    ],
+    "texture_width": "1000mm",
+    "texture_height": "1000mm",
+    "texture_repeat_width": 1000,
+    "texture_repeat_height": 1000,
+    "texture_repeat_units": "mm",
+    "representation": "Plain unnumbered lining material; thickness remains in the item dimensions.",
+    "starter_image": "au.fresh.e2f6613d91416cfeeff3e6ef.png"
+  },
+  {
+    "id": "au.lysaght.3ebc3df26d10b1e28d98eca6",
+    "name": "LYSAGHT Novaline fascia",
+    "category": "Roofing",
+    "brand": "LYSAGHT",
+    "country": "AU",
+    "subgroup": "Fascia",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "roof.fascia"
+    ],
+    "height": 185.0,
+    "width": 36.5,
+    "uom": "m",
+    "asset_kind": "solid_colour",
+    "material_rgb": [
+      190,
+      190,
+      190
+    ],
+    "starter_image": "au.lysaght.3ebc3df26d10b1e28d98eca6.png"
+  },
+  {
+    "id": "au.lysaght.3ee5b298f60c81c4527a4852",
+    "name": "LYSAGHT Quad SquareBead gutter",
+    "category": "Roofing",
+    "brand": "LYSAGHT",
+    "country": "AU",
+    "subgroup": "Gutters",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "roof.gutter",
+      "roof.metal"
+    ],
+    "height": 100.0,
+    "width": 127.5,
+    "uom": "m",
+    "asset_kind": "solid_colour",
+    "material_rgb": [
+      190,
+      190,
+      190
+    ],
+    "starter_image": "au.lysaght.3ee5b298f60c81c4527a4852.png"
+  },
+  {
+    "id": "au.lysaght.558aa09ab125de5de1e2478f",
+    "name": "LYSAGHT CUSTOM ORB 0.42 mm",
+    "category": "Roofing",
+    "brand": "LYSAGHT",
+    "country": "AU",
+    "subgroup": "Metal Sheeting",
+    "dimension_units": "mm",
+    "currency": "AUD",
+    "sbg_targets": [
+      "roof.covering",
+      "roof.metal",
+      "wall.external.cladding"
+    ],
+    "thickness": 0.42,
+    "uom": "m2",
+    "asset_kind": "surface_texture",
+    "texture_width": "998.535mm",
+    "texture_height": "1000mm",
+    "texture_repeat_width": 998.53515625,
+    "texture_repeat_height": 1000,
+    "texture_repeat_units": "mm",
+    "starter_image": "au.lysaght.558aa09ab125de5de1e2478f.jpg"
+  },
+  {
+    "id": "sbg.material.plasterboard.standard",
+    "name": "Compatibility entry excluded from trial",
+    "category": "",
+    "sbg_targets": [
+      "wall.internal.lining",
+      "ceiling.lining"
+    ],
+    "country": "AU",
+    "thickness_mm": 10
+  }
+]

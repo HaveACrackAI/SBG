@@ -1,0 +1,123 @@
+{
+  "categories": {
+    "Flashings": {
+      "placement": "Free",
+      "profile": "Roof covering",
+      "scenes": []
+    },
+    "Bathtubs": {
+      "placement": "Selected level",
+      "profile": "Scene choices",
+      "scenes": [
+        "presentation_both",
+        "presentation_ground",
+        "presentation_level_1",
+        "plan",
+        "elevation",
+        "section"
+      ]
+    },
+    "Kitchen": {
+      "placement": "Selected level",
+      "profile": "Scene choices",
+      "scenes": [
+        "presentation_both",
+        "presentation_ground",
+        "presentation_level_1",
+        "plan",
+        "elevation",
+        "section"
+      ]
+    },
+    "Laundries": {
+      "placement": "Selected level",
+      "profile": "Scene choices",
+      "scenes": [
+        "presentation_both",
+        "presentation_ground",
+        "presentation_level_1",
+        "plan",
+        "elevation",
+        "section"
+      ]
+    },
+    "Pantries": {
+      "placement": "Selected level",
+      "profile": "Scene choices",
+      "scenes": [
+        "presentation_both",
+        "presentation_ground",
+        "presentation_level_1",
+        "plan",
+        "elevation",
+        "section"
+      ]
+    },
+    "Robes": {
+      "placement": "Selected level",
+      "profile": "Scene choices",
+      "scenes": [
+        "presentation_both",
+        "presentation_ground",
+        "presentation_level_1",
+        "plan",
+        "elevation",
+        "section"
+      ]
+    },
+    "Showers": {
+      "placement": "Selected level",
+      "profile": "Scene choices",
+      "scenes": [
+        "presentation_both",
+        "presentation_ground",
+        "presentation_level_1",
+        "plan",
+        "elevation",
+        "section"
+      ]
+    },
+    "Toilets": {
+      "placement": "Selected level",
+      "profile": "Scene choices",
+      "scenes": [
+        "presentation_both",
+        "presentation_ground",
+        "presentation_level_1",
+        "plan",
+        "elevation",
+        "section"
+      ]
+    },
+    "Vanities": {
+      "placement": "Selected level",
+      "profile": "Scene choices",
+      "scenes": [
+        "presentation_both",
+        "presentation_ground",
+        "presentation_level_1",
+        "plan",
+        "elevation",
+        "section"
+      ]
+    },
+    "Landscaping": {
+      "placement": "Terrain",
+      "profile": "Scene choices",
+      "scenes": [
+        "presentation_both",
+        "landscape_plan"
+      ]
+    },
+    "Fencing": {
+      "placement": "Terrain",
+      "profile": "Scene choices",
+      "scenes": [
+        "presentation_both",
+        "landscape_plan",
+        "site_plan"
+      ]
+    }
+  },
+  "items": {}
+}

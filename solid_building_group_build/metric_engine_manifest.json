@@ -1,0 +1,78 @@
+{
+  "source_commit": "489148d09d992571ef2e3bac0939c75572568f17",
+  "files": [
+    {
+      "path": "backend/AI_PACKET_COMPLETION.md",
+      "sha256_lf": "3852cee7fcb0efd5358701748b7ab8a85dddeb5bb2ab8cc716c03763d1037da5"
+    },
+    {
+      "path": "backend/ai_packet_completion.py",
+      "sha256_lf": "4937c7677fd9f34f304b7d1ab6e72c45a3b2031e0817fa870dd122326122a726"
+    },
+    {
+      "path": "backend/ai_packet_geometry.py",
+      "sha256_lf": "cb93d126a1c786705b830268158d40c2c05ea0fea575f0556c8a9096ed2a51c1"
+    },
+    {
+      "path": "backend/ai_packet_review.py",
+      "sha256_lf": "d158099f251d8eeee7a01404018c9526d4b73cd0277746b834d3293f031d13eb"
+    },
+    {
+      "path": "backend/ai_packet_runner.py",
+      "sha256_lf": "27f3161ced6a696d952dd6a8b1e75e4e2830b020304e6fbaa8eb41038b14759b"
+    },
+    {
+      "path": "backend/drawing_packet_builder.py",
+      "sha256_lf": "eb342d250b10f5a7fe662b529290f5d90248c8fb15ed3ed9f02f63690b489226"
+    },
+    {
+      "path": "backend/external_footprint.py",
+      "sha256_lf": "fc599a44247987a0cface14f8a649e39605ece8690bbc7fcea27f8d3eca25dfa"
+    },
+    {
+      "path": "backend/ocr_pdf_pages.py",
+      "sha256_lf": "97bdc9d08ecc7dc845cdec8f0cb8a5f6eed6f7e40111fa0ce74e247ecaa71ab0"
+    },
+    {
+      "path": "backend/packet_handoff.py",
+      "sha256_lf": "b787c02a33587bda5d37093a9c17700ab972f6642f6a09788bdf6c22287d99bd"
+    },
+    {
+      "path": "backend/pdf_page_renderer.py",
+      "sha256_lf": "e3948bdf205b7c0ab2de766bc380062d26d030f88a50ec59c70c71a6250dc1e1"
+    },
+    {
+      "path": "backend/plan_region_editor.py",
+      "sha256_lf": "f9bf72119e9acd2ec8a65c14ba30e4503ede1580f6b5e7ad4d5d5deab0b3d7df"
+    },
+    {
+      "path": "backend/raster_survey_vectors.py",
+      "sha256_lf": "42ff73b4cbf4e289de9e232bd857b4a5052040367c0b4f0542e25fbd5f42b718"
+    },
+    {
+      "path": "backend/single_dwelling_registration.py",
+      "sha256_lf": "33bd8cadbea15daf02dabb03c7e64b9b50c5cf7687291d580f265e780aff6527"
+    },
+    {
+      "path": "backend/site_registration_builder.py",
+      "sha256_lf": "3111f059a3600844fe8a803cad4e041c2c4051b6b9c2dd2e52f6c4ff769d9268"
+    },
+    {
+      "path": "backend/survey_overlay_vectors.py",
+      "sha256_lf": "935250e3af43584bdfc5cac91ecc287d21cc55314350d313f3cf260ab9ce6226"
+    },
+    {
+      "path": "backend/survey_terrain_extractor.py",
+      "sha256_lf": "7a168faf5c35f14812abe3d1bd6ca7a968d7224c0b320e35d67ca51cd04c2165"
+    },
+    {
+      "path": "backend/unit_plan_alignment.py",
+      "sha256_lf": "10cfb2b9fd98de706690e96a446ead76a39d79c6bef19cc3f5a6674da73b02ee"
+    },
+    {
+      "path": "backend/unit_site_placement.py",
+      "sha256_lf": "fefe59ef8add59306f0cbe4547047c28b94a872aec77b2c32eb0c9d760770cbe"
+    }
+  ],
+  "metric_adapter_sha256_lf_before_namespace_change": "1491cd34ec1240bc0267a89706f2b77a0be9accfd9282920fad6f4aff7093975"
+}

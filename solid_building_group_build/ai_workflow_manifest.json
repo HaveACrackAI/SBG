@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "guide_revision": 29,
+  "stages": [
+    {
+      "id": "route",
+      "title": "Route and recover",
+      "objective": "Verify the active project, route and saved state before any design work.",
+      "allowed_actions": ["inspect_model", "read_project"],
+      "required_evidence": ["project_verified", "route"],
+      "approval_required": false
+    },
+    {
+      "id": "brief",
+      "title": "Client brief",
+      "objective": "Record the client programme, priorities, constraints and unresolved decisions.",
+      "allowed_actions": ["inspect_model", "read_project", "record_brief"],
+      "required_evidence": ["client_brief"],
+      "approval_required": false
+    },
+    {
+      "id": "site",
+      "title": "Site and source evidence",
+      "objective": "Review drawings and site evidence, or record client-approved assumptions to continue a provisional concept.",
+      "allowed_actions": ["inspect_model", "project_setup", "survey_import", "terrain_generate"],
+      "provisional_actions": ["ai_collaboration"],
+      "provisional_requirements": ["explicit_client_authorisation", "recorded_site_assumptions"],
+      "required_evidence": ["site_evidence_status", "site_approval"],
+      "approval_required": false
+    },
+    {
+      "id": "concept",
+      "title": "Concept design",
+      "objective": "Agree on exterior direction and sketch circulation and stairs, then review the editable design and site relationships in AI Collaboration.",
+      "allowed_actions": ["inspect_model", "ai_collaboration"],
+      "required_evidence": ["concept_saved", "all_floors_reviewed", "site_relationships_reviewed"],
+      "approval_required": true
+    },
+    {
+      "id": "construction_plan",
+      "title": "Construction plan",
+      "objective": "Map the accepted concept to a complete SBG build sequence.",
+      "allowed_actions": ["inspect_model", "inspect_library", "inspect_capabilities", "record_build_sequence"],
+      "required_evidence": ["build_sequence", "garage_slab_level_decision", "external_slab_level_decisions", "ground_slab_schedule", "terrain_stamp_decision"],
+      "approval_required": false
+    },
+    {
+      "id": "preflight",
+      "title": "SBG tool preflight",
+      "objective": "Verify every required complete server action and resolve routine technical coordination before geometry, including pre-floor level updates through Project Setup.",
+      "allowed_actions": ["inspect_model", "inspect_library", "inspect_capabilities", "project_setup"],
+      "required_evidence": ["supported_actions", "technical_coordination_resolved"],
+      "approval_required": false
+    },
+    {
+      "id": "construction",
+      "title": "Staged construction",
+      "objective": "Build the accepted design in dependency order and verify each assembly.",
+      "allowed_actions": ["inspect_model", "floor", "terrain_stamp", "wall", "opening", "stair", "zone", "fitout", "landscaping"],
+      "required_evidence": ["groundwork_checks", "wall_and_opening_checks", "construction_checks"],
+      "approval_required": false
+    },
+    {
+      "id": "roof",
+      "title": "Roof design and construction",
+      "objective": "Approve a buildable roof plan, then create and fully verify the roof assembly.",
+      "allowed_actions": ["inspect_model", "inspect_library", "compound_roof"],
+      "required_evidence": ["roof_plan", "roof_checks"],
+      "approval_required": true
+    },
+    {
+      "id": "external_works",
+      "title": "Outside work and whole-model review",
+      "objective": "Complete driveway, paths, fencing and landscaping using the guide and current tool rules; resolve final client refinements and obtain whole-model acceptance before offering realistic views.",
+      "allowed_actions": ["inspect_model", "inspect_library", "landscaping", "opening", "save_model"],
+      "required_evidence": ["driveway_checks", "path_checks", "fencing_checks", "landscaping_checks", "finish_and_colour_confirmation", "external_opening_trim_checks", "whole_model_review", "final_refinements_resolved"],
+      "approval_required": true
+    },
+    {
+      "id": "client_preview",
+      "title": "Optional photorealistic client preview",
+      "objective": "Offer one or two realistic views after the complete model and landscaping pass.",
+      "allowed_actions": ["inspect_model", "photorealistic_preview"],
+      "required_evidence": ["preview_decision", "preview_scene_decision"],
+      "approval_required": false
+    },
+    {
+      "id": "final_scenes",
+      "title": "Final scenes and handoff",
+      "objective": "Generate and verify the standard SBG scenes, then stop before Architecturals.",
+      "allowed_actions": ["inspect_model", "scene_generation", "save_model"],
+      "required_evidence": ["standard_scenes_verified", "scene_inventory", "model_saved"],
+      "approval_required": true
+    }
+  ]
+}

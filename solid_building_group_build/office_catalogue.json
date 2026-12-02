@@ -1,0 +1,24 @@
+{
+  "region": "Australia / New South Wales",
+  "units": "mm",
+  "walls": {
+    "Brick veneer - SBG standard": {
+      "thickness": 260,
+      "external_finish": "Face brick",
+      "structural": "90x45 timber frame",
+      "lining": "10mm plasterboard"
+    }
+  },
+  "openings": {
+    "Brick window - SBG standard": {
+      "sill": true,
+      "sill_projection": 50,
+      "external_trim": 0
+    },
+    "Cladding window - SBG standard": {
+      "sill": false,
+      "sill_projection": 0,
+      "external_trim": 70
+    }
+  }
+}

@@ -1,0 +1,6 @@
+*.rbz
+*.sqlite3
+__pycache__/
+/starter-library/assets/
+/solid_building_group_build/company_defaults.json
+/solid_building_group_build/icons/company-report-logo.png

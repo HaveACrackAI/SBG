@@ -1,0 +1,362 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>SBG Project Setup</title>
+  <style>
+    :root{font-family:"Segoe UI",sans-serif;color:#263746;background:#eef3f6}
+    *{box-sizing:border-box}body{margin:0}.shell{display:grid;grid-template-rows:auto auto auto 1fr auto;min-height:100vh}
+    header{padding:16px 20px;background:#0873a5;color:white}header h1{margin:0;font-size:22px}header p{margin:5px 0 0;color:#d9eff8}
+    .header-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.software-version{font-size:12px;color:#d9eff8;white-space:nowrap;font-weight:400}
+    nav{display:flex;gap:4px;padding:8px 14px;background:white;border-bottom:1px solid #cbd7dd;position:sticky;top:0;z-index:3}
+    nav button{border:0;background:transparent;padding:9px 14px;color:#3e5967;cursor:pointer;border-radius:5px}nav button.active{background:#e1f1f8;color:#075e88;font-weight:600}
+    main{padding:18px;overflow:auto}.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid #cbd7dd;border-radius:7px;padding:16px;margin-bottom:14px}
+    h2{margin:0 0 12px;color:#0873a5;font-size:19px}h3{margin:0 0 10px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:12px}.wide{grid-column:1/-1}
+    label{display:block;color:#435965;font-size:12px;font-weight:600}input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid #aebdc5;border-radius:4px;background:white;color:#263746;font:14px inherit}
+    textarea{min-height:70px;resize:vertical}button.action{padding:9px 13px;border:1px solid #7eaabc;border-radius:5px;background:#e4f2f8;color:#17495f;cursor:pointer}button.primary{background:#0873a5;color:white;border-color:#0873a5}button.danger{background:#fff4f2;border-color:#d3a29c;color:#8c3027}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.row-card{padding:12px;border:1px solid #d4dee3;border-radius:6px;margin:8px 0;background:#fafcfd}.row-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+    .check{display:flex;align-items:center;gap:7px;font-weight:500}.check input{width:auto;margin:0}.muted{color:#657782;font-size:12px}.path{word-break:break-all;color:#66757d;font-size:11px;margin-top:6px}
+    footer{display:flex;align-items:center;gap:12px;padding:11px 18px;background:white;border-top:1px solid #cbd7dd;position:sticky;bottom:0}.status{font-size:12px;color:#507080}.status.error{color:#a12f27}
+    .notice{padding:11px;border-left:4px solid #f0ad38;background:#fff8e8;margin-bottom:14px}.logo{max-width:260px;max-height:100px;background:white;border:1px solid #d4dee3;padding:8px}
+    .packet-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.packet-action{padding:15px;text-align:left}.packet-action strong{display:block;font-size:15px}.packet-action span{display:block;font-size:12px;margin-top:4px;opacity:.85}
+    .packet-summary{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:8px;margin:12px 0}.metric{border:1px solid #d4dee3;border-radius:5px;padding:9px;background:#f8fbfc}.metric strong{display:block;font-size:18px}.metric.good{border-color:#75ae86;background:#f0faf3}.metric.bad{border-color:#d5a39e;background:#fff5f3}.drawing-layout{display:grid;grid-template-columns:180px 1fr;gap:12px}.thumb{width:100%;max-height:220px;object-fit:contain;background:white;border:1px solid #d4dee3}.gate{padding:10px;border-radius:5px;margin-top:10px}.gate.good{background:#edf8f0;color:#28623a}.gate.bad{background:#fff1ef;color:#8c3027}
+    .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.badge{display:inline-block;background:#e4f4e8;color:#27663a;border:1px solid #a9d7b4;border-radius:12px;padding:3px 9px;font-size:11px}.badge.missing{background:#ffe7e7;color:#9b2424;border-color:#efb1b1}.packet-fields{padding:9px;background:#f5f9fb;border-radius:5px;font-size:12px}.role-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:11px}.role-box{background:#fff;border:1px solid #dbe8ee;border-radius:5px;padding:7px;min-height:126px}.role-box img{display:block;width:100%;height:78px;object-fit:contain;background:#edf2f4}.role-box strong,.role-box span{display:block;font-size:11px;margin-top:4px}.role-box button{padding:5px 8px;margin-top:6px;font-size:11px}.schedule-box table{width:100%;font-size:10px;border-collapse:collapse;margin-top:5px}.schedule-box td{border-bottom:1px solid #e3eaed;padding:2px}.page-picker{display:none;background:#fff;border:1px solid #b8dbea;border-radius:5px;padding:9px;margin-top:10px}.page-picker.open{display:block}.picker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px}.picker-page{border:2px solid transparent;border-radius:4px;padding:4px;cursor:pointer;background:#f5f7f8}.picker-page.selected{border-color:#f47c20;background:#fff4eb}.picker-page img{width:100%;height:72px;object-fit:contain;background:#e8edef}.picker-page span{display:block;font-size:10px}
+    @media(max-width:690px){.grid{grid-template-columns:1fr}nav{overflow-x:auto}}
+    .activity{display:flex;align-items:center;gap:12px;padding:7px 20px;background:#f3faf5;color:#285c3c;font-size:12px}.activity[hidden]{display:none}.activity-track{height:3px;flex:1;overflow:hidden;background:#d7eadc;border-radius:3px}.activity-track span{display:block;width:28%;height:100%;background:#32a760;border-radius:3px;animation:activity-slide 1.4s ease-in-out infinite}@keyframes activity-slide{from{transform:translateX(-110%)}to{transform:translateX(470%)}}@media(prefers-reduced-motion:reduce){.activity-track span{animation:none;width:100%;opacity:.65}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header><div class="header-title"><h1>SBG Project Setup</h1><span id="softwareVersion" class="software-version" title="Loaded SBG software version" hidden></span></div><p>Review first. Construction geometry is created only through the existing SBG tools.</p></header>
+  <nav id="tabs">
+    <button data-tab="project" class="active">Project</button>
+    <button data-tab="drawings">Drawings</button>
+    <button data-tab="levels">Levels & Trace Views</button>
+    <button data-tab="company">Company / Defaults</button>
+    <button data-tab="site">Site Notes</button>
+    <button data-tab="library">Project Library</button>
+    <button data-tab="materials">Material Summary</button>
+  </nav>
+  <div id="activity" class="activity" hidden aria-live="polite"><span id="activityLabel"></span><div class="activity-track" role="progressbar" aria-label="Project operation in progress"><span></span></div></div>
+  <main>
+    <section id="project" class="panel active">
+      <div class="card"><h2>Project information</h2><div class="grid" id="projectFields"></div></div>
+      <div class="card">
+        <h2>Start AI design</h2>
+        <p class="muted">Connect your AI app to the SketchUp server and start the server, then copy this message into your AI chat.</p>
+        <label for="aiDesignStarter">Starter message</label>
+        <textarea id="aiDesignStarter" readonly rows="5">My SketchUp server is connected. Use the SBG design guide in SketchUp. First, use the connected server's Ruby evaluation to read the installed guide as UTF-8:
+File.read(File.join(SolidBuildingGroupBuild::ROOT, 'solid_building_group_build', 'AI_DESIGN_GUIDE.md'), encoding: 'UTF-8')
+Read the complete guide before acting. Use the SBG AI Workflow Controller for this project. Inspect the active model and saved workflow first. Resume an existing active workflow from its saved position without resetting approvals or repeating answered questions. For a new design with no active workflow, start the controller and ask what I want to design. If the previous workflow is complete, preserve it and clarify the new work before starting another workflow.
+Use the connected SketchUp server rather than mouse control and follow the guide's supported tools and protected-scene rules. Keep internal workflow checks behind the scenes, continue authorised work, and ask only for genuine design choices or missing information. If the connection or complete guide is unavailable, explain that before continuing.</textarea>
+        <div class="toolbar" style="margin-top:10px;margin-bottom:0"><button type="button" class="action" onclick="copyAiDesignStarter()">Copy starter message</button><span id="aiDesignCopyStatus" class="status" role="status" aria-live="polite"></span></div>
+      </div>
+    </section>
+    <section id="drawings" class="panel">
+      <div class="card"><label>Drawing method<select id="drawingMethod" data-section="project" data-key="drawing_method"><option value="" disabled>Choose how to start…</option><option value="plans">Trace imported floor plans</option><option value="free_draw">Free Draw — start without floor plans</option></select></label><p class="muted">A survey can be imported with either method.</p></div>
+      <div class="card"><label>Drawing import type<select id="dwellingMode" data-section="project" data-key="dwelling_mode"><option value="" disabled>Select drawing type…</option><option value="single">Single dwelling</option><option value="multi">Multiple dwellings</option></select></label></div>
+      <div class="notice" id="drawingNotice">Import the complete packages once. SBG reads the sheets, project details, levels and schedules, then waits for your review before creating trace views.</div>
+      <div class="card"><h2>Drawing packet</h2><div class="packet-actions"><button class="action primary packet-action" onclick="importArchitecturals()"><strong>Import architectural package</strong><span>Read the package once and place the required sheets below</span></button><button class="action primary packet-action" onclick="importSurvey()"><strong>Import separate survey</strong><span>Add boundaries, contours and terrain levels</span></button></div><div id="drawingStatus" class="status"></div><div id="packetSummary"></div><div id="pagePicker" class="page-picker"></div></div>
+    </section>
+    <section id="levels" class="panel">
+      <div class="notice">Trace views are created only for confirmed levels. This does not generate walls, slabs or openings.</div>
+      <div class="card"><div class="row-head"><h2>Levels</h2><button class="action" onclick="addLevel()">Add level</button></div><div id="levelRows"></div></div>
+      <div class="card" id="freeDrawUnitsCard" hidden><div class="row-head"><h2>Dwellings</h2><button class="action" onclick="addFreeDrawUnit()">Add dwelling</button></div><p class="muted">Name each dwelling. Choose the active dwelling in its Trace view before drawing.</p><div id="freeDrawUnitRows"></div></div>
+      <div class="card" id="unitPlansCard" hidden><h2>Unit plan areas</h2><p class="muted">Review each crop and the floor heights, then trace each unit perimeter once. Confirm its unit and floor on Enter. Review the calculated site overlays before creating Trace views.</p><div id="unitPlanRows"></div></div>
+      <div class="card" id="packetAICard"><h2>AI-assisted packet review</h2><p class="muted">Start your SketchUp MCP server and sign in to Codex. This starts a separate AI review using your signed-in account. Import both packages first. Model: GPT-6.1. Repairs use the existing packet and relevant imported drawings.</p><button class="action" onclick="sketchup.aiAssistPackets(payload())" id="runAI">Run AI-assisted review</button><div id="aiStatus" class="status"></div><pre id="aiReview" style="white-space:pre-wrap"></pre><button id="applyAI" class="action" hidden onclick="sketchup.applyAIPackets(payload())">Use candidate packet for review</button></div>
+      <div class="card"><h2>Trace setup</h2><div id="intakeGate"></div><div class="toolbar"><button id="alignBeforeTrace" class="action primary" hidden onclick="sketchup.prepareSingleAlignment(payload())">Align building to site plan</button><button id="createTraceButton" class="action primary" onclick="createTraceViews()">Create or update trace views</button><button class="action" onclick="sketchup.traceUnitPerimeter(payload())">Trace another unit perimeter</button><button class="action" onclick="showElevations()">Show imported elevations</button></div><div id="traceStatus" class="status"></div></div>
+    </section>
+    <section id="library" class="panel"><iframe id="projectLibraryFrame" title="Project Library" src="project_library.html" style="display:block;width:100%;height:740px;border:0"></iframe></section>
+    <section id="company" class="panel">
+      <div class="card"><h2>Company information</h2><img id="logo" class="logo" alt="Company logo"><div class="toolbar"><button class="action" onclick="sketchup.pickLogo()">Choose logo</button></div><div class="grid" id="companyFields"></div><label class="check wide"><input type="checkbox" id="defaults">Also use these company settings and the drawing folder for new projects</label><p class="muted">Client, address, drawings, levels and site information never carry into another job.</p></div>
+      <div class="card"><h2>Project drawing files</h2><div class="grid" id="projectStorageFields"></div><button class="action" onclick="sketchup.pickProjectSaveLocation()">Choose drawing folder</button><p class="muted">This is where Project Setup first saves the SketchUp model (.skp). SketchUp keeps automatic backups (.skb) beside the model.</p></div>
+      <div class="card"><h2>Company defaults</h2><div class="grid" id="defaultFields"></div><div class="toolbar"><button class="action" onclick="sketchup.pickOutputFolder()">Choose SBG output folder</button><button class="action primary" onclick="sketchup.saveCompanyDefaults(payload())">Save company / defaults</button></div><p class="muted">Country and measurements apply to new projects. SBG tools use the output folder for drawing handoffs, AI review request and result files, and Project Updater recovery copies.</p><div id="defaultsStatus" class="status"></div></div>
+    </section>
+    <section id="site" class="panel">
+      <div class="card"><h2>Optional site information</h2><p class="muted">Blank means not confirmed. Record the source or report reference beside every value.</p><div class="grid" id="siteFields"></div></div>
+    </section>
+    <section id="materials" class="panel">
+      <div class="card">
+        <h2>Material Summary</h2>
+        <p class="muted">Materials and components in this model, including construction hidden by the current scene. Refresh after model edits.</p>
+        <div class="toolbar">
+          <button type="button" class="action" id="materialRefresh">Refresh from model</button>
+          <button type="button" class="action" id="materialCopy">Copy table</button>
+          <button type="button" class="action" id="materialData">Copy material data</button>
+        </div>
+        <div class="grid">
+          <label>Material family<select id="materialCategory"><option value="">All materials</option></select></label>
+          <label>Find material<input id="materialSearch" type="search" placeholder="Framing, plasterboard or product"></label>
+        </div>
+        <p id="materialStatus" class="status" role="status">Open this tab to read the model.</p>
+        <p id="materialTotals" class="muted"></p>
+        <p class="muted">Expand a product to see its dimensions and locations. Quantities describe the model, without purchasing allowances. Unavailable quantities or prices are not zero.</p>
+        <div style="overflow:auto;max-height:65vh"><table id="materialTable" style="border-collapse:collapse;width:100%;font-size:12px;text-align:left"><thead></thead><tbody></tbody></table></div>
+        <p id="materialWarnings" class="notice" hidden></p>
+      </div>
+    </section>
+  </main>
+  <footer><button class="action primary" onclick="saveProject()">Save project setup</button><span id="saveStatus" class="status"></span></footer>
+</div>
+<script src="measurement_units.js"></script>
+<script>
+  async function copyAiDesignStarter(){
+    const field=document.getElementById('aiDesignStarter'),status=document.getElementById('aiDesignCopyStatus'),previous=document.activeElement;
+    status.textContent='';
+    try{
+      try{await navigator.clipboard.writeText(field.value)}
+      catch(error){field.focus();field.select();if(!document.execCommand('copy'))throw error}
+      status.textContent='Copied — paste into your AI chat.';
+      if(previous&&previous.focus)previous.focus();
+    }catch(error){field.focus();field.select();status.textContent='Select and copy the starter message above.'}
+  }
+  let state={company:{},project:{},site:{},drawings:[],levels:[],drawing_packets:{architectural:null,survey:null}};
+  let options={stages:[],presets:[],drawingTypes:[]};
+  let busyTarget=null;
+  let architecturalImportPending=false;
+  let packetPreviewRevision=Date.now(),packetPreviewPaths=new Set();
+  window.setBusy=(target,label)=>{busyTarget=target;document.getElementById('activityLabel').textContent=label;document.getElementById('activity').hidden=false;document.querySelector('main').inert=true;document.querySelector('footer').inert=true;document.body.setAttribute('aria-busy','true')};
+  window.finishBusy=target=>{if(target==='drawingStatus')architecturalImportPending=false;if(target!==busyTarget)return;busyTarget=null;document.getElementById('activity').hidden=true;document.querySelector('main').inert=false;document.querySelector('footer').inert=false;document.body.setAttribute('aria-busy','false')};
+  // Canonical state is untouched until the user edits a measurement.
+  const ProjectMeasurement={
+    imperial:()=>state.project.measurement_system==='imperial',
+    parseLength:text=>SBGMeasurementUnits.parseLength(text,state.project.measurement_system||'metric'),
+    parseArea:text=>SBGMeasurementUnits.parseArea(text,state.project.measurement_system||'metric'),
+    inputLength:value=>value===null||value===undefined||value===''?'':state.project.measurement_system==='imperial'?SBGMeasurementUnits.formatLength(value,'imperial'):new Intl.NumberFormat('en-US',{useGrouping:false,maximumFractionDigits:3}).format(Number(value)),
+    length:value=>SBGMeasurementUnits.formatLength(value,state.project.measurement_system||'metric'),
+    inputArea:value=>value===null||value===undefined||value===''?'':new Intl.NumberFormat('en-US',{useGrouping:false,maximumFractionDigits:3}).format(Number(value)/(state.project.measurement_system==='imperial'?.09290304:1))
+  };
+  window.ProjectMeasurement=ProjectMeasurement;
+  function measurementInput(value,onchange,kind='length'){
+    const element=document.createElement('input');element.type='text';element.value=kind==='area'?ProjectMeasurement.inputArea(value):ProjectMeasurement.inputLength(value);let shown=element.value;
+    element.commitMeasurement=()=>{if(element.value===shown){element.setCustomValidity('');return true;}try{const result=element.value.trim()===''?'':String(kind==='area'?ProjectMeasurement.parseArea(element.value):ProjectMeasurement.parseLength(element.value));onchange(result);shown=element.value;element.setCustomValidity('');return true}catch(error){element.setCustomValidity(error.message);element.reportValidity();return false}};
+    element.onchange=element.commitMeasurement;return element;
+  }
+  const projectSpec=[
+    ['project_name','Project name'],['country','Country'],['proposed_works','Proposed works'],['client','Client name'],['job_address','Street address'],['suburb','Suburb'],['state','State'],['postcode','Postcode'],['lot','Lot'],['deposited_plan','Deposited plan'],['reference','Job reference'],['revision','Drawing revision'],['revision_date','Revision date (YYYY-MM-DD)'],['project_designer','Project designer'],['storeys','Storeys']
+  ];
+  const companySpec=[['company_name','Company / display name'],['legal_name','Legal company name'],['company_address','Company address'],['phone','Phone'],['abn','ABN'],['acn','ACN'],['licence','Builder licence'],['designer','Designer name'],['company_notes','Verification notes']];
+  const siteSpec=[['site_area_m2','Site area (m²)'],['wind','Wind classification'],['bal','Bushfire / BAL'],['flood','Flood status'],['soil','Soil classification'],['zoning','Land zoning'],['heritage','Heritage']];
+  const labels={architectural_packet:'Architectural package',survey:'Survey',site_plan:'Site plan',floor_plan:'Floor plan',elevation:'Elevation',section:'Section',window_schedule:'Window schedule',door_schedule:'Door schedule',other:'Other'};
+
+  document.querySelectorAll('#tabs button').forEach(button=>button.onclick=()=>{
+    document.querySelectorAll('#tabs button').forEach(item=>item.classList.toggle('active',item===button));
+    document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));
+  });
+
+  function field(container,section,key,title,type='text'){
+    const label=document.createElement('label');label.textContent=title;
+    const input=document.createElement(type==='textarea'?'textarea':'input');input.value=state[section][key]||'';input.dataset.section=section;input.dataset.key=key;
+    if(type!=='textarea')input.type=type;label.appendChild(input);container.appendChild(label);return input;
+  }
+  function selectField(container,section,key,title,values){
+    const label=document.createElement('label');label.textContent=title;const select=document.createElement('select');select.dataset.section=section;select.dataset.key=key;
+    values.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;option.selected=state[section][key]===value;select.appendChild(option)});label.appendChild(select);container.appendChild(label);
+  }
+  let shownLibrarySystem=null, shownDefaultsSystem=null;
+  function refreshLibraryRegion(){
+    if(!['metric','imperial'].includes(state.project.measurement_system))return;
+    if(shownDefaultsSystem!==state.project.measurement_system && typeof sketchup.loadConstructionDefaults==='function'){
+      shownDefaultsSystem=state.project.measurement_system;
+      sketchup.loadConstructionDefaults(shownDefaultsSystem);
+    }
+    const frame=document.getElementById('projectLibraryFrame');
+    if(frame?.contentWindow?.receiveLibrary&&shownLibrarySystem!==state.project.measurement_system){
+      shownLibrarySystem=state.project.measurement_system;
+      sketchup.previewLibraryRegion(shownLibrarySystem);
+    }
+  }
+  document.getElementById('projectLibraryFrame').addEventListener('load',()=>{shownLibrarySystem=null;refreshLibraryRegion();});
+  function renderStatic(){
+    const method=document.getElementById('drawingMethod');method.value=state.project.drawing_method??'plans';method.onchange=()=>{state.project.drawing_method=method.value;renderDrawingMethod();renderLevels();renderPacketSummary();renderGate()};
+    const mode=document.getElementById('dwellingMode');mode.value=state.project.dwelling_mode||'';mode.onchange=()=>{state.project.dwelling_mode=mode.value;renderDrawingMethod();renderGate()};
+    renderDrawingMethod();
+    refreshLibraryRegion();
+    const project=document.getElementById('projectFields');project.innerHTML='';projectSpec.forEach(row=>field(project,'project',row[0],state.project.country==='United States'?({'suburb':'City / Town','postcode':'ZIP code'}[row[0]]||row[1]):row[1],row[0]==='proposed_works'?'textarea':'text'));
+    const units=select(state.project.measurement_system||'metric',['metric','imperial'],value=>{try{syncStatic();state.project.measurement_system=value;state.project.country=value==='imperial'?'United States':'Australia';renderStatic();renderLevels();renderPacketSummary()}catch(error){units.value=state.project.measurement_system||'metric'}},value=>value==='imperial'?'US / Imperial — feet and inches':'Australia / Metric — millimetres');units.disabled=!!state.regional_setup_locked;project.append(labelled('Project setup',units));
+    selectField(project,'project','stage','Project stage',options.stages);
+    const company=document.getElementById('companyFields');company.innerHTML='';companySpec.forEach(row=>field(company,'company',row[0],row[1],row[0]==='company_notes'?'textarea':'text'));
+    const storage=document.getElementById('projectStorageFields');storage.innerHTML='';field(storage,'project','save_location','Drawing folder (.skp)');
+    const defaults=document.getElementById('defaultFields');defaults.innerHTML='';
+    selectField(defaults,'company','default_country','Country',['','Australia','United States']);
+    const preferred=select(state.company.default_measurement_system||'metric',['metric','imperial'],value=>state.company.default_measurement_system=value,value=>value==='imperial'?'Imperial — feet and inches':'Metric — millimetres');defaults.append(labelled('Default measurements',preferred));
+    field(defaults,'company','output_folder','SBG output folder');
+    document.getElementById('logo').src=state.company.logo_data||'';
+    const site=document.getElementById('siteFields');site.innerHTML='';siteSpec.forEach(row=>{if(row[0]==='site_area_m2'){const control=measurementInput(state.site.site_area_m2,value=>state.site.site_area_m2=value,'area');site.append(labelled(ProjectMeasurement.imperial()?'Site area (ft²)':'Site area (m²)',control))}else field(site,'site',row[0],row[1]);field(site,'site',row[0]+'_source','Source / report reference')});
+  }
+
+  function sourceUnitWarning(packet,title){
+    if(!packet)return '';
+    const units=packet.source_units||{};
+    const needsReview=[units.dimensions,units.levels].some(row=>['needs_confirmation','conflicting_notes'].includes(row?.status));
+    return needsReview?'<p class="notice">'+escapeHtml(title)+' drawing unit notes need checking before the affected measurements can be used.</p>':'';
+  }
+  function input(value,onchange,type='text'){const element=document.createElement('input');element.type=type;element.value=value||'';element.oninput=event=>onchange(event.target.value);return element}
+  function select(value,values,onchange,labeler=value=>value){const element=document.createElement('select');values.forEach(item=>{const option=document.createElement('option');option.value=item;option.textContent=labeler(item);option.selected=item===value;element.appendChild(option)});element.onchange=event=>onchange(event.target.value);return element}
+  function labelled(title,control){const label=document.createElement('label');label.textContent=title;label.appendChild(control);return label}
+  function removeButton(action){const button=document.createElement('button');button.className='action danger';button.textContent='Remove';button.onclick=action;return button}
+
+  function fileUrl(path){if(!path)return '';const url='file:///'+String(path).replace(/\\/g,'/').split('/').map((part,index)=>index===0?part:encodeURIComponent(part)).join('/');return packetPreviewPaths.has(String(path))?url+'?sbg-preview='+packetPreviewRevision:url}
+  function confirmedCount(kind){return state.drawings.filter(row=>row.kind===kind&&row.confirmed===true).length}
+  function confirmedDetection(kind){return state.drawings.some(row=>row.confirmed===true&&(row.kind===kind||(row.detections||[]).includes(kind)))}
+  function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+  const reviewRoles=[['site_plan','Site plan',false],['floor_plan','Floor plans',true],['window_schedule','Window schedule',false],['door_schedule','Door schedule',false],['elevations','Elevations',true]];let pickerRole='',pickerSelected=[];
+  function rolePages(packet,role){const pages=(packet&&packet.pages)||[];return ['window_schedule','door_schedule'].includes(role)?pages.filter(page=>(page.detections||[]).includes(role)):pages.filter(page=>page.role===role)}
+  function openRolePicker(role){const arch=(state.drawing_packets||{}).architectural;if(!arch)return;pickerRole=role;pickerSelected=rolePages(arch,role).map(page=>page.page);renderRolePicker()}
+  function renderRolePicker(){const host=document.getElementById('pagePicker'),spec=reviewRoles.find(item=>item[0]===pickerRole)||[pickerRole,pickerRole,false],pages=((state.drawing_packets||{}).architectural||{}).pages||[];host.className='page-picker open';host.innerHTML='<strong>Choose '+escapeHtml(spec[1])+'</strong><p class="muted">'+(spec[2]?'Select every page that belongs in this box.':'Select the one correct PDF page.')+'</p><div class="picker-grid">'+pages.map(page=>'<div class="picker-page '+(pickerSelected.includes(page.page)?'selected':'')+'" onclick="chooseRolePage('+page.page+','+spec[2]+')"><img src="'+fileUrl(page.thumbnail_path)+'"><span>Page '+page.page+' · '+escapeHtml(page.title||page.role||'Drawing page')+'</span></div>').join('')+'</div><button class="action primary" onclick="applyRoleChoice()">Apply selection</button> <button class="action" onclick="closeRolePicker()">Cancel</button>'}
+  function chooseRolePage(page,multiple){if(multiple){pickerSelected=pickerSelected.includes(page)?pickerSelected.filter(value=>value!==page):pickerSelected.concat([page])}else{pickerSelected=[page]}renderRolePicker()}
+  function closeRolePicker(){document.getElementById('pagePicker').className='page-picker';document.getElementById('pagePicker').innerHTML=''}
+  function applyRoleChoice(){sketchup.assignPacketRole(pickerRole,JSON.stringify(pickerSelected),payload())}
+  function renderPacketSummary(){
+    const host=document.getElementById('packetSummary'),packets=state.drawing_packets||{},arch=packets.architectural,survey=packets.survey;
+    const surveyCard=()=>{const page=survey&&((survey.pages||[])[0]);return page?'<div class="role-box"><img src="'+fileUrl(page.thumbnail_path)+'"><strong>Survey plan</strong><span>Page '+page.page+' · '+escapeHtml(page.title||'Survey')+'</span><button class="action" onclick="importSurvey()">Replace survey</button></div>':'<div class="role-box"><strong>Survey plan</strong><span>Not imported</span><button class="action" onclick="importSurvey()">Import survey</button></div>'};
+    if(!arch){host.innerHTML=state.project.drawing_method==='free_draw'?'<p>Free Draw uses the levels you set, with no floor-plan images.</p>'+ (survey?'<div class="role-boxes">'+surveyCard()+'</div>':'<p class="muted">Survey optional. Continue to Levels & Trace Views.</p>'):'<p><strong>No architectural drawings imported.</strong></p>'+sourceUnitWarning(survey,'Survey');return}
+    const windows=arch.window_schedule||[],doors=arch.door_schedule||[],site=rolePages(arch,'site_plan'),floors=rolePages(arch,'floor_plan'),elevations=rolePages(arch,'elevations'),fields=arch.project_fields||{};
+    const badge=(label,count,required=true)=>'<span class="badge '+(count?'':'missing')+'">'+escapeHtml(label)+': '+count+'</span>';
+    const drawingCard=(page,label)=>'<div class="role-box"><img src="'+fileUrl(page.thumbnail_path)+'"><strong>'+escapeHtml((page.plan_areas||[]).length?Array.from(new Set(page.plan_areas.map(area=>area.unit_name))).join(', ')+' — Ground & upper plans':label||page.title||page.role)+'</strong><span>Page '+page.page+' · '+escapeHtml(page.title||'')+'</span><button class="action" onclick="openRolePicker(\''+page.role+'\')">Change page</button></div>';
+    const emptyCard=(role,label)=>'<div class="role-box"><strong>'+label+'</strong><span>Not found</span><button class="action" onclick="openRolePicker(\''+role+'\')">Choose page</button></div>';
+    const scheduleCard=(role,label,rows)=>'<div class="role-box schedule-box"><strong>'+label+'</strong><span>'+rows.length+' item'+(rows.length===1?'':'s')+' extracted</span><table>'+rows.slice(0,4).map(row=>'<tr><td>'+escapeHtml(row.name||row.mark||'')+'</td><td>'+escapeHtml(ProjectMeasurement.length(row.opening_height_mm)+' × '+ProjectMeasurement.length(row.opening_width_mm))+'</td></tr>').join('')+'</table><button class="action" onclick="openRolePicker(\''+role+'\')">Change source page</button></div>';
+    let cards=[surveyCard()];cards.push(...(site.length?site.map(page=>drawingCard(page,'Site plan')):[emptyCard('site_plan','Site plan')]));cards.push(...(floors.length?floors.map(page=>drawingCard(page,page.title||'Floor plan')):[emptyCard('floor_plan','Floor plans')]));cards.push(scheduleCard('window_schedule','Window schedule',windows));cards.push(scheduleCard('door_schedule','Door schedule',doors));cards.push(...(elevations.length?elevations.map(page=>drawingCard(page,page.title||'Elevation')):[emptyCard('elevations','Elevations')]));
+    const surveyText=survey?survey.source.page_count+' page'+(survey.source.page_count===1?'':'s')+' imported':'Not imported';host.innerHTML='<p><strong>'+escapeHtml(arch.source.pdf_path.split(/[\\/]/).pop())+'</strong></p><div class="badges">'+badge('Site plan',site.length)+badge('Plan levels',arch.plan_area_registration_required?new Set((arch.plan_areas||[]).map(area=>area.level_id)).size:(arch.levels||[]).length)+badge('Windows',windows.length)+badge('Doors',doors.length)+badge('Elevations',elevations.length)+'</div><div class="packet-fields"><strong>'+escapeHtml(fields.project_name||'Project name not found')+'</strong><br>'+escapeHtml(fields.client_name||'Client not found')+' · '+escapeHtml([fields.street_address,fields.suburb,fields.state,fields.postcode].filter(Boolean).join(', ')||'Address not found')+'<br><strong>Separate survey:</strong> '+escapeHtml(surveyText)+'<br><span class="muted">Detected information is ready automatically. Use Change page or edit a level only when a correction is needed.</span></div>'+sourceUnitWarning(arch,'Architectural')+sourceUnitWarning(survey,'Survey')+'<div class="role-boxes">'+cards.join('')+'</div>';
+  }
+  function traceHandoffMissing(){
+    if(pendingTraceConversion())return [];
+    const arch=state.drawing_packets?.architectural||{},site=arch.site_registration||{},missing=[];
+    const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+    if(arch.plan_area_registration_required){if(!Array.isArray(site.site_to_model_affine)||site.site_to_model_affine.length!==6||!site.site_to_model_affine.every(finite))missing.push('compatible shared site transform');}
+    else if((arch.plan_areas||[]).some(a=>a.site_alignment)){if(!Array.isArray(site.rotation_centre_mm)||site.rotation_centre_mm.length!==2||!site.rotation_centre_mm.every(finite))missing.push('shared site rotation centre');if(!finite(site.rotation_degrees))missing.push('shared site rotation');if(!finite(site.site_plan?.origin_x_mm)||!finite(site.site_plan?.origin_y_mm))missing.push('shared site origin');}
+    if(state.drawing_packets?.survey?.terrain_evidence?.pdf_to_survey_affine)missing.push('survey overlay converted to approved packet format');
+    return missing;
+  }
+  function pendingTraceConversion(){
+    const packets=state.drawing_packets||{},arch=packets.architectural||{},survey=packets.survey||{},site=arch.site_registration||{},m=site.site_to_model_affine,levels=arch.levels||[],areas=arch.plan_areas||[];
+    const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+    if(state.project.dwelling_mode!=='single'||arch.plan_area_registration_required||arch.import_engine?.id!=='imperial'||survey.import_engine?.id!=='imperial'||site.status!=='packet_locked'||survey.terrain_evidence?.status!=='packet_locked'||site.method!=='survey_title_polygon_shared_site_frame'||(arch.approved_trace_handoff?.version||0)>=2)return false;
+    const terrain=survey.terrain_evidence;if(terrain.coordinate_system!=='survey_sheet_bottom_left_metres'||!finite(site.area_residual_m2)||!finite(terrain.registration_checks?.area_residual_m2))return false;
+    if(![['lot_boundary_m',['x','y']],['terrain_points',['x','y','rl']]].every(([key,fields])=>Array.isArray(terrain[key])&&terrain[key].length>=3&&terrain[key].every(point=>point&&fields.every(field=>finite(point[field])))))return false;
+    if(!Array.isArray(m)||m.length!==6||!m.every(finite))return false;
+    const [a,b,c,d]=m.map(Number);if(Math.abs(a*d-b*c-1)>=.000001||Math.abs(Math.hypot(a,b)-1)>=.000001||Math.abs(Math.hypot(c,d)-1)>=.000001)return false;
+    return levels.length>0&&areas.length===levels.length&&levels.every(level=>{const matches=areas.filter(area=>area.level_id===level.id);if(matches.length!==1||matches[0].alignment_state!=='confirmed')return false;const alignment=matches[0].site_alignment||{};return alignment.site_page===site.registered_site_page&&['origin_x_mm','origin_y_mm','rotation_degrees'].every(k=>finite(alignment[k]));});
+  }
+  function siteGeometryReady(){
+    const packets=state.drawing_packets||{},arch=packets.architectural||{},survey=packets.survey||{},site=arch.site_registration||{};
+    const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+    if((arch.import_engine?.id||'metric')!==(survey.import_engine?.id||'metric')||survey.terrain_evidence?.status!=='packet_locked'||site.status!=='packet_locked')return false;
+    if(pendingTraceConversion())return true;
+    if(arch.plan_area_registration_required)return Array.isArray(site.site_to_model_affine)&&site.site_to_model_affine.length===6&&site.site_to_model_affine.every(finite);
+    if(!(arch.plan_areas||[]).some(a=>a.site_alignment))return true;
+    return Array.isArray(site.rotation_centre_mm)&&site.rotation_centre_mm.length===2&&site.rotation_centre_mm.every(finite)&&finite(site.rotation_degrees)&&finite(site.site_plan?.origin_x_mm)&&finite(site.site_plan?.origin_y_mm);
+  }
+  function manualTraceStatus(){
+    if(state.project.drawing_method==='free_draw')return freeDrawStatus();
+    const arch=state.drawing_packets?.architectural||{},missing=[],warnings=[],levels=state.levels||[],areas=arch.plan_areas||[],multi=!!arch.plan_area_registration_required||state.project.dwelling_mode==='multi';
+    const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+    if(!state.drawing_packets?.architectural)missing.push('architectural drawing package');
+    if(state.project.drawing_method!==undefined&&!['plans','free_draw'].includes(state.project.drawing_method))missing.push('drawing method selected');
+    if(!['single','multi'].includes(state.project.dwelling_mode))missing.push('drawing import type selected');
+    if(!levels.length)missing.push('at least one confirmed level');
+    if(levels.some(l=>l.confirmed!==true||!finite(l.rl_mm)))missing.push('all floor levels reviewed with valid heights');
+    const floors=(state.drawings||[]).filter(d=>d.kind==='floor_plan');if(!floors.length||floors.some(d=>d.confirmed!==true))missing.push('reviewed floor plan');
+    if(multi&&!areas.length)missing.push('mapped unit plan regions');
+    if(multi&&areas.some(a=>!a.unit_id||!levels.some(l=>l.id===a.level_id)))missing.push('valid mapped unit and level identities');
+    if(multi&&new Set(areas.map(a=>JSON.stringify([a.unit_id,a.level_id]))).size!==areas.length)missing.push('unique unit and level mappings');
+    (arch.levels||[]).forEach(source=>{if(source.rotation_degrees!==undefined&&(!finite(source.rotation_degrees)||Math.abs(Number(source.rotation_degrees)/90-Math.round(Number(source.rotation_degrees)/90))>=.000001))missing.push('plan orientation preserving approved X/Y snapping')});
+    levels.forEach(level=>{let mapped=(!multi&&!siteGeometryReady())?[]:areas.filter(a=>a.level_id===level.id);if(!multi)mapped=mapped.filter(a=>a.alignment_state==='confirmed');const sources=mapped.length?mapped:[level];sources.forEach(source=>{
+      if(!source.underlay_path||!finite(source.model_width_mm)||!(Number(source.model_width_mm)>0))missing.push('scaled floor plan images');
+      if(mapped.includes(source)&&!['origin_x_mm','origin_y_mm'].every(k=>finite(source[k])))missing.push('valid mapped plan origin');
+      if(multi||source.site_alignment){const align=source.site_alignment||{};if(source.alignment_state!=='confirmed'||!['origin_x_mm','origin_y_mm','rotation_degrees'].every(k=>finite(align[k]))||(multi&&!['vector_wall_corner_pair','printed_dimensions_with_raster_outline_review'].includes(align.method)))missing.push('unit plan regions aligned and reviewed');}
+    })});
+    missing.push(...(arch.required_review||[]).map(String).filter(Boolean));
+    if(arch.site_registration?.building_alignment_required)missing.push('align the building to the site plan');
+    if(siteGeometryReady()){missing.push(...traceHandoffMissing());if(arch.single_plan_alignment_required&&(!areas.length||areas.some(a=>a.alignment_state!=='confirmed')))missing.push('building-to-site alignment reviewed');}
+    const reviewedSchedule=kind=>{const role=kind+'_schedule',pages=(state.drawings||[]).filter(d=>d.confirmed===true&&([d.kind,...(d.detections||[])].includes(role)||(kind==='door'&&[d.kind,...(d.detections||[])].includes('window_schedule'))));return (arch[role]||[]).filter(row=>pages.length&&(!(row.source_pages||[]).length||(row.source_pages||[]).every(p=>pages.some(d=>Number(d.page)===Number(p)))))};
+    if(['window','door'].some(k=>reviewedSchedule(k).length<(arch[k+'_schedule']||[]).length))warnings.push('Unreviewed opening schedules will not be placed automatically; review them or enter openings manually.');
+    if(!(arch.window_schedule||[]).length)warnings.push('No window records found; enter windows manually.');
+    if(!(arch.door_schedule||[]).length)warnings.push('No door records found; enter doors manually.');
+    const elevations=(state.drawings||[]).filter(d=>d.kind==='elevation'||(d.detections||[]).includes('elevations'));
+    if(!elevations.length)warnings.push('Elevations can be added later.');
+    if(elevations.some(d=>d.confirmed!==true))warnings.push('Imported elevations can be reviewed later.');
+    if(!siteGeometryReady()){const survey=state.drawing_packets?.survey;if(!survey)warnings.push('No survey imported; trace the plans and add terrain later.');else if(survey.terrain_evidence?.status!=='packet_locked')warnings.push('Survey reading needs review before terrain can be created. Plan tracing is still available.');else if(arch.site_registration?.building_alignment_required)warnings.push('Survey imported. Align the building in Levels & Trace.');else{const reason=arch.site_registration?.reason||'',match=reason.match(/^\s*(?:ValueError|RuntimeError):\s*(.+)$/m),detail=reason.includes('identifiable overall floor dimensions')?'Automatic placement could not identify overall floor dimensions; accept the calculated building overlay to retry.':match?.[1]||'Review the building overlay; plan tracing is still available.';warnings.push('Survey verified; matching it to the site plan is incomplete. '+detail);}}
+    return {missing:[...new Set(missing)],warnings,mode:siteGeometryReady()?'registered_site':'plan_only'};
+  }
+  function freeDrawStatus(){
+    const missing=[],warnings=[],levels=state.levels||[],finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+    if(!['single','multi'].includes(state.project.dwelling_mode))missing.push('Single or Multiple dwellings selected');
+    if(!levels.length)missing.push('at least one confirmed level');
+    if(levels.some(l=>!finite(l.rl_mm)||!finite(l.floor_to_floor_mm)||!(Number(l.floor_to_floor_mm)>0)))missing.push('finite level heights and positive wall heights');
+    if(levels.some(l=>l.confirmed!==true))missing.push('all levels reviewed');
+    if(new Set(levels.filter(l=>finite(l.rl_mm)).map(l=>Number(l.rl_mm))).size!==levels.length)missing.push('a different height for each level');
+    for(const key of ['id','name']){const values=levels.map(l=>String(l[key]||'').trim().toLowerCase());if(values.some(v=>!v)||new Set(values).size!==values.length)missing.push('unique, named level '+key+'s')}
+    if(state.project.dwelling_mode==='multi'){const units=state.free_draw_units||[];if(units.length<2)missing.push('at least two named dwellings');for(const key of ['id','name']){const values=units.map(u=>String(u[key]||'').trim().toLowerCase());if(values.some(v=>!v)||new Set(values).size!==values.length)missing.push('unique dwelling '+key+'s')}}
+    const survey=state.drawing_packets?.survey;if(survey&&survey.terrain_evidence?.status!=='packet_locked')missing.push('imported survey reviewed before creating its terrain');else if(!survey)warnings.push('No survey: draw a concept at the chosen model levels; no terrain or surveyed site is created.');
+    return {missing:[...new Set(missing)],warnings,mode:'free_draw'};
+  }
+  function intakeMissing(){const free=state.project.drawing_method==='free_draw',selected=['single','multi'].includes(state.project.dwelling_mode)&&['plans','free_draw'].includes(state.project.drawing_method??'plans');document.querySelector('[onclick="importSurvey()"]').disabled=!selected;document.querySelectorAll('[onclick="importArchitecturals()"],#runAI').forEach(button=>button.disabled=!selected||free);return manualTraceStatus().missing;}
+  function renderGate(){const status=manualTraceStatus(),free=status.mode==='free_draw',arch=state.drawing_packets?.architectural,areas=arch?.plan_areas||[];const optionalAlignment=!free&&state.project.dwelling_mode==='single'&&arch&&(arch.pages||[]).some(p=>p.role==='site_plan')&&(!areas.length||areas.some(a=>a.alignment_state!=='confirmed'));intakeMissing();document.getElementById('alignBeforeTrace').hidden=!optionalAlignment;const button=document.getElementById('createTraceButton');button.hidden=false;button.disabled=status.missing.length>0;button.textContent=free?'Create or update Free Draw views':'Create or update trace views';const host=document.getElementById('intakeGate');host.className='gate '+(status.missing.length?'bad':'good');host.textContent=status.missing.length?'Not ready: '+status.missing.join('; '):(free?'Ready for aligned Free Draw views. ':status.mode==='plan_only'?'Ready for architectural plan tracing. ':'Ready for tracing with verified site terrain. ')+status.warnings.join(' ');}
+  function importArchitecturals(){if(architecturalImportPending||busyTarget)return;syncStatic();architecturalImportPending=true;try{sketchup.importArchitecturals(payload())}catch(error){architecturalImportPending=false;throw error}}
+  function importSurvey(){syncStatic();sketchup.importSurvey(payload())}
+  function reprocessPackets(){syncStatic();sketchup.reprocessPackets(payload())}
+  function confirmPacket(){sketchup.confirmPacket(payload())}
+
+  function newId(prefix){return prefix+'-'+Date.now()+'-'+Math.floor(Math.random()*100000)}
+  function renderDrawingMethod(){
+    const free=state.project.drawing_method==='free_draw';
+    document.getElementById('drawingNotice').textContent=free?'Set your levels in Levels & Trace Views. A survey is optional; no architectural drawings are required.':'Import the complete packages once. SBG reads the sheets, project details, levels and schedules, then waits for your review before creating trace views.';
+    document.querySelector('[onclick="importArchitecturals()"]').hidden=free;
+    document.getElementById('packetAICard').hidden=free;
+    document.querySelector('[onclick="sketchup.traceUnitPerimeter(payload())"]').hidden=free||state.project.dwelling_mode!=='multi';
+    document.querySelector('[onclick="showElevations()"]').hidden=free;
+    const multi=free&&state.project.dwelling_mode==='multi';document.getElementById('freeDrawUnitsCard').hidden=!multi;
+    if(multi&&!(state.free_draw_units||[]).length)state.free_draw_units=[{id:newId('unit'),name:'Unit 1'},{id:newId('unit'),name:'Unit 2'}];
+    renderFreeDrawUnits();
+  }
+  function addFreeDrawUnit(){state.free_draw_units=state.free_draw_units||[];state.free_draw_units.push({id:newId('unit'),name:'Unit '+(state.free_draw_units.length+1)});renderFreeDrawUnits();renderGate()}
+  function renderFreeDrawUnits(){const host=document.getElementById('freeDrawUnitRows');host.innerHTML='';(state.free_draw_units||[]).forEach((unit,index)=>{const row=document.createElement('div');row.className='row-head';row.append(labelled('Dwelling name',input(unit.name,value=>{unit.name=value;renderGate()})));if(state.free_draw_units.length>2)row.append(removeButton(()=>{state.free_draw_units.splice(index,1);renderFreeDrawUnits();renderGate()}));host.append(row)})}
+  function renderUnitPlans(){
+    const arch=(state.drawing_packets||{}).architectural,areas=(arch&&arch.plan_areas)||[],host=document.getElementById('unitPlanRows');document.getElementById('unitPlansCard').hidden=!areas.length;host.innerHTML='';
+    areas.forEach(area=>{
+      const card=document.createElement('div');card.className='row-card';const title=document.createElement('strong');title.textContent=area.unit_name+' — '+area.level_name+' · Page '+area.plan_page;card.appendChild(title);
+      const image=document.createElement('img');image.className='thumb';image.src=fileUrl(area.underlay_path);card.appendChild(image);
+      const actions=document.createElement('div');actions.className='toolbar';const options=[['Adjust crop',()=>editPlanCrop(area.id)],...((state.project.dwelling_mode!=='multi'||area.level_id==='ground-level')?[['Align to site plan',()=>alignPlanArea(area.id)]]:[])];if(['vector_wall_corner_pair','printed_dimensions_with_raster_outline_review','manual_scaled_corner_pair'].includes(area.site_alignment?.method))options.push(['Review calculated overlay',()=>reviewRefinedAlignment(area.id)]);options.forEach(([text,action])=>{const button=document.createElement('button');button.className='action';button.textContent=text;button.onclick=action;actions.append(button)});card.append(actions);const status=document.createElement('p');status.textContent=area.alignment_review_inherited_from?'Uses this unit’s Ground Floor alignment':area.alignment_state==='confirmed'?'Calculated overlay reviewed':area.alignment_state==='refined_requires_review'?'Calculated alignment needs visual review':'Alignment needs review';card.append(status);host.appendChild(card);
+    });
+  }
+  function addLevel(){state.levels.push({id:newId('level'),name:'New Level',rl_mm:'0',floor_to_floor_mm:'2700',confirmed:false});renderLevels();renderPacketSummary();renderGate()}
+  function renderLevels(){
+    const host=document.getElementById('levelRows');host.innerHTML='';state.levels.forEach((row,index)=>{
+      const card=document.createElement('div');card.className='row-card';const head=document.createElement('div');head.className='row-head';const title=document.createElement('strong');title.textContent=row.name||'Unnamed level';head.appendChild(title);if(state.levels.length>1)head.appendChild(removeButton(()=>{state.levels.splice(index,1);renderLevels();renderPacketSummary();renderGate()}));card.appendChild(head);
+      const grid=document.createElement('div');grid.className='grid';grid.append(labelled('Level name',input(row.name,value=>{row.name=value;title.textContent=value||'Unnamed level'})));grid.append(labelled((state.project.drawing_method==='free_draw'?'Level height above model zero':(state.drawing_packets||{}).architectural?.plan_area_registration_required?'Height above Ground':'Reduced level')+(ProjectMeasurement.imperial()?' (feet / inches)':' (mm)'),measurementInput(row.rl_mm,value=>{row.rl_mm=value;row.confirmed=false;renderGate()})));grid.append(labelled('Wall / ceiling height'+(ProjectMeasurement.imperial()?' (feet / inches)':' (mm)'),measurementInput(row.floor_to_floor_mm,value=>row.floor_to_floor_mm=value)));
+      const reviewed=document.createElement('input');reviewed.type='checkbox';reviewed.checked=row.confirmed===true;reviewed.onchange=()=>{row.confirmed=reviewed.checked;renderGate()};grid.append(labelled('Floor level and height reviewed',reviewed));
+      card.appendChild(grid);
+      const architectural=state.drawing_packets?.architectural;
+      const sourceLevel=(architectural?.levels||[]).find(level=>String(level.id)===String(row.id));
+      const sourceRL=Number(sourceLevel?.source_rl_mm);
+      if(state.project.drawing_method!=='free_draw'&&state.project.measurement_system!=='imperial'&&state.project.dwelling_mode!=='multi'&&Number.isFinite(sourceRL)&&sourceRL>0){
+        const reference=document.createElement('p');reference.className='muted';
+        const isZero=Number(sourceLevel.datum_mm)===0;
+        reference.textContent=`${isZero?'Drawing RL used for imported zero':'Drawing reference RL'}: ${(sourceRL/1000).toFixed(3)} m`;
+        card.appendChild(reference);
+      }
+      if(row.unit_rl_mm&&Object.keys(row.unit_rl_mm).length){const note=document.createElement('p');note.className='muted';note.textContent='Individual floor elevations after floor edits: '+Object.entries(row.unit_rl_mm).map(([unit,height])=>unit.replace('unit-','Unit ')+' '+ProjectMeasurement.length(height)).join('; ')+'. Other units use the shared height above.';card.appendChild(note)}
+      host.appendChild(card);
+    });
+  }
+  function syncStatic(){for(const element of document.querySelectorAll('input')){if(element.commitMeasurement&&!element.commitMeasurement())throw Error('Correct the highlighted measurement before continuing.')}document.querySelectorAll('[data-section][data-key]').forEach(element=>state[element.dataset.section][element.dataset.key]=element.value)}
+  function payload(){syncStatic();return JSON.stringify(state)}
+  function saveProject(){window.setStatus('saveStatus','Saving project information…',false);sketchup.saveProject(payload(),document.getElementById('defaults').checked)}
+  function createTraceViews(){sketchup.createTraceViews(payload())}
+  function showElevations(){sketchup.showElevations(payload())}
+  window.setStatus=(id,message,error)=>{const element=document.getElementById(id);element.textContent=message;element.classList.toggle('error',!!error)};
+  window.showAIReview=report=>{document.getElementById('runAI').textContent='Run again';document.getElementById('aiStatus').textContent='AI review complete. Inspect the candidate before applying it.';const items=(report.unresolved||[]).map(item=>typeof item==='string'?item:(item.description||item.reason||item.summary||'Drawing evidence needs review'));document.getElementById('aiReview').textContent=(report.summary||'Candidate packet returned.')+(items.length?'\n\nStill needs review:\n• '+items.join('\n• '):'\nNo unresolved items reported; setup validation still applies.');document.getElementById('applyAI').hidden=false;};
+  window.setProjectSaveLocation=folder=>{syncStatic();state.project.save_location=folder;renderStatic()};
+  window.setOutputFolder=folder=>{syncStatic();state.company.output_folder=folder;renderStatic()};
+  window.setProjectLogo=(data,source)=>{state.company.logo_data=data;state.company.logo_source=source;document.getElementById('logo').src=data};
+  window.addDrawingRecord=row=>{state.drawings.push(row);renderPacketSummary();renderGate()};
+  window.loadProjectSetup=payload=>{if(typeof payload.software_version==='string'&&payload.software_version.trim()){const version=document.getElementById('softwareVersion');version.textContent='V'+payload.software_version+(payload.software_date?' | '+payload.software_date:'');version.hidden=false;}closeRolePicker();state=payload.data;state.drawing_packets=state.drawing_packets||{architectural:null,survey:null};packetPreviewRevision++;const packets=Object.values(state.drawing_packets).filter(Boolean);packetPreviewPaths=new Set([...packets.flatMap(packet=>[...(packet.pages||[]).map(page=>page.thumbnail_path),...(packet.levels||[]).map(level=>level.underlay_path),...(packet.plan_areas||[]).map(area=>area.underlay_path),packet.terrain_evidence?.overlay_path]),...(state.levels||[]).map(level=>level.underlay_path)].filter(Boolean).map(String));options={stages:payload.stages,presets:payload.presets,drawingTypes:payload.drawing_types};renderStatic();renderLevels();renderUnitPlans();renderPacketSummary();renderGate()};
+  document.addEventListener('DOMContentLoaded',()=>sketchup.ready());
+</script>
+<script src="plan_region_review.js"></script>
+<script src="construction_defaults.js"></script>
+<script src="material_summary.js"></script>
+<script src="material_summary_ui.js"></script>
+</body>
+</html>

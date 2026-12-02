@@ -1,0 +1,4 @@
+{
+  "shared_reference": "../shared_linework/linework_reference_patterns.json",
+  "note": "Default runtime reference is owned by shared_linework; this file is a compatibility record."
+}

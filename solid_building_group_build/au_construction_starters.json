@@ -1,0 +1,742 @@
+{
+  "brick_wall": {
+    "id": "au.preset.brick-wall",
+    "name": "Standard brick veneer",
+    "specification": {
+      "fields": {
+        "wall_height_mm": "2700.0",
+        "header_height_mm": "2100.0",
+        "wall_type": "Masonry Veneer",
+        "external_side": "Right",
+        "external_cavity_mm": "50",
+        "load_bearing": "Yes (Floor Load & Roof Load)",
+        "top_profile": "standard",
+        "top_profile_pitch_degrees": "5.0",
+        "frame_type": "timber",
+        "framing_material": "Hyne T2 Blue framing 90 × 45 mm",
+        "stud_spacing_mm": "600.0",
+        "nog_spacing_mm": "1350.0",
+        "top_plate_count": "2",
+        "external_material": "Austral Access Ash",
+        "internal_masonry": "Austral Access Ash",
+        "internal_masonry_finish": "None",
+        "internal_masonry_finish_colour_hex": "#e4e2d5",
+        "masonry_finish": "None",
+        "internal_lining": "Gyprock HD 10 mm",
+        "ceiling_junction": "Square set",
+        "cornice_sides": "Inside",
+        "external_finish_down_mm": "0.0",
+        "external_finish_up_mm": "0.0"
+      },
+      "assembly": {
+        "layer_stack": null,
+        "layers": [
+          {
+            "id": "finish",
+            "role": "finish",
+            "name": "Finish",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 92.075,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "au.fresh.0b0c3ed2c61de3f8fcc7961c",
+            "material_name": "PGH Velour Choc Tan"
+          },
+          {
+            "id": "cavity",
+            "role": "cavity",
+            "name": "Cavity",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 50,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": null,
+            "material_name": null
+          },
+          {
+            "id": "membrane",
+            "role": "membrane",
+            "name": "Membrane",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 0,
+            "representation": "recorded",
+            "position": "outside_face_of_frame",
+            "material_id": "au.fresh.c1f1e9a34634380ec0895e77",
+            "material_name": "Bradford Thermoseal Wall Wrap 30m x 1350mm [40483]"
+          },
+          {
+            "id": "frame",
+            "role": "frame",
+            "name": "Frame",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 90,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "au.fresh.5629074761aecc11c76a30e2",
+            "material_name": "Hyne T2 Blue framing 90 × 45 mm"
+          },
+          {
+            "id": "insulation",
+            "role": "insulation",
+            "name": "Insulation",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 90,
+            "representation": "recorded",
+            "position": "within_frame",
+            "material_id": "au.fresh.19a0edc0b0ea826f8e67e1d4",
+            "material_name": "Bradford Gold Wall Insulation Batts R2.5 1160mm x 420mm [181430^]"
+          },
+          {
+            "id": "lining",
+            "role": "lining",
+            "name": "Lining",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 10,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": null,
+            "material_name": "Gyprock 10mm Standard"
+          }
+        ],
+        "components": {
+          "lintels": true,
+          "wall_ties": true,
+          "flashings": true
+        },
+        "skirting": {
+          "enabled": true,
+          "drawn": true,
+          "profile": "Square edge",
+          "profile_id": "sbg.profile.skirting.square_edge",
+          "height_mm": 70,
+          "thickness_mm": 18
+        },
+        "anchor": "outer"
+      },
+      "reference_parameters": {
+        "schema": "sbg.parent.wall/1.0.0",
+        "stable_sbg_id": "wall-1792879021.1605115",
+        "revision": 3,
+        "profile_name": "Brick veneer - NSW",
+        "assembly_id": "sbg.wall.external.brick_veneer.250",
+        "classification": "external",
+        "external_side": "Right",
+        "ceiling_junction": "Square set",
+        "cornice_sides": "Inside",
+        "wall_height_mm": 2700.0,
+        "top_profile": "standard",
+        "top_profile_pitch_degrees": 5.0,
+        "top_profile_points_mm": [],
+        "construction_type": "masonry_veneer",
+        "overall_thickness_mm": 260.0,
+        "external_finish_mm": 110.0,
+        "external_cavity_mm": 50.0,
+        "frame_type": "timber",
+        "stud_material_id": "sbg.material.timber.framing.default",
+        "stud_depth_mm": 90.0,
+        "stud_width_mm": 45.0,
+        "stud_spacing_mm": 600.0,
+        "top_plate_count": 2,
+        "bottom_plate_count": 1,
+        "nogs_enabled": true,
+        "nog_spacing_mm": 1350.0,
+        "sarking_enabled": true,
+        "insulation_enabled": true,
+        "internal_lining_mm": 10.0,
+        "external_finish_material_id": "au.fresh.0b0c3ed2c61de3f8fcc7961c",
+        "external_finish_material_name": "PGH Velour Choc Tan",
+        "sarking_or_membrane_material_id": "sbg.material.sarking.default",
+        "insulation_material_id": "au.fresh.0522f3a09e9d9231ce82a009",
+        "internal_lining_material_id": null,
+        "brick_sill_rule": true,
+        "brick_sill_projection_mm": 50,
+        "external_architrave_rule_mm": 0,
+        "header_strategy": "timber_header_engineering_review",
+        "opening_rule_set": "sbg.au.residential.opening/1.0",
+        "jamb_layout": "double_king_and_jack_studs",
+        "include_cripple_studs_below_sill": true,
+        "include_cripple_studs_above_header": true,
+        "header_depth_mm": 140,
+        "header_thickness_mm": 35,
+        "opening_bearing_mm": 45,
+        "masonry_lintel_height_mm": 100,
+        "masonry_lintel_leg_mm": 75,
+        "masonry_lintel_recess_mm": 20,
+        "brick_sill_thickness_mm": 110,
+        "brick_sill_depth_mm": 230,
+        "external_finish_down_mm": 0.0,
+        "external_finish_up_mm": 0.0,
+        "footing_enabled": false,
+        "pier_schedule": [],
+        "engineering_review_required": true,
+        "tag_set": [
+          "SB_WALL_EXTERNAL_FINISH",
+          "SB_WALL_CAVITY",
+          "SB_WALL_SARKING",
+          "SB_WALL_FRAMING",
+          "SB_WALL_INSULATION",
+          "SB_WALL_INTERNAL_LINING"
+        ],
+        "opening_schedule": [],
+        "assembly_components": {
+          "lintels": true,
+          "wall_ties": true,
+          "flashings": true
+        },
+        "header_height_mm": 2100.0,
+        "load_bearing": "Yes (Floor Load & Roof Load)",
+        "framing_material_id": "au.fresh.5629074761aecc11c76a30e2",
+        "internal_lining_material_name": "Gyprock 10mm Standard",
+        "insulation_material_name": "Bradford SoundScreen with Comfort Touch Technology Wall Batts R2.5 1200mm x 600mm [493937]",
+        "assembly_layers": [
+          {
+            "id": "finish",
+            "role": "finish",
+            "name": "Finish",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 110,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "au.fresh.69e7380fd9353d7a40f2013d",
+            "material_name": "Austral Access Ash"
+          },
+          {
+            "id": "cavity",
+            "role": "cavity",
+            "name": "Cavity",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 50,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": null,
+            "material_name": null
+          },
+          {
+            "id": "membrane",
+            "role": "membrane",
+            "name": "Membrane",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 0,
+            "representation": "recorded",
+            "position": "outside_face_of_frame",
+            "material_id": "au.fresh.c301098f11c8df6a594f6aa1",
+            "material_name": "Bradford Enviroseal Aero Wall Wrap 1350mm x 30m [488644]"
+          },
+          {
+            "id": "frame",
+            "role": "frame",
+            "name": "Frame",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 90,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "sbg.material.timber.framing.default",
+            "material_name": null
+          },
+          {
+            "id": "insulation",
+            "role": "insulation",
+            "name": "Insulation",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 0,
+            "representation": "recorded",
+            "position": "within_frame",
+            "material_id": "au.fresh.0522f3a09e9d9231ce82a009",
+            "material_name": "Bradford SoundScreen with Comfort Touch Technology Wall Batts R2.5 1200mm x 600mm [493937]"
+          },
+          {
+            "id": "lining",
+            "role": "lining",
+            "name": "Lining",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 10,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": null,
+            "material_name": "Gyprock 10mm Standard"
+          }
+        ],
+        "skirting": {
+          "enabled": true,
+          "drawn": true,
+          "profile": "Square edge",
+          "profile_id": "sbg.profile.skirting.square_edge",
+          "height_mm": 70.0,
+          "thickness_mm": 18.0
+        },
+        "masonry_finish": "None"
+      }
+    }
+  },
+  "clad_wall": {
+    "id": "au.preset.clad-wall",
+    "name": "Standard clad wall",
+    "specification": {
+      "fields": {
+        "wall_height_mm": "2700.0",
+        "header_height_mm": "2100.0",
+        "wall_type": "Cladding",
+        "external_side": "Right",
+        "external_cavity_mm": "20.0",
+        "load_bearing": "Yes (Floor Load & Roof Load)",
+        "top_profile": "standard",
+        "top_profile_pitch_degrees": "5.0",
+        "frame_type": "timber",
+        "framing_material": "Hyne T2 Blue framing 90 × 45 mm",
+        "stud_spacing_mm": "600.0",
+        "nog_spacing_mm": "1350.0",
+        "top_plate_count": "2",
+        "external_material": "Weathertex Classic Smooth 200mm 3660 × 200 mm",
+        "internal_masonry": "Austral Access Ash",
+        "internal_masonry_finish": "None",
+        "internal_masonry_finish_colour_hex": "#e4e2d5",
+        "masonry_finish": "None",
+        "cladding_colour_mode": "Original",
+        "internal_lining": "Gyprock 10mm Standard",
+        "ceiling_junction": "Square set",
+        "cornice_sides": "Inside",
+        "external_finish_down_mm": "0.0",
+        "external_finish_up_mm": "0.0"
+      },
+      "assembly": {
+        "layer_stack": null,
+        "layers": [
+          {
+            "id": "finish",
+            "role": "finish",
+            "name": "Finish",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 15,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "au.fresh.79c4b2b747e163b54e6d55da",
+            "material_name": "Weathertex Classic Smooth 200mm 3660 × 200 mm"
+          },
+          {
+            "id": "cavity",
+            "role": "cavity",
+            "name": "Cavity",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 20,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": null,
+            "material_name": null
+          },
+          {
+            "id": "membrane",
+            "role": "membrane",
+            "name": "Membrane",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 0,
+            "representation": "recorded",
+            "position": "outside_face_of_frame",
+            "material_id": "au.fresh.3543312d359c5358eeb7c278",
+            "material_name": "Bradford Thermoseal ResiWrap 30m x 1350mm [108879]"
+          },
+          {
+            "id": "frame",
+            "role": "frame",
+            "name": "Frame",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 90,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "au.fresh.5629074761aecc11c76a30e2",
+            "material_name": "Hyne T2 Blue framing 90 × 45 mm"
+          },
+          {
+            "id": "insulation",
+            "role": "insulation",
+            "name": "Insulation",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 90,
+            "representation": "recorded",
+            "position": "within_frame",
+            "material_id": "au.fresh.19a0edc0b0ea826f8e67e1d4",
+            "material_name": "Bradford Gold Wall Insulation Batts R2.5 1160mm x 420mm [181430^]"
+          },
+          {
+            "id": "lining",
+            "role": "lining",
+            "name": "Lining",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 10,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "sbg.material.plasterboard.standard",
+            "material_name": "Gyprock 10mm Standard"
+          }
+        ],
+        "components": {},
+        "skirting": {
+          "enabled": true,
+          "drawn": true,
+          "profile": "Square edge",
+          "profile_id": "sbg.profile.skirting.square_edge",
+          "height_mm": 70,
+          "thickness_mm": 18
+        },
+        "anchor": "outer"
+      },
+      "reference_parameters": {
+        "schema": "sbg.parent.wall/1.0.0",
+        "stable_sbg_id": "wall-1792879903.8440018",
+        "revision": 1,
+        "profile_name": "Cladding - NSW",
+        "assembly_id": "sbg.wall.external.cladding.120",
+        "classification": "external",
+        "external_side": "Right",
+        "ceiling_junction": "Square set",
+        "cornice_sides": "Inside",
+        "wall_height_mm": 2700.0,
+        "top_profile": "standard",
+        "top_profile_pitch_degrees": 5.0,
+        "top_profile_points_mm": [],
+        "construction_type": "cladding",
+        "overall_thickness_mm": 135.0,
+        "external_finish_mm": 15.0,
+        "external_cavity_mm": 20.0,
+        "frame_type": "timber",
+        "stud_material_id": "sbg.material.timber.framing.default",
+        "stud_depth_mm": 90.0,
+        "stud_width_mm": 45,
+        "stud_spacing_mm": 600.0,
+        "top_plate_count": 2,
+        "bottom_plate_count": 1,
+        "nogs_enabled": true,
+        "nog_spacing_mm": 1350.0,
+        "sarking_enabled": true,
+        "insulation_enabled": true,
+        "internal_lining_mm": 10.0,
+        "external_finish_material_id": "au.fresh.79c4b2b747e163b54e6d55da",
+        "external_finish_material_name": "Weathertex Classic Smooth 200mm 3660 × 200 mm",
+        "sarking_or_membrane_material_id": "au.fresh.3543312d359c5358eeb7c278",
+        "insulation_material_id": "au.fresh.0522f3a09e9d9231ce82a009",
+        "internal_lining_material_id": "sbg.material.plasterboard.standard",
+        "brick_sill_rule": false,
+        "brick_sill_projection_mm": 0,
+        "external_architrave_rule_mm": 70.0,
+        "header_strategy": "timber_header_engineering_review",
+        "opening_rule_set": "sbg.au.residential.opening/1.0",
+        "jamb_layout": "double_king_and_jack_studs",
+        "include_cripple_studs_below_sill": true,
+        "include_cripple_studs_above_header": true,
+        "header_depth_mm": 140,
+        "header_thickness_mm": 35,
+        "opening_bearing_mm": 45,
+        "masonry_lintel_height_mm": 100,
+        "masonry_lintel_leg_mm": 75,
+        "masonry_lintel_recess_mm": 20,
+        "brick_sill_thickness_mm": 110,
+        "brick_sill_depth_mm": 230,
+        "external_finish_down_mm": 0.0,
+        "external_finish_up_mm": 0.0,
+        "footing_enabled": false,
+        "pier_schedule": [],
+        "engineering_review_required": true,
+        "tag_set": [
+          "SB_WALL_EXTERNAL_FINISH",
+          "SB_WALL_CAVITY",
+          "SB_WALL_SARKING",
+          "SB_WALL_FRAMING",
+          "SB_WALL_INSULATION",
+          "SB_WALL_INTERNAL_LINING"
+        ],
+        "opening_schedule": [],
+        "header_height_mm": 2100.0,
+        "load_bearing": "Yes (Floor Load & Roof Load)",
+        "sarking_or_membrane_material_name": "Bradford Thermoseal ResiWrap 30m x 1350mm [108879]",
+        "insulation_material_name": "Bradford SoundScreen with Comfort Touch Technology Wall Batts R2.5 1200mm x 600mm [493937]",
+        "assembly_layers": [
+          {
+            "id": "finish",
+            "role": "finish",
+            "name": "Finish",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 15,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "sbg.material.external.finish.default",
+            "material_name": ""
+          },
+          {
+            "id": "cavity",
+            "role": "cavity",
+            "name": "Cavity",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 20,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": null,
+            "material_name": null
+          },
+          {
+            "id": "membrane",
+            "role": "membrane",
+            "name": "Membrane",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 0,
+            "representation": "recorded",
+            "position": "outside_face_of_frame",
+            "material_id": "au.fresh.3543312d359c5358eeb7c278",
+            "material_name": "Bradford Thermoseal ResiWrap 30m x 1350mm [108879]"
+          },
+          {
+            "id": "frame",
+            "role": "frame",
+            "name": "Frame",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 90,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "sbg.material.timber.framing.default",
+            "material_name": null
+          },
+          {
+            "id": "insulation",
+            "role": "insulation",
+            "name": "Insulation",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 0,
+            "representation": "recorded",
+            "position": "within_frame",
+            "material_id": "au.fresh.0522f3a09e9d9231ce82a009",
+            "material_name": "Bradford SoundScreen with Comfort Touch Technology Wall Batts R2.5 1200mm x 600mm [493937]"
+          },
+          {
+            "id": "lining",
+            "role": "lining",
+            "name": "Lining",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 10,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "sbg.material.plasterboard.standard",
+            "material_name": null
+          }
+        ],
+        "skirting": {
+          "enabled": true,
+          "drawn": true,
+          "profile": "Square edge",
+          "profile_id": "sbg.profile.skirting.square_edge",
+          "height_mm": 70.0,
+          "thickness_mm": 18.0
+        },
+        "masonry_finish": "None"
+      }
+    }
+  },
+  "internal_wall": {
+    "id": "au.preset.internal-wall",
+    "name": "Default internal wall",
+    "specification": {
+      "fields": {
+        "wall_height_mm": "2700.0",
+        "header_height_mm": "2100",
+        "wall_type": "Internal Only",
+        "external_side": "Right",
+        "external_cavity_mm": "0",
+        "load_bearing": "Yes (Floor Load & Roof Load)",
+        "top_profile": "standard",
+        "top_profile_pitch_degrees": "5.0",
+        "frame_type": "timber",
+        "framing_material": "Hyne T2 Blue framing 90 × 45 mm",
+        "stud_spacing_mm": "600",
+        "nog_spacing_mm": "1350",
+        "top_plate_count": "1",
+        "external_material": "Gyprock 10mm Standard",
+        "internal_masonry": "Austral Access Ash",
+        "internal_masonry_finish": "None",
+        "internal_masonry_finish_colour_hex": "#e4e2d5",
+        "masonry_finish": "None",
+        "internal_lining": "Gyprock 10mm Standard",
+        "ceiling_junction": "Square set",
+        "cornice_sides": "Both",
+        "external_finish_down_mm": "0",
+        "external_finish_up_mm": "0"
+      },
+      "assembly": {
+        "layers": [
+          {
+            "id": "finish",
+            "role": "finish",
+            "name": "Finish",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 10,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "sbg.material.external.finish.default",
+            "material_name": ""
+          },
+          {
+            "id": "cavity",
+            "role": "cavity",
+            "name": "Cavity",
+            "core": true,
+            "enabled": false,
+            "thickness_mm": 0,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": null,
+            "material_name": null
+          },
+          {
+            "id": "membrane",
+            "role": "membrane",
+            "name": "Membrane",
+            "core": true,
+            "enabled": false,
+            "thickness_mm": 0,
+            "representation": "recorded",
+            "position": "outside_face_of_frame",
+            "material_id": "sbg.material.sarking.default",
+            "material_name": null
+          },
+          {
+            "id": "frame",
+            "role": "frame",
+            "name": "Frame",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 90,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "sbg.material.timber.framing.default",
+            "material_name": null
+          },
+          {
+            "id": "insulation",
+            "role": "insulation",
+            "name": "Insulation",
+            "core": true,
+            "enabled": false,
+            "thickness_mm": 0,
+            "representation": "recorded",
+            "position": "within_frame",
+            "material_id": "au.fresh.a4fead6b0dd7b0f1a1e13f92",
+            "material_name": "Bradford Enviroseal CW Wall Wrap 50m x 1500mm [134863]"
+          },
+          {
+            "id": "lining",
+            "role": "lining",
+            "name": "Lining",
+            "core": true,
+            "enabled": true,
+            "thickness_mm": 10,
+            "representation": "drawn",
+            "position": "outside_to_inside",
+            "material_id": "sbg.material.plasterboard.standard",
+            "material_name": null
+          }
+        ],
+        "components": {},
+        "skirting": {
+          "enabled": true,
+          "drawn": true,
+          "profile": "Square edge",
+          "profile_id": "sbg.profile.skirting.square_edge",
+          "height_mm": 70,
+          "thickness_mm": 18
+        }
+      }
+    }
+  },
+  "floor": {
+    "id": "au.preset.floor",
+    "name": "Default slab / floor",
+    "specification": {
+      "assembly_kind": "slab",
+      "construction": {
+        "topping_mm": 100.0,
+        "edge_mm": 400.0,
+        "pod_height_mm": 300.0,
+        "pod_mm": 1090.0,
+        "rib_mm": 110.0,
+        "rebate_width_mm": 159.99999999999997,
+        "rebate_drop_mm": 171.99999999999997,
+        "type": "Waffle pod slab",
+        "floor_materials": {
+          "concrete": {
+            "id": "au.fresh.56a7992cbd2e8b87886daedd",
+            "name": "Concrete N25 (25 MPa)"
+          },
+          "pods": {
+            "id": "au.fresh.bb84950272e2f0b4b1715508",
+            "name": "StyroPod 1090 × 1090 × 300 mm"
+          }
+        },
+        "recorded_floor_layers": []
+      }
+    }
+  },
+  "roof": {
+    "id": "au.preset.roof",
+    "name": "Default roof",
+    "specification": {
+      "kind": "roof",
+      "choices": {
+        "roof_material_id": "au.lysaght.558aa09ab125de5de1e2478f",
+        "roof_layer_enabled": {
+          "roof_insulation_material_id": true,
+          "roof_sarking_material_id": false
+        },
+        "show_blanket": false,
+        "roof_insulation_material_id": "au.fresh.532fde9b4a3ea699c49599cf",
+        "roof_sarking_material_id": "au.fresh.298958da62c8375ad42683ab",
+        "roof_battens_material_id": "au.fresh.9baf1a010c34e199ad896c34",
+        "fascia_material_id": "au.lysaght.3ebc3df26d10b1e28d98eca6",
+        "gutter_material_id": "au.lysaght.3ee5b298f60c81c4527a4852",
+        "fascia_colour_id": "match_roof",
+        "gutter_colour_id": "match_roof",
+        "roof_framing_material_id": "au.fresh.5629074761aecc11c76a30e2",
+        "roof_lining_material_id": "au.fresh.e2f6613d91416cfeeff3e6ef",
+        "roof_insulation_applied": true
+      }
+    }
+  },
+  "ceiling": {
+    "id": "au.preset.ceiling",
+    "name": "Default ceiling",
+    "specification": {
+      "ceiling_shape": "Flat",
+      "ceiling_junction": "Square set",
+      "ceiling_cornice_profile": null,
+      "ceiling_insulation_material_id": "au.fresh.59f1504bdcd965459e5484ac",
+      "ceiling_layers": [
+        {
+          "material": "Gyprock 10mm Standard",
+          "material_id": null,
+          "enabled": true,
+          "thickness_mm": 10
+        }
+      ]
+    }
+  }
+}

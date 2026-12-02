@@ -1,0 +1,4296 @@
+[
+  {
+    "id": "sbg.hardware.omni-allure.exterior",
+    "name": "Gainsborough Omni Allure 600 - exterior pull and cylinder",
+    "category": "Hardware",
+    "brand": "Gainsborough (community model)",
+    "origin": "catalogue",
+    "subgroup": "External entrance",
+    "asset_kind": "door_hardware_component",
+    "source": "https://3dwarehouse.sketchup.com/model/147037db-83f4-431a-a33f-749edf5fa369/Gainsborough-Omni-Allure-pull-handle",
+    "source_author": "James T.",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot"
+    ],
+    "function": "Entrance - exterior visual component",
+    "image_path": "hardware-trial-20261026/omni-allure.png",
+    "notes": "Original Warehouse model: exterior pull, plate and cylinder only. Interior lever, concealed mechanism and installation certification are not represented. Native model dimensions retained; not a manufacturer-certified BIM object.",
+    "parts": [
+      {
+        "file": "hardware-trial-20261026/omni-allure-exterior.skp",
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          40,
+          0,
+          57.46669053696524
+        ],
+        "datum": "Cylinder centre",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 60,
+        "sha256": "3a139126d62074daf87e09565b5bd5525d66bbc6cf237547c5fcf719bad40027"
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot"
+    ]
+  },
+  {
+    "id": "sbg.hardware.iver-verona.passage",
+    "name": "Iver Verona round-rose passage lever pair",
+    "category": "Hardware",
+    "brand": "Iver (community model)",
+    "origin": "catalogue",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "source": "https://3dwarehouse.sketchup.com/model/cb269978-8e06-403e-b0b3-970843f69293/FlexDoor-Iver-Verona-Door-Lever-Handle-on-Round-Rose",
+    "source_author": "Gil P.",
+    "allowed_door_types": [
+      "internal_hinged"
+    ],
+    "function": "Passage",
+    "image_path": "hardware-trial-20261026/iver-verona.jpg",
+    "notes": "Lever component extracted from the original Warehouse model and placed independently on both faces without stretching to door thickness. Passage appearance only; no privacy mechanism or manufacturer certification is claimed. Native component geometry retained.",
+    "parts": [
+      {
+        "file": "hardware-trial-20261026/iver-verona-face.skp",
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          1448.234515,
+          2.00000078277736,
+          1055
+        ],
+        "datum": "Lever rose centre",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 60,
+        "sha256": "04e511da431abb2b01dc94b4d5484dfcfb0ab1c0de317f8867cb4156c3b94418"
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.internal_hinged"
+    ]
+  },
+  {
+    "id": "sbg.hardware.dline.14311602013",
+    "name": "d line Ball Knob Handle - 14311602013",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14311602013",
+    "description": "Pair 8x8mm, Snap on cover 30/38mm, 33-49mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-ball-knob-handle/",
+    "image_path": "hardware-dline-20261026/14311602013/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "b1e52f65e27ae7ea27d0b4a5665e76e4e31c7283dda3b54b0db4f29cd8197c3e",
+        "file": "hardware-dline-20261026/14311602013/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "7709d3e764de73e6a0fdb948f4a92d35af9656e9f1ca96a325242464aafa9e9e",
+        "file": "hardware-dline-20261026/14311602013/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 48.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 6674,
+      "Area": 0.0158132681840237,
+      "Volume": 0.00017498440142652
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14041602011",
+    "name": "d line Lever Handle L - 14041602011",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14041602011",
+    "description": "14L, Pair, 8x8mm, Snap on cover 30/38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14041602011/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "3db8d64608ed6d2d236ea4587e90d190da980ca09afe6d0cc65863a45045b313",
+        "file": "hardware-dline-20261026/14041602011/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "c124267b6b29dc2314f5dde085a5a309f7ef3b48e756b333d3eb8b2cd08b052a",
+        "file": "hardware-dline-20261026/14041602011/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 35.0,
+      "HandleLength": 110.0,
+      "HandleThickness": 14.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2980,
+      "Area": 0.0109611554611585,
+      "Volume": 5.85187903686418e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14041202010",
+    "name": "d line Lever Handle L - 14041202010",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14041202010",
+    "description": "14L, Pair, 8x8mm, Solid rose cc 38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14041202010/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "aadbae46cdd5fd93f5dff6c51fae45add826e2de04b56a4bf6d5bdf16e4a3464",
+        "file": "hardware-dline-20261026/14041202010/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "2ae72d29778c6e5d47a0f80a95d7ab0b2f02b94ca06cda9ae4cd13517b5739cb",
+        "file": "hardware-dline-20261026/14041202010/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 35.0,
+      "HandleLength": 110.0,
+      "HandleThickness": 14.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2981,
+      "Area": 0.0109611554611585,
+      "Volume": 5.85187903686418e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14041102010",
+    "name": "d line Lever Handle L - 14041102010",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14041102010",
+    "description": "14L, Pair, 8x8mm, Solid rose cc 30mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14041102010/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "46777a9aff364b987a4c0b271235dc1472eabdd42a377042a8f1d14bb9f0e6f8",
+        "file": "hardware-dline-20261026/14041102010/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "4290f7eae4dc30867522fd6d22d61b30bb9bd6df1850a356ae085b93eb10274c",
+        "file": "hardware-dline-20261026/14041102010/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 35.0,
+      "HandleLength": 110.0,
+      "HandleThickness": 14.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2980,
+      "Area": 0.0109611554611585,
+      "Volume": 5.85187903686418e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14101602011",
+    "name": "d line Lever Handle L - 14101602011",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14101602011",
+    "description": "16L, Pair, 8x8mm, Snap on cover 30/38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14101602011/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "d727e471a7b7bec7eccb63b3c256e93ff6dd4906133648e6fde418bccb099bdb",
+        "file": "hardware-dline-20261026/14101602011/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "c07715048adb22abfc4d5558da8204a837bfc7dd0a8fa6f2f9224816791e69df",
+        "file": "hardware-dline-20261026/14101602011/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 46.0,
+      "HandleLength": 112.0,
+      "HandleThickness": 18.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 3030,
+      "Area": 0.0125420033714663,
+      "Volume": 7.65246249033581e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14101602029",
+    "name": "d line Lever Handle L - 14101602029",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14101602029",
+    "description": "16L, Pair, 8x8mm, Snap on cover, 30/38mm, 59-85mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14101602029/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "fe47e26717477c518ab63ac1371537f465adb25fe3cb466739adaad0d7af5b5c",
+        "file": "hardware-dline-20261026/14101602029/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "99bcd99ae3ac8a144e85a6c33b399b690c81b673d0bfe383286b0f3f9af0872c",
+        "file": "hardware-dline-20261026/14101602029/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 46.0,
+      "HandleLength": 112.0,
+      "HandleThickness": 18.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 3030,
+      "Area": 0.0125420033714663,
+      "Volume": 7.65246249033581e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14101102018",
+    "name": "d line Lever Handle L - 14101102018",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14101102018",
+    "description": "16L, Pair, 8x8mm, Solid rose cc 30mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14101102018/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "e4cb8b3164e700910ffa25f088a8b7ca34a9f4572e1c3580e55cab59c801d42e",
+        "file": "hardware-dline-20261026/14101102018/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "2e1f560b6c35a2dccc60c4fb45ae61a19426f1628af1829c470aca4ea3ab9744",
+        "file": "hardware-dline-20261026/14101102018/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 46.0,
+      "HandleLength": 112.0,
+      "HandleThickness": 18.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 3031,
+      "Area": 0.0125420033714663,
+      "Volume": 7.65246249033581e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14101202012",
+    "name": "d line Lever Handle L - 14101202012",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14101202012",
+    "description": "16L, Pair, 8x8mm, Solid rose cc 38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14101202012/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "3d5fa583fa4c3af71db4278536fd35f72b97c5a585b7960d802030e10aa1e8a7",
+        "file": "hardware-dline-20261026/14101202012/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "0e847a4601f3bfc5befaccdb09e82f49c9cbb9620346fbc5f3732a46bb145010",
+        "file": "hardware-dline-20261026/14101202012/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 46.0,
+      "HandleLength": 112.0,
+      "HandleThickness": 18.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 3031,
+      "Area": 0.0125420033714663,
+      "Volume": 7.65246249033581e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14101102026",
+    "name": "d line Lever Handle L - 14101102026",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14101102026",
+    "description": "16L, Pair, 8x8mm, Solid rose cc 30mm, 59-85mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14101102026/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "e13a4819829ba4e03785e8949a4188dc162a997364747ea14655c33ce1885118",
+        "file": "hardware-dline-20261026/14101102026/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "e424a6bcb62cd13f7c533c399b6ca113e0ff96a2cd0f9fe42255e4000e9900d9",
+        "file": "hardware-dline-20261026/14101102026/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 46.0,
+      "HandleLength": 112.0,
+      "HandleThickness": 18.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 3030,
+      "Area": 0.0125420033714663,
+      "Volume": 7.65246249033581e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14101202021",
+    "name": "d line Lever Handle L - 14101202021",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14101202021",
+    "description": "16L, Pair, 8x8mm, Solid rose cc 38mm, 59-85mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14101202021/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "fd89ec15488e366fef14a5072880fa300db2b52e0e7350592fe297693d3d4580",
+        "file": "hardware-dline-20261026/14101202021/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "713328e1be11692405fb995c2f257ca03f9626a556107a2b56635321d9daaff3",
+        "file": "hardware-dline-20261026/14101202021/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 46.0,
+      "HandleLength": 112.0,
+      "HandleThickness": 18.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 3031,
+      "Area": 0.0125420033714663,
+      "Volume": 7.65246249033581e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14161602010",
+    "name": "d line Lever Handle L - 14161602010",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14161602010",
+    "description": "19L, Pair, 8x8mm, Snap on cover 30/38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14161602010/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "e35b01ad3f90deab6271b153aba2fa64ca77216b1f0332b67d52fb3f04788e24",
+        "file": "hardware-dline-20261026/14161602010/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "b133803e29d5c36aa40ec1202739b236c5d78be2d85213e81d416338f010175b",
+        "file": "hardware-dline-20261026/14161602010/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 48.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2995,
+      "Area": 0.0145171881705608,
+      "Volume": 0.000105121568396196
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14161602028",
+    "name": "d line Lever Handle L - 14161602028",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14161602028",
+    "description": "19L, Pair, 8x8mm, Snap on cover 30/38mm, 59-85mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14161602028/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "59607f615ca96f2f9f558a24d83ce3d2f5d9c09955c5de6166b2de51f9df853c",
+        "file": "hardware-dline-20261026/14161602028/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "215a98f6129114db5ae93459d84c7518d16a3a43d5e58302c5f92d84a6008e27",
+        "file": "hardware-dline-20261026/14161602028/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 48.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2994,
+      "Area": 0.0145171881705608,
+      "Volume": 0.000105121568396196
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14161202010",
+    "name": "d line Lever Handle L - 14161202010",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14161202010",
+    "description": "19L, Pair, 8x8mm, Solid rose cc 38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14161202010/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "0e91c802202c1794193ddf41a42af0b81cd63afbea80a4650db85c4d4f36352d",
+        "file": "hardware-dline-20261026/14161202010/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "d2cec43854a1f93cade5bb58d7a8ab452a4b3821d852ac54abed93025235b15e",
+        "file": "hardware-dline-20261026/14161202010/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 48.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2994,
+      "Area": 0.0145171881705608,
+      "Volume": 0.000105121568396196
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14161102017",
+    "name": "d line Lever Handle L - 14161102017",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14161102017",
+    "description": "19L, Pair, 8x8mm, Solid rose cc 30mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-l/",
+    "image_path": "hardware-dline-20261026/14161102017/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "485fcc947e2379058d8e52f824f2c5cd8236e112cd56a8b132cefca66d178cbf",
+        "file": "hardware-dline-20261026/14161102017/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "da371f6e9c8f5f43e9aced76d3ee140b0a511b482c8f38602d37dfae4c33e776",
+        "file": "hardware-dline-20261026/14161102017/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 48.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2995,
+      "Area": 0.0145171881705608,
+      "Volume": 0.000105121568396196
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14121602017",
+    "name": "d line Lever Handle U - 14121602017",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14121602017",
+    "description": "16U pair, 8x8mm, Snap on cover, 30/38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-u/",
+    "image_path": "hardware-dline-20261026/14121602017/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "f79467c92dcef6d54addd865bf0c0bb16a6400ea3e0ff89f32c2cbe3bfcd6b67",
+        "file": "hardware-dline-20261026/14121602017/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "75591de7f4da2cdc848861a7e8a4b4bdc71f2679a214f8f39659ea3d3b1bc368",
+        "file": "hardware-dline-20261026/14121602017/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 46.0,
+      "HandleLength": 120.0,
+      "HandleThickness": 16.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 4477,
+      "Area": 0.0143055139517014,
+      "Volume": 9.06345565531227e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14121102014",
+    "name": "d line Lever Handle U - 14121102014",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14121102014",
+    "description": "16U pair, 8x8mm, Solid rose, cc 30mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-u/",
+    "image_path": "hardware-dline-20261026/14121102014/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "5cd9a6e7635f0d64925cc0ba93bf0fe814e51dd1a6e9384f61e29552e66881c5",
+        "file": "hardware-dline-20261026/14121102014/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "59f16697164bf4714da47f4395858a56d46ff7c475a6b62a47f58819f9d7194d",
+        "file": "hardware-dline-20261026/14121102014/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 46.0,
+      "HandleLength": 120.0,
+      "HandleThickness": 16.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 4477,
+      "Area": 0.0143055139517014,
+      "Volume": 9.06345565531227e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14181602016",
+    "name": "d line Lever Handle U - 14181602016",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14181602016",
+    "description": "19U pair, 8x8mm, Snap on cover, 30/38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-u/",
+    "image_path": "hardware-dline-20261026/14181602016/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "c263a6c4a461dc5a642132ed4c91bce181013fedd798bf102ff2d39b721b92f1",
+        "file": "hardware-dline-20261026/14181602016/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "a4bcca3cedfc1b48edcc48ee38baea3ce41951a30686b83f3ccde8844d6c19be",
+        "file": "hardware-dline-20261026/14181602016/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 48.5,
+      "HandleLength": 125.0,
+      "HandleThickness": 19.4935393904557,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 4516,
+      "Area": 0.0164673913506226,
+      "Volume": 0.000123651230167041
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14251602010",
+    "name": "d line Lever Handle Ff - 14251602010",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14251602010",
+    "description": "Snap on cover 30/38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-ff/",
+    "image_path": "hardware-dline-20261026/14251602010/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "7587d029923d8664d7cd2749c8f10af661d1fecc4961794789c8e06b1113f79d",
+        "file": "hardware-dline-20261026/14251602010/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "4db27a2ff852ebaa33b5ff7838761d3848b0f6cdd111e3cf2b7c5121eba59e8a",
+        "file": "hardware-dline-20261026/14251602010/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 51.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2418,
+      "Area": 0.0147155365373544,
+      "Volume": 0.000105886692487436
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14021602010",
+    "name": "d line Lever Handle Ffg - 14021602010",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14021602010",
+    "description": "19FFG pair, 8x8mm, Snap on cover cc 30/38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-ffg/",
+    "image_path": "hardware-dline-20261026/14021602010/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "f1692818e18a66e390247a39e3c2dbb8455e6b55de19c820484827f4fc5cef98",
+        "file": "hardware-dline-20261026/14021602010/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "8d3c43ca94dafe03c1ca1b1718b43e88af20213a72f21e4c5c1c9b090cc4438f",
+        "file": "hardware-dline-20261026/14021602010/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 51.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2179,
+      "Area": 0.0151649679947358,
+      "Volume": 0.000111273940368866
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14021102010",
+    "name": "d line Lever Handle Ffg - 14021102010",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14021102010",
+    "description": "19FFG pair, 8x8mm, Solid rose cc 30mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-ffg/",
+    "image_path": "hardware-dline-20261026/14021102010/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "9f1b707743f7eb2236f9617f6faabcc5effa62d56669ab743de8cac8e31ddb9a",
+        "file": "hardware-dline-20261026/14021102010/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "e109bb25b1ed18d4a2ee39611586486d242d7acd36a4c33727ba283ff41194bc",
+        "file": "hardware-dline-20261026/14021102010/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 51.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2179,
+      "Area": 0.0151649679947358,
+      "Volume": 0.000111273940368866
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14031602010",
+    "name": "d line Lever Handle Ffu - 14031602010",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14031602010",
+    "description": "19FFU pair, 8x8mm, Snap on cover, 30/38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-ffu/",
+    "image_path": "hardware-dline-20261026/14031602010/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "f3e5f9beb8c94bffb00d75bfff5e4cf82aeb15c315e42552828e046e4d52d3fc",
+        "file": "hardware-dline-20261026/14031602010/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "119eab7747910c8be0c213b9a4e02b06f705c4053472d2550c58151dd06b5254",
+        "file": "hardware-dline-20261026/14031602010/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 51.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2722,
+      "Area": 0.0171049096484658,
+      "Volume": 0.000129704699809908
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14031602020",
+    "name": "d line Lever Handle Ffu - 14031602020",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14031602020",
+    "description": "19FFU pair, 8x8mm, Snap on cover, 30/38mm, 59-85mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-lever-handle-ffu/",
+    "image_path": "hardware-dline-20261026/14031602020/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "e140b2ad7be16da679e71e6d480448936e3163a061b5e48d116a69435ba77a47",
+        "file": "hardware-dline-20261026/14031602020/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "37eab47f038649b480736bacb17fa4c8830c3424de87327a46601d813715797e",
+        "file": "hardware-dline-20261026/14031602020/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 51.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 2722,
+      "Area": 0.0171049096484658,
+      "Volume": 0.000129704699809908
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.12404474030",
+    "name": "d line Lever Handle Aj97 Small - 12404474030",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "12404474030",
+    "description": "Solid rose, cc 30mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/arne-jacobsen-collection-lever-handle-aj97-small/",
+    "image_path": "hardware-dline-20261026/12404474030/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "4c9e3015c6299ce19507bab88f53ffcb30609e78d19886b407195a297bf418b2",
+        "file": "hardware-dline-20261026/12404474030/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "064670d6ea582bc63b72cdab8ee97698e380101dc24e898b44da057e953febbe",
+        "file": "hardware-dline-20261026/12404474030/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 47.0,
+      "HandleLength": 99.0,
+      "HandleThickness": 30.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.0,
+      "id": 465997,
+      "Area": 0.00453845501860382,
+      "Volume": 1.56853493517721e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.12404474038",
+    "name": "d line Lever Handle Aj97 Small - 12404474038",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "12404474038",
+    "description": "Solid rose, cc 38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/arne-jacobsen-collection-lever-handle-aj97-small/",
+    "image_path": "hardware-dline-20261026/12404474038/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "5d51b73aa8f16b00182bbbe17f389e7d64c6f35a59320291fc5d79b722fba813",
+        "file": "hardware-dline-20261026/12404474038/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "cfcb1b6c58cd9ab14adce6bdfcd20716193a0e70921dc52bed4b5ed2be35edd9",
+        "file": "hardware-dline-20261026/12404474038/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 47.0,
+      "HandleLength": 99.0,
+      "HandleThickness": 30.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.0,
+      "id": 465998,
+      "Area": 0.00453845501860382,
+      "Volume": 1.56853493517721e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.12404374001",
+    "name": "d line Lever Handle Aj97 Small - 12404374001",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "12404374001",
+    "description": "Snap on cover, 30/38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/arne-jacobsen-collection-lever-handle-aj97-small/",
+    "image_path": "hardware-dline-20261026/12404374001/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "6babd75331e6921471bebb8001074fa3c6b9068a87800f62e5046f7fe5d096cd",
+        "file": "hardware-dline-20261026/12404374001/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "5d636c005d1b3b2fc969ac87835af9dfed350c2a70e9485a8e3ff35c40af678b",
+        "file": "hardware-dline-20261026/12404374001/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 47.0,
+      "HandleLength": 99.0,
+      "HandleThickness": 30.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.0,
+      "id": 465997,
+      "Area": 0.00453845501860382,
+      "Volume": 1.56853493517721e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.12405474030",
+    "name": "d line Lever Handle Aj111 Large - 12405474030",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "12405474030",
+    "description": "Solid rose, cc 30mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/arne-jacobsen-collection-lever-handle-aj111-large/",
+    "image_path": "hardware-dline-20261026/12405474030/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "f40638de5f69ae59d939bd75cb29bdf57fdfd5036dc05a0a5287925efe321082",
+        "file": "hardware-dline-20261026/12405474030/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "72744010ca598ea22cd2509c46213211528ca950cc539506f10f77f35b3140d5",
+        "file": "hardware-dline-20261026/12405474030/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 35.0,
+      "HandleLength": 114.0,
+      "HandleThickness": 38.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 517909,
+      "Area": 0.00454017054718789,
+      "Volume": 1.57281758225016e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.12405474038",
+    "name": "d line Lever Handle Aj111 Large - 12405474038",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "12405474038",
+    "description": "Solid rose, cc 38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/arne-jacobsen-collection-lever-handle-aj111-large/",
+    "image_path": "hardware-dline-20261026/12405474038/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "0b10b5f950d3a6239258426696564fbd955e9d1883b127f79130901209de6a4b",
+        "file": "hardware-dline-20261026/12405474038/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "a39590a1c7bbdd1de634730535da5e836a0d9d21ab6f5b0a5ecb3a77edb71581",
+        "file": "hardware-dline-20261026/12405474038/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 35.0,
+      "HandleLength": 114.0,
+      "HandleThickness": 38.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 517909,
+      "Area": 0.00454017054718789,
+      "Volume": 1.57281758225016e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.12405374003",
+    "name": "d line Lever Handle Aj111 Large - 12405374003",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "12405374003",
+    "description": "Snap on cover, 30/38mm, 33-59mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/arne-jacobsen-collection-lever-handle-aj111-large/",
+    "image_path": "hardware-dline-20261026/12405374003/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "84519c9644c3800754d70d3d53f21b6ee5a2d9a70ebb2ecdfb79691cfc425103",
+        "file": "hardware-dline-20261026/12405374003/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "af22c2888ff04fc0a3ca2eb3a79ae6f777c4388c629abdb9efd5bf0cfb56cd39",
+        "file": "hardware-dline-20261026/12405374003/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 35.0,
+      "HandleLength": 114.0,
+      "HandleThickness": 38.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 517910,
+      "Area": 0.00454017054718789,
+      "Volume": 1.57281758225016e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.06191702130",
+    "name": "d line Thumb Turn - 06191702130",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Privacy components",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "privacy",
+    "product_code": "06191702130",
+    "description": "Solid rose, cc 30 mm, ASSA",
+    "function": "Privacy turn",
+    "allowed_door_types": [
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/arne-jacobsen-collection-thumb-turn/",
+    "image_path": "hardware-dline-20261026/06191702130/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rear mounting plane",
+        "sha256": "f4c6bdf0265ed704bdcedc4c756e4495f993d6fc7f843cd908a5ab7662f992c9",
+        "file": "hardware-dline-20261026/06191702130/mounted.skp",
+        "mount_height_mm": 850,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.privacy.internal_hinged"
+    ],
+    "dimensions": {
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 90674
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14341602160",
+    "name": "d line Thumb Turn - 14341602160",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Privacy components",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "privacy",
+    "product_code": "14341602160",
+    "description": "snap on cover, cc 30 mm, ASSA / BODA",
+    "function": "Privacy turn",
+    "allowed_door_types": [
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-thumb-turn/",
+    "image_path": "hardware-dline-20261026/14341602160/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rear mounting plane",
+        "sha256": "6be042c84c784799a89ecaba501a91a192650ac2ed6aa0c6b3c0e31b117721ba",
+        "file": "hardware-dline-20261026/14341602160/mounted.skp",
+        "mount_height_mm": 850,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.privacy.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 35642
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14341002169",
+    "name": "d line Thumb Turn - 14341002169",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Privacy components",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "privacy",
+    "product_code": "14341002169",
+    "description": "Solid rose, cc 30 mm, ASSA",
+    "function": "Privacy turn",
+    "allowed_door_types": [
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-thumb-turn/",
+    "image_path": "hardware-dline-20261026/14341002169/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rear mounting plane",
+        "sha256": "931dc9d4a7a4ce5d48024797c8d71907d3189cb5adc1ddee64f7ee4515eafa83",
+        "file": "hardware-dline-20261026/14341002169/mounted.skp",
+        "mount_height_mm": 850,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.privacy.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 35642
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.12413174001",
+    "name": "d line Lever Handle - 12413174001",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "12413174001",
+    "description": "Snap on cover 30/38mm, 33-59mm, Pair",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/onen-collection-lever-handle/",
+    "image_path": "hardware-dline-20261026/12413174001/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "c6d8daa49c131d46015dbca84d2038d6c6fec55905c8aec092f38a0ad4e4c5bc",
+        "file": "hardware-dline-20261026/12413174001/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "a73c274180a75f860900a071ce65cf00ae03b9996a0e926c469044d76a318616",
+        "file": "hardware-dline-20261026/12413174001/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 37.0,
+      "HandleLength": 107.0,
+      "HandleThickness": 23.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.0,
+      "id": 61510,
+      "Area": 0.00453845501860382,
+      "Volume": 1.56853493517721e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.12413074019",
+    "name": "d line Lever Handle - 12413074019",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "12413074019",
+    "description": "Solid rose cc 30mm, 33-59mm, Pair",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/onen-collection-lever-handle/",
+    "image_path": "hardware-dline-20261026/12413074019/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "6d0350654c6384da223676129dbeb60d2f2ae4de5d29cbf953d3fb6b543e5f38",
+        "file": "hardware-dline-20261026/12413074019/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "34c5c3f96ad7a25c4fce9c180c2a01fa198e791ccc6c877d32f5c06db65999d6",
+        "file": "hardware-dline-20261026/12413074019/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": true
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 37.0,
+      "HandleLength": 107.0,
+      "HandleThickness": 23.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.0,
+      "id": 61510,
+      "Area": 0.00453845501860382,
+      "Volume": 1.56853493517721e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14965000004",
+    "name": "d line Floor Door Stop O40X22 Mm - 14965000004",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Door stops",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "stop",
+    "product_code": "14965000004",
+    "description": "\u00d840 x 22 mm, satin finish",
+    "function": "Floor door stop",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-floor-door-stop-o40x22-mm/",
+    "image_path": "hardware-dline-20261026/14965000004/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Mounting base",
+        "sha256": "42fc2e51bb439fe313ebb8b1ef5b1457e753b68936bc642c9e87438e94614b06",
+        "file": "hardware-dline-20261026/14965000004/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false,
+        "mount": "floor"
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.stop.external_hinged",
+      "door.hardware.stop.pivot",
+      "door.hardware.stop.internal_hinged"
+    ],
+    "dimensions": {
+      "Area": 0.00376957515193122,
+      "Volume": 2.51315483420269e-05,
+      "id": 281
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14508002000",
+    "name": "d line Floor Door Stop O70X30 Mm - 14508002000",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Door stops",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "stop",
+    "product_code": "14508002000",
+    "description": "\u00d870 x 30 mm, satin finish",
+    "function": "Floor door stop",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-floor-door-stop-o70x30-mm/",
+    "image_path": "hardware-dline-20261026/14508002000/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Mounting base",
+        "sha256": "1bf4c624cd8381a43bb3008a5e76910d0dca82645e39ef28dc4cfbd67e9b9bb4",
+        "file": "hardware-dline-20261026/14508002000/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false,
+        "mount": "floor"
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.stop.external_hinged",
+      "door.hardware.stop.pivot",
+      "door.hardware.stop.internal_hinged"
+    ],
+    "dimensions": {
+      "Area": 0.0109945451884111,
+      "Volume": 0.000115448050196186,
+      "id": 281
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14507002006",
+    "name": "d line Floor Door Stop - 14507002006",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Door stops",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "stop",
+    "product_code": "14507002006",
+    "description": "\u00d840 x 40 mm, SS body \u00d814 mm",
+    "function": "Floor door stop",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-floor-door-stop/",
+    "image_path": "hardware-dline-20261026/14507002006/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Mounting base",
+        "sha256": "81a09e7c37989c220dd216d5505a101ad784d7c5ff09603e41ab549612b1d3c3",
+        "file": "hardware-dline-20261026/14507002006/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false,
+        "mount": "floor"
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.stop.external_hinged",
+      "door.hardware.stop.pivot",
+      "door.hardware.stop.internal_hinged"
+    ],
+    "dimensions": {
+      "Area": 0.00444705489083764,
+      "Volume": 3.04710170536386e-05,
+      "id": 289
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14508002015",
+    "name": "d line Turtle Door Stop O80X15 Mm - 14508002015",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Door stops",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "stop",
+    "product_code": "14508002015",
+    "description": "\u00d880 x 15 mm, satin finish",
+    "function": "Floor door stop",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-turtle-door-stop-o80x15-mm/",
+    "image_path": "hardware-dline-20261026/14508002015/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Mounting base",
+        "sha256": "68fc6c362aeef10a29da50c960eba4f698855ae74954aebfa0792371c2a55a97",
+        "file": "hardware-dline-20261026/14508002015/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false,
+        "mount": "floor"
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.stop.external_hinged",
+      "door.hardware.stop.pivot",
+      "door.hardware.stop.internal_hinged"
+    ],
+    "dimensions": {},
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14347602028",
+    "name": "d line Toilet Indicator F Timber Door - 14347602028",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Privacy components",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "privacy",
+    "product_code": "14347602028",
+    "description": "CC 38 mm, 18-34 mm, 5 mm spindle",
+    "function": "Privacy turn",
+    "allowed_door_types": [
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-toilet-indicator-f-timber-door/",
+    "image_path": "hardware-dline-20261026/14347602028/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rear mounting plane",
+        "sha256": "80d4030aed480d90058bac0c68e2bcdb5290c8fd4dac0bedf818b8ccbc0e991a",
+        "file": "hardware-dline-20261026/14347602028/mounted.skp",
+        "mount_height_mm": 850,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.privacy.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 50198,
+      "Area": 0.00227824991284926,
+      "Volume": 7.87505194634278e-06
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14508002030",
+    "name": "d line Turtle Door Stop O80X30 Mm - 14508002030",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Door stops",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "stop",
+    "product_code": "14508002030",
+    "description": "\u00d880 x 30 mm, satin finish",
+    "function": "Floor door stop",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-turtle-door-stop-o80x30-mm/",
+    "image_path": "hardware-dline-20261026/14508002030/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Mounting base",
+        "sha256": "8d5c522c43c3d72deb9271ecabd76f261a9200b984a01f496cfe2d1ac6364298",
+        "file": "hardware-dline-20261026/14508002030/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false,
+        "mount": "floor"
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.stop.external_hinged",
+      "door.hardware.stop.pivot",
+      "door.hardware.stop.internal_hinged"
+    ],
+    "dimensions": {},
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14171002800",
+    "name": "d line Offset Knob Handle - 14171002800",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Internal passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14171002800",
+    "description": "Offset, w/M6 threaded bolt",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-offset-knob-handle/",
+    "image_path": "hardware-dline-20261026/14171002800/exterior.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "274759b239f2307492a8d9c54545c016cfeb2db4be1d6ae6bb1609af61f65246",
+        "file": "hardware-dline-20261026/14171002800/exterior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      },
+      {
+        "sides": [
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rose mounting face centre",
+        "sha256": "3823779ab64bac622bc3ecce1ff1bfc16452df4475b8e209408a57e8dcb36bae",
+        "file": "hardware-dline-20261026/14171002800/interior.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "DoorLeafThickness": 40.0,
+      "HandleClearance": 48.5,
+      "HandleLength": 117.0,
+      "HandleThickness": 19.0,
+      "RoseDiameter": 50.0,
+      "RoseHeight": 4.01092139418291,
+      "id": 295,
+      "Area": 0.00542586847826275,
+      "Volume": 5.96551644591743e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14401202120",
+    "name": "d line Pull Handle Straight - 14401202120",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14401202120",
+    "description": "14 straight 125 mm, Thread M8",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14401202120/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "4ff6e2eaa27642b7f27fa4ddbc5fd0158f343aecb1588cff1284400e3ae9717f",
+        "file": "hardware-dline-20261026/14401202120/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 125.0,
+      "Diameter": 14.0,
+      "Height": 125.0,
+      "Overhang": 43.0,
+      "id": 2117,
+      "Area": 0.00452976671849727,
+      "Volume": 3.06309490097009e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14401202308",
+    "name": "d line Pull Handle Straight - 14401202308",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14401202308",
+    "description": "14 straight 300 mm, Thread M8",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14401202308/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "211de87ea2d66a314c2a8bef246863cdd02da72c0a4f41d984c03e8b681dc085",
+        "file": "hardware-dline-20261026/14401202308/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 300.0,
+      "Diameter": 14.0,
+      "Height": 300.0,
+      "Overhang": 43.0,
+      "id": 2313,
+      "Area": 0.00837821771914476,
+      "Volume": 5.75701060142335e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14401202651",
+    "name": "d line Pull Handle Straight - 14401202651",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14401202651",
+    "description": "14 straight 650 mm, Thread M8",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14401202651/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "c4b55443c5e0bfb398d3f3e4d887fc487da37a9a988cc3d11959f6aa60bcd270",
+        "file": "hardware-dline-20261026/14401202651/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 650.0,
+      "Diameter": 14.0,
+      "Height": 650.0,
+      "Overhang": 43.0,
+      "id": 2507,
+      "Area": 0.0160751197204397,
+      "Volume": 0.000111448420023299
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14401402129",
+    "name": "d line Pull Handle Straight - 14401402129",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14401402129",
+    "description": "14 straight 125 mm, Bush",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14401402129/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "f8407b95a18612ac5ecbf5b8baa0720c63908269142b9223b3f5b7411f4c56d4",
+        "file": "hardware-dline-20261026/14401402129/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 125.0,
+      "Diameter": 14.0,
+      "Height": 125.0,
+      "Overhang": 43.0,
+      "id": 2117,
+      "Area": 0.00452976671849727,
+      "Volume": 3.06309490097009e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14401402307",
+    "name": "d line Pull Handle Straight - 14401402307",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14401402307",
+    "description": "14 straight 300 mm, Bush",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14401402307/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "53706c6ca53d0dedab088a7bfba31d276523125600a830d3f0384b6c042df50d",
+        "file": "hardware-dline-20261026/14401402307/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 300.0,
+      "Diameter": 14.0,
+      "Height": 300.0,
+      "Overhang": 43.0,
+      "id": 2313,
+      "Area": 0.00837821771914476,
+      "Volume": 5.75701060142335e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14401402650",
+    "name": "d line Pull Handle Straight - 14401402650",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14401402650",
+    "description": "14 straight 650 mm, Bush",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14401402650/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "2d0d2e7aa0e0c4c47e1ee4a02fa89cc0100dacb6443b9a292cdfa41ba49bd5af",
+        "file": "hardware-dline-20261026/14401402650/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 650.0,
+      "Diameter": 14.0,
+      "Height": 650.0,
+      "Overhang": 43.0,
+      "id": 2507,
+      "Area": 0.0160751197204397,
+      "Volume": 0.000111448420023299
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14421202304",
+    "name": "d line Pull Handle Straight - 14421202304",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14421202304",
+    "description": "19 straight 300 mm, Thread M8",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14421202304/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "011e6f7f8021f1b0ae47c38bcd49d300653b71e82548ca339de4aea1f1e5ec1c",
+        "file": "hardware-dline-20261026/14421202304/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 300.0,
+      "Diameter": 19.0,
+      "Height": 300.0,
+      "Overhang": 55.5,
+      "id": 2287,
+      "Area": 0.0120630730427839,
+      "Volume": 0.000111906041128528
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14421202405",
+    "name": "d line Pull Handle Straight - 14421202405",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14421202405",
+    "description": "19 straight 400 mm, Thread M8",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14421202405/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "89081dd01acb8b1b9a8097e145a22262697affff9ad18cbeb0393614c1fddb30",
+        "file": "hardware-dline-20261026/14421202405/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 400.0,
+      "Diameter": 19.0,
+      "Height": 400.0,
+      "Overhang": 55.5,
+      "id": 2337,
+      "Area": 0.0150475860636942,
+      "Volume": 0.000140258914827176
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14421202657",
+    "name": "d line Pull Handle Straight - 14421202657",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14421202657",
+    "description": "19 straight 650 mm, Thread M8",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14421202657/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "c22ab117b80f85cde292162206ea2b7f4b93e431a9a6c8e5900a41ab765c7230",
+        "file": "hardware-dline-20261026/14421202657/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 650.0,
+      "Diameter": 19.0,
+      "Height": 650.0,
+      "Overhang": 55.5,
+      "id": 2413,
+      "Area": 0.0225088686159699,
+      "Volume": 0.000211141099073796
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14421402303",
+    "name": "d line Pull Handle Straight - 14421402303",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14421402303",
+    "description": "19 straight 300 mm, Bush",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14421402303/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "49a6e9378eb0258e1560a78902d4c45f7fd75b4fec1af2bdafd77ee0e9b93f11",
+        "file": "hardware-dline-20261026/14421402303/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 300.0,
+      "Diameter": 19.0,
+      "Height": 300.0,
+      "Overhang": 55.5,
+      "id": 2288,
+      "Area": 0.0120630730427839,
+      "Volume": 0.000111906041128528
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14421402656",
+    "name": "d line Pull Handle Straight - 14421402656",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14421402656",
+    "description": "19 straight 650 mm, Bush",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14421402656/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "a283e8c86717099b5b4da3c3b06c34861e4614fd4edb068421e1bc23fba556b5",
+        "file": "hardware-dline-20261026/14421402656/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 650.0,
+      "Diameter": 19.0,
+      "Height": 650.0,
+      "Overhang": 55.5,
+      "id": 2412,
+      "Area": 0.0225088686159699,
+      "Volume": 0.000211141099073796
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14461402306",
+    "name": "d line Pull Handle Straight - 14461402306",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14461402306",
+    "description": "32 straight 300 mm, Bush",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight/",
+    "image_path": "hardware-dline-20261026/14461402306/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "d5120cc53dcf9d3074baf846914d90813e44ab7566daeb3c8f5b691fffe228f5",
+        "file": "hardware-dline-20261026/14461402306/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 300.0,
+      "Diameter": 32.0,
+      "Height": 300.0,
+      "Overhang": 64.0,
+      "id": 4588,
+      "Area": 0.0209370223795535,
+      "Volume": 0.000322126152329461
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14423402301",
+    "name": "d line Pull Handle Cranked - 14423402301",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14423402301",
+    "description": "19 cranked 300 mm, Bush",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-cranked/",
+    "image_path": "hardware-dline-20261026/14423402301/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "6c5ea0632ea97fe9150561e945bd3f75b3c4d3e16bb88dda71cbd7279d9f3682",
+        "file": "hardware-dline-20261026/14423402301/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 300.0,
+      "CrangDepth": 48.0,
+      "Diameter": 19.0,
+      "Height": 300.0,
+      "Overhang": 55.5,
+      "id": 4139,
+      "Area": 0.0155284612036102,
+      "Volume": 0.000139439765481649
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14423402653",
+    "name": "d line Pull Handle Cranked - 14423402653",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14423402653",
+    "description": "19 cranked 650 mm, Bush",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-cranked/",
+    "image_path": "hardware-dline-20261026/14423402653/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "622af7954c00cab966716de0d48944c8bf6de5fda859923546d51d679c9819bc",
+        "file": "hardware-dline-20261026/14423402653/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 650.0,
+      "CrangDepth": 48.0,
+      "Diameter": 19.0,
+      "Height": 650.0,
+      "Overhang": 55.5,
+      "id": 4268,
+      "Area": 0.0259742567767962,
+      "Volume": 0.000238674823426916
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14423202301",
+    "name": "d line Pull Handle Cranked - 14423202301",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14423202301",
+    "description": "19 cranked 300 mm, Thread M8",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-cranked/",
+    "image_path": "hardware-dline-20261026/14423202301/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "50e1fbbe0f3326b0428643dc111461431b36534bd6172e8e69a0eff2e36fd49e",
+        "file": "hardware-dline-20261026/14423202301/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 300.0,
+      "CrangDepth": 48.0,
+      "Diameter": 19.0,
+      "Height": 300.0,
+      "Overhang": 55.5,
+      "id": 4139,
+      "Area": 0.0155284612036102,
+      "Volume": 0.000139439765481649
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14423202654",
+    "name": "d line Pull Handle Cranked - 14423202654",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14423202654",
+    "description": "19 cranked 650 mm, Thread M8",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-cranked/",
+    "image_path": "hardware-dline-20261026/14423202654/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "d2af38f43f37b53b7833f71214b026bcc4e1306299672a5ad7b4cc7bdec476b1",
+        "file": "hardware-dline-20261026/14423202654/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 650.0,
+      "CrangDepth": 48.0,
+      "Diameter": 19.0,
+      "Height": 650.0,
+      "Overhang": 55.5,
+      "id": 4268,
+      "Area": 0.0259742567767962,
+      "Volume": 0.000238674823426916
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14443402307",
+    "name": "d line Pull Handle Cranked - 14443402307",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14443402307",
+    "description": "25 cranked 300 mm, Bush",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-cranked/",
+    "image_path": "hardware-dline-20261026/14443402307/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "7e198ca5833491cb62e42b8a007cc30bff848126954bafade9a871f874c40ebf",
+        "file": "hardware-dline-20261026/14443402307/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 300.0,
+      "CrangDepth": 70.0,
+      "Diameter": 25.0,
+      "Height": 300.0,
+      "Overhang": 57.5,
+      "id": 3952,
+      "Area": 0.0231525407286351,
+      "Volume": 0.000270999356056788
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14443402650",
+    "name": "d line Pull Handle Cranked - 14443402650",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14443402650",
+    "description": "25 cranked 650 mm, Bush",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-cranked/",
+    "image_path": "hardware-dline-20261026/14443402650/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "240b40d6b485229f8be9b72bbe27ce7587ba073a6f3355974eac65a4766b6d9e",
+        "file": "hardware-dline-20261026/14443402650/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 650.0,
+      "CrangDepth": 70.0,
+      "Diameter": 25.0,
+      "Height": 650.0,
+      "Overhang": 57.5,
+      "id": 4205,
+      "Area": 0.0368970085880905,
+      "Volume": 0.000442805204299979
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14443202308",
+    "name": "d line Pull Handle Cranked - 14443202308",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14443202308",
+    "description": "25 cranked 300 mm, Thread M10",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-cranked/",
+    "image_path": "hardware-dline-20261026/14443202308/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "70401a6b5b795c5d2f8880885b904989f3df156afa2286cd124e297092abcd3a",
+        "file": "hardware-dline-20261026/14443202308/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 300.0,
+      "CrangDepth": 70.0,
+      "Diameter": 25.0,
+      "Height": 300.0,
+      "Overhang": 57.5,
+      "id": 3953,
+      "Area": 0.0231525407286351,
+      "Volume": 0.000270999356056788
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14443202651",
+    "name": "d line Pull Handle Cranked - 14443202651",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14443202651",
+    "description": "25 cranked 650 mm, Thread M10",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-cranked/",
+    "image_path": "hardware-dline-20261026/14443202651/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "4aeaf7198bb6d975bfc59ab250b289f10bbafbb830c1670b8032506714bf5d74",
+        "file": "hardware-dline-20261026/14443202651/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 650.0,
+      "CrangDepth": 70.0,
+      "Diameter": 25.0,
+      "Height": 650.0,
+      "Overhang": 57.5,
+      "id": 4205,
+      "Area": 0.0368970085880905,
+      "Volume": 0.000442805204299979
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14401102125",
+    "name": "d line Pull Handle Straight Back Plate - 14401102125",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "External pull handles",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14401102125",
+    "description": "14 straight 125 mm, on back plate 175x60x2 mm",
+    "function": "Entrance pull furniture",
+    "allowed_door_types": [
+      "external_hinged",
+      "pivot",
+      "internal_hinged"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-pull-handle-straight-back-plate/",
+    "image_path": "hardware-dline-20261026/14401102125/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Centre between mounting points",
+        "sha256": "95ca58ce96c30e92122aeebf23c5d6d791ce52efecb6b79a77f19048cab1395c",
+        "file": "hardware-dline-20261026/14401102125/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.external_hinged",
+      "door.hardware.pivot",
+      "door.hardware.internal_hinged"
+    ],
+    "dimensions": {
+      "CC": 125.0,
+      "Diameter": 14.0,
+      "Height": 125.0,
+      "Overhang": 43.0,
+      "id": 2167,
+      "Area": 0.0154111796688561,
+      "Volume": 4.76728042384994e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14390002051",
+    "name": "d line Flush Pull - 14390002051",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Cavity passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14390002051",
+    "description": "\u00d850 mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "cavity",
+      "internal_sliding"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-flush-pull/",
+    "image_path": "hardware-dline-20261026/14390002051/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rear of cup lip",
+        "sha256": "de8f04899279f824cb2177a6eb08f50a59d4fef5569ed836f63a2da195aad189",
+        "file": "hardware-dline-20261026/14390002051/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.cavity",
+      "door.hardware.internal_sliding"
+    ],
+    "dimensions": {
+      "CupDiameter": 39.8,
+      "CupHeight": 14.0,
+      "GripDiameter": 28.0,
+      "Height": 0.0,
+      "HoleDiameter": 40.0,
+      "HoleHeight": 15.0,
+      "LipDiameter": 50.0,
+      "LipThickness": 3.0,
+      "id": 307,
+      "Area": 0.00388695713985879,
+      "Volume": 1.3149620291819e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14390002077",
+    "name": "d line Flush Pull - 14390002077",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Cavity passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14390002077",
+    "description": "\u00d880 mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "cavity",
+      "internal_sliding"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-flush-pull/",
+    "image_path": "hardware-dline-20261026/14390002077/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rear of cup lip",
+        "sha256": "2738cc236a6f082245da6ee50f86d0eaf6ed2c37e153f141b872781dc7cbbe78",
+        "file": "hardware-dline-20261026/14390002077/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.cavity",
+      "door.hardware.internal_sliding"
+    ],
+    "dimensions": {
+      "CupDiameter": 62.0,
+      "CupHeight": 17.0,
+      "GripDiameter": 50.0,
+      "Height": 0.0,
+      "HoleDiameter": 63.0,
+      "HoleHeight": 18.0,
+      "LipDiameter": 80.0,
+      "LipThickness": 3.0,
+      "id": 306,
+      "Area": 0.00780831205396675,
+      "Volume": 2.76535910588251e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14391002001",
+    "name": "d line Flush Pull - 14391002001",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Cavity passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14391002001",
+    "description": "\u00d880 mm, cc 38 mm, 8x8 spindle",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "cavity",
+      "internal_sliding"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-flush-pull/",
+    "image_path": "hardware-dline-20261026/14391002001/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rear of cup lip",
+        "sha256": "c1312a9178f6900b8a23a16d0c09c0356b29aa09e7cc9ddf3de461f96c02ea57",
+        "file": "hardware-dline-20261026/14391002001/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.cavity",
+      "door.hardware.internal_sliding"
+    ],
+    "dimensions": {
+      "CupDiameter": 62.0,
+      "CupHeight": 12.5,
+      "GripDiameter": 50.0,
+      "Height": 0.0,
+      "HoleDiameter": 63.0,
+      "HoleHeight": 13.0,
+      "LipDiameter": 80.0,
+      "LipThickness": 3.0,
+      "id": 307,
+      "Area": 0.00701663070526213,
+      "Volume": 2.2903728422182e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14395002105",
+    "name": "d line Flush Pull Oval - 14395002105",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Cavity passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14395002105",
+    "description": "50 x 102 mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "cavity",
+      "internal_sliding"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-flush-pull-oval/",
+    "image_path": "hardware-dline-20261026/14395002105/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rear of cup lip",
+        "sha256": "4ca4e659be1525f551de222f1deb19aa88b0df2901c2e466d2b56d8bc2a0e704",
+        "file": "hardware-dline-20261026/14395002105/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.cavity",
+      "door.hardware.internal_sliding"
+    ],
+    "dimensions": {
+      "c-c": 52.0,
+      "CupDiameter": 41.0,
+      "CupHeight": 10.0,
+      "GripDiameter": 28.0,
+      "Height": 0.0,
+      "HoleDiameter": 42.0,
+      "HoleHeight": 11.0,
+      "Length": 102.0,
+      "LipDiameter": 50.0,
+      "LipThickness": 3.0,
+      "id": 413,
+      "Area": 0.00930864362802715,
+      "Volume": 3.30167686295623e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  },
+  {
+    "id": "sbg.hardware.dline.14395002164",
+    "name": "d line Flush Pull Oval - 14395002164",
+    "brand": "d line",
+    "origin": "catalogue",
+    "category": "Hardware",
+    "subgroup": "Cavity passage",
+    "asset_kind": "door_hardware_component",
+    "hardware_role": "handle",
+    "product_code": "14395002164",
+    "description": "58 x 175 mm",
+    "function": "Passage furniture",
+    "allowed_door_types": [
+      "cavity",
+      "internal_sliding"
+    ],
+    "source": "https://dline.com/products/global/knud-holscher-collection-flush-pull-oval/",
+    "image_path": "hardware-dline-20261026/14395002164/mounted.png",
+    "parts": [
+      {
+        "sides": [
+          "exterior",
+          "interior"
+        ],
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "datum": "Rear of cup lip",
+        "sha256": "0c393dd50695fc9bea99cdbba89c13eaab55670b702e089c9933f08e4dfb5f6c",
+        "file": "hardware-dline-20261026/14395002164/mounted.skp",
+        "mount_height_mm": 1000,
+        "edge_setback_mm": 80,
+        "mount_rule": "latch_stile",
+        "mirror_with_hinge": false
+      }
+    ],
+    "sbg_targets": [
+      "door.hardware.cavity",
+      "door.hardware.internal_sliding"
+    ],
+    "dimensions": {
+      "c-c": 125.0,
+      "CupDiameter": 41.0,
+      "CupHeight": 10.0,
+      "GripDiameter": 28.0,
+      "Height": 0.0,
+      "HoleDiameter": 42.0,
+      "HoleHeight": 11.0,
+      "Length": 175.0,
+      "LipDiameter": 50.0,
+      "LipThickness": 3.0,
+      "id": 412,
+      "Area": 0.0161706353251653,
+      "Volume": 5.72527686076984e-05
+    },
+    "lock_included": false,
+    "notes": "Converted from the manufacturer IFC; no stretching. Visible fittings are placed at their mounting faces. Neutral metal preview; supplier finish and SKU retained. A handle or pull is not a complete certified lockset. Original IFC/DWG/Revit source and data sheets are retained separately."
+  }
+]
