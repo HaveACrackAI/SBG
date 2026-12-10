@@ -1,9 +1,9 @@
 {
   "files": {
-    "solid_building_group_build.rb": "1c9d479fd7743f8da958079f14bad861a2f3ce0d8b34286744e3262c950c5680",
+    "solid_building_group_build.rb": "dc07d64e69e2d031cc38bd3c2dd98c6c7a4087a8183a7e0ad099c46d114e7ee5",
     "solid_building_group_build/AI_CAPABILITY_ACTIONS_PROPOSAL.md": "1c2352dd550d12c39846b1af12028ddb0026a0440a2fe015223ea2c166275031",
     "solid_building_group_build/AI_COLLABORATION.md": "752c7c5e8849833b538c2c9e2d79d1afc0969531d8638e56a1c2895895e2e663",
-    "solid_building_group_build/AI_DESIGN_GUIDE.md": "f435bbcf66b141907eec52f7139037458f64e3591adecf6cb0981e935a6003b0",
+    "solid_building_group_build/AI_DESIGN_GUIDE.md": "5e23de25af09b6338d0c3a82a56487a61d0fd94caf49547d93156078625f0c52",
     "solid_building_group_build/AI_DESIGN_REFERENCES.json": "ec957d16c2877b39281ff0093a3eb20942a49bb82811c73cf0b1caffe84188a4",
     "solid_building_group_build/AI_DESIGN_WORKFLOWS.md": "3de03a4d96d53aeda2134161c324b6c522d00862a85229af2f260186f3188a62",
     "solid_building_group_build/AI_EXECUTION_AND_LAYERS.md": "c32bdd2408432cf24709ba8c8cfe09c7941a2453831d8a7f5942c537af925325",
@@ -14,7 +14,7 @@
     "solid_building_group_build/ai_collaboration_example.rb": "b8e26b1ed78e4e7f74226d4064ca42ae70117ebb5892f7b616d29466b14df08e",
     "solid_building_group_build/ai_collaboration_outline.rb": "2c7259c28bfbd1678a772f796bd9cdd5c6760ce2ee7a0d77bc71f411ef3a3651",
     "solid_building_group_build/ai_packet_assist.rb": "bad3ef376b4b9471d876a87ea3d9c1271da76e966bddebb694761619d6b4954d",
-    "solid_building_group_build/ai_workflow_controller.rb": "30b2d01dab90a798ee1605a0d576e2f1f9a00ce7f3b3da513490efcb90e2c82e",
+    "solid_building_group_build/ai_workflow_controller.rb": "481fdf9b44cbfd4813e72b685cbac434799b04add1a7437d66b46672f730cea1",
     "solid_building_group_build/ai_workflow_manifest.json": "883193c571aa0a2aeb3d7e7e7313df7d8bc17d87b5bc21764471598f73733ec3",
     "solid_building_group_build/annotation_standard.rb": "dce9f334e2eed83a1e0f8c0863726dc8fe1537348271b539fd512d77f6e5349e",
     "solid_building_group_build/approved_drawing_standard.rb": "f46b951b10b26b3e0d7412e8ac3343bc844cc95e2c9ad430a40518ea6da85e88",
@@ -479,8 +479,8 @@
     "solid_building_group_build/component_defaults.json": "af3904ad237d8f1228711208ccefca9ad930c6d2ab7be042eca35a424bdddce1",
     "solid_building_group_build/component_settings.json": "3a9107fab385dcbba27f4ba863a4beb1e9d4f45072898b09b7fd3fcd88f2b591",
     "solid_building_group_build/component_settings.rb": "5956c29220d0d6c755a6a36274b75956628a8afb5f80db28eb5150c86edb7139",
-    "solid_building_group_build/compound_roof.rb": "d537182e9731d89f511ee6b24006f68efaa12870af6b8a12a8c0dd4e71240816",
-    "solid_building_group_build/compound_roof_details.rb": "04d323acefe7d16487309187e4cebb25c4806e8a26c3aa4b1f8dea3c0a145781",
+    "solid_building_group_build/compound_roof.rb": "e67a2ad22d92ef20cba7c49dd062d911a71df752ebf556a1bf199957b3218166",
+    "solid_building_group_build/compound_roof_details.rb": "e7c7a14c82afa6a6905ba281e639492ad985da2fe6ccf5a84a9a1ec9c02d22ea",
     "solid_building_group_build/compound_roof_framing.rb": "77f4522edc54ccf0fbc751a25198e73e63f4fa241ab17f7a731c4c2c3f3eba70",
     "solid_building_group_build/construction_defaults.rb": "15e4d9e182f5c32f6344fa8b1d3762670a1a2f2a26230fa1a06449cfde8ab70b",
     "solid_building_group_build/cut_fill_plan.rb": "110dcf45fe44ad9acdb45902f3a5dd9364757222e6a69f4ccec131d5fe0e0a03",
@@ -576,7 +576,7 @@
     "solid_building_group_build/roof_ceiling_lining.rb": "9acd1f0f7a66d0935e748d70f3b323dc1f367871048bb69afc9cca75aa4c1e1e",
     "solid_building_group_build/roof_deck_junction.rb": "6dc786e8b356e84f90b2edfa22667bd4f4a6c3a16e8165af9dd7bdabf318ffef",
     "solid_building_group_build/roof_details.rb": "10f415632eb53a769fd4aad1fa75bd8e19c3794647afe9be0ec2a42862c8cf6f",
-    "solid_building_group_build/roof_eave_lengths.rb": "410b17880af43ab792a7acc5228246e2f43e8c69a7666760eba65eed74202b64",
+    "solid_building_group_build/roof_eave_lengths.rb": "cfc4def9dc9ac7c6e2598cdf2b21c5ef6bb7ef8b1726b59f9baff26783575f0b",
     "solid_building_group_build/roof_finish.rb": "20170a4e35d590d40432d964d439e198602922e06e4a2c703f6371b7bcf08017",
     "solid_building_group_build/roof_fit_diagnostics.rb": "b2c9b62dac0bbb7f0487975b88974c4b21be1b7214b6b7e9f4c28f16daf8133a",
     "solid_building_group_build/roof_junction_infill.rb": "f5093e9a0eeff88723eb68e1c0655c263428697fc61e8ec7d0171a0fdef973f2",
@@ -585,7 +585,7 @@
     "solid_building_group_build/roof_step_infill.rb": "e34054238a283e2d1b2eec64e67325fb57977b91db0e58e7054bcfb82ea13673",
     "solid_building_group_build/roof_step_profile.rb": "c89b88f50a5ee5e799bce07d31aad51e92d384bc3fdf6aa1008d276a4aa56b40",
     "solid_building_group_build/roof_step_split.rb": "194d1a6aaced04bb5bd90b9de3d1591600e6e4aad5c46e8042c22b02a220b6e6",
-    "solid_building_group_build/roof_truss_blocks.rb": "db2c2b43572b4bf3caa56ee59ec5dd8bdb75f13f1fb1cee0e283bd94bd77c9e4",
+    "solid_building_group_build/roof_truss_blocks.rb": "6c0bf8f076b6f52c55d1bf2c2896907d675c986cffe7d7eaea1708692e1e06eb",
     "solid_building_group_build/scene_tool.rb": "f53c6315841d0ea51c873c12ed113eb27fc9109b052a7589578897f2da6d4961",
     "solid_building_group_build/segment_walls.rb": "1ce672b41a47fc19a93c14239a47b470438112e6a3addb8fdf9f33b073f14d90",
     "solid_building_group_build/skillion_outline.rb": "c47f44c63c3d96815dea4d699431e80a904138cf95cfcb2c678e911404665349",
@@ -604,7 +604,7 @@
     "solid_building_group_build/stair_trace_workflow.rb": "c45d0497067f949616774f311a8cad5fb2001bcc9640ac25e7d9ac603542717d",
     "solid_building_group_build/stair_void_draw.rb": "2262f97957610366cddbd4d9c89d8835c518f773fae88d56c66803a29002bbd6",
     "solid_building_group_build/steel_sections.rb": "58a3b9a98dd2df826aaae7e67158270cda4b6df965741a3d82bf135825ef894a",
-    "solid_building_group_build/stepped_abutment_surface.rb": "33098f574eb11d0a3008e844ae7b2c73dab1055ebd91c72e3f7fe682737a2c2e",
+    "solid_building_group_build/stepped_abutment_surface.rb": "e2284446645113479da73570a384b2e867c8c7bc63f6abdd579eb302f8831480",
     "solid_building_group_build/storey_shift.rb": "828c242361b218bc6dbb4ac1200ee02fd4a5b3a6c64b32fe6265b1df4b9ddc64",
     "solid_building_group_build/structural_tool.rb": "4ec3a8f015f271133cf7a1709ec75d8183a2dc534a0759a42bd18dbb162f9100",
     "solid_building_group_build/tag_migration.rb": "8073734b1b271ef8e3e8dcc24c72e43462e4924b595a2a4876542f6217400d68",
@@ -661,6 +661,6 @@
   "preserved_paths": [
     "solid_building_group_build/company_defaults.json"
   ],
-  "release_id": "300a2549c98615f037be6d0fdbeb1c477350f9dbeafeb6066658305fa7e86e1d",
+  "release_id": "25b010757cbeec1270df3ab8fd7d6969fadad5c7136a7f52fbf349efdfecf9a8",
   "schema_version": 1
 }

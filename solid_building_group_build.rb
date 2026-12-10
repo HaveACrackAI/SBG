@@ -6,8 +6,8 @@ require 'digest'
 require 'fileutils'
 
 module SolidBuildingGroupBuild
-  RELEASE_VERSION = '2.6.37'.freeze
-  RELEASE_DATE = '2 Dec 2026 - public release security and setup'.freeze
+  RELEASE_VERSION = '2.6.42'.freeze
+  RELEASE_DATE = '10 Dec 2026 - abutment precision and upper framing'.freeze
   EXTENSION_ID = 'au.com.solidbuildinggroup.build'.freeze
   ROOT = File.dirname(__FILE__).freeze
 

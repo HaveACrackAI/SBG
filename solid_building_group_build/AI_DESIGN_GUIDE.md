@@ -190,6 +190,22 @@ assistant must also check the controller before every write action. Arbitrary
 Ruby access can still bypass these guards, so do not describe the whole server
 as technically locked.
 
+### Manual takeover and resuming AI
+
+The owner can choose **Take over manually** in AI Workflow at any active stage.
+This pauses AI control and allows normal manual tools without stage restrictions;
+the tools' own construction validations still apply. It does not reset the
+workflow, alter assemblies or scenes, erase decisions or approve unfinished work.
+**Resume AI** returns to the saved stage. Opening the panel or Start does not
+silently resume a manually controlled project.
+
+When the saved status is `manual`, do not carry out AI-led modelling or use the
+unrestricted manual tools as an AI bypass. Resume only when the owner asks AI to
+continue. Inspect the current model, reconcile the owner's edits with the saved
+brief, and recheck affected relationships before relying on earlier evidence.
+Use the existing supported revisit actions where a changed assembly requires an
+earlier stage; preserve unaffected approvals and protected scenes.
+
 Use the stage details in `ai_workflow_manifest.json`. The guide sections below
 remain the full knowledge source and are loaded when relevant: startup and the
 question bank for route and brief; site, survey and terrain for site evidence;

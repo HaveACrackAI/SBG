@@ -12,8 +12,8 @@ module SolidBuildingGroupBuild
     WEIGHTS = 'eave_virtual_distance_offsets_mm'
     GEOMETRY = %w[perimeter_mm perimeter_source_edges wall_footprint_mm finished_wall_footprint_mm
       finished_wall_offsets_mm gable_edges gable_offsets_mm gable_extra_setbacks_mm
-      abutment_edges stepped_abutment_layout abutment_ridge_extension_mm].freeze
-    DEFINITION = (GEOMETRY+%w[pitch_degrees construction eave_overhang_mm insert_gables projecting_gables square_exposed_balcony_end]).freeze
+      abutment_edges stepped_abutment_layout abutment_ridge_extension_mm generated_return_wall_roles].freeze
+    DEFINITION = ((GEOMETRY-['generated_return_wall_roles'])+%w[pitch_degrees construction eave_overhang_mm insert_gables projecting_gables square_exposed_balcony_end]).freeze
     REFERENCE_KEYS = [REFERENCE, LENGTHS, 'eave_reference_network',
       'eave_edge_distance_offsets_mm', 'eave_virtual_distance_offsets_mm'].freeze
 
@@ -124,8 +124,19 @@ module SolidBuildingGroupBuild
         end
         return update.reject { |key,_| REFERENCE_KEYS.include?(key) }
       end
+      prior_roles=Array(update['abutment_edges'])
+      returns=[(index-1)%points.length,(index+1)%points.length]
+      update=CompoundRoof.finished_generated_return_roles(update,indices:requested.zero? ? returns : [])
       weighted_extension!(parameters,update,index,requested) if parameters['stepped_abutment_layout']
-      parameters.fetch('construction','Trussed')=='Trussed' ? capture_framing_reference(parameters,update,index,requested,network) : update
+      result=parameters.fetch('construction','Trussed')=='Trussed' ? capture_framing_reference(parameters,update,index,requested,network) : update
+      if result[REFERENCE] && (prior_roles!=Array(result['abutment_edges']) || !result.fetch('generated_return_wall_roles',{}).empty?)
+        source=CompoundRoof.finished_generated_return_roles(result[REFERENCE],indices:requested.zero? ? returns : [])
+        unless Array(source['abutment_edges'])==Array(result['abutment_edges'])
+          raise 'This flush return needs its original wall coverage rebased before changing the eave; no roof was changed'
+        end
+        result=result.merge(REFERENCE=>source,'eave_reference_network'=>nil)
+      end
+      result
     end
 
     def square_exposed_eave_update(parameters, index, requested)

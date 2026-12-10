@@ -706,6 +706,8 @@ module SolidBuildingGroupBuild
             'external_half_thickness_mm' => Float(parameters.fetch('overall_thickness_mm', wall.get_attribute(D, 'thickness_mm', 0.0))) / 2.0,
             'external_side' => parameters.fetch('external_side', wall.get_attribute(D, 'external_side', 'Left')),
             'first' => first, 'second' => second,
+            'wall' => wall, 'segment_index' => index,
+            'finish_role' => parameters['layer_stack'] ? :finish_outer : :outer,
             'bottom_z_mm' => [first.z.to_mm, second.z.to_mm].min + base_offset,
             'top_z_mm' => [first.z.to_mm, second.z.to_mm].max + base_offset + height,
             'level_id' => wall.get_attribute(D, 'external_envelope_level_id').to_s
@@ -751,6 +753,9 @@ module SolidBuildingGroupBuild
       end
       abutment_edges = []
       abutment_wall_pids = {}
+      partial_spans = {}
+      partial_owners = {}
+      finish_paths = {}
       edge_matches.each do |index, matches|
         taller = matches.select do |segment|
           crosses_bearing = segment['bottom_z_mm'] <= bearing_level + WALL_LEVEL_TOLERANCE_MM &&
@@ -762,6 +767,32 @@ module SolidBuildingGroupBuild
         next if taller.empty?
         abutment_edges << index
         abutment_wall_pids[index.to_s] = taller.map { |segment| segment['wall_pid'] }.uniq
+        first, second = points[index], points[(index + 1) % points.length]
+        dx, dy = second.x.to_mm - first.x.to_mm, second.y.to_mm - first.y.to_mm
+        length = Math.hypot(dx, dy)
+        spans = taller.map do |segment|
+          # Use the existing mitred finish path, not the centreline's shorter stop.
+          key = [segment['wall_pid'], segment['finish_role']]
+          ends = if defined?(SegmentWalls)
+            (finish_paths[key] ||= SegmentWalls.path(segment['wall'], segment['finish_role']))[segment['segment_index'], 2]
+          else
+            segment.values_at('first', 'second')
+          end
+          projected = ends.map { |point| ((point.x.to_mm - first.x.to_mm) * dx + (point.y.to_mm - first.y.to_mm) * dy) / length }.minmax
+          [[projected.first, 0.0].max, [projected.last, length].min, segment['wall_pid']]
+        end.select { |a, b, _pid| b - a > TOLERANCE_MM }.sort
+        merged = []
+        spans.each do |a, b, _pid|
+          if merged.last && a <= merged.last.last + TOLERANCE_MM
+            merged.last[1] = [merged.last.last, b].max
+          else
+            merged << [a, b]
+          end
+        end
+        unless merged.one? && merged.first.first <= TOLERANCE_MM && merged.first.last >= length - TOLERANCE_MM
+          partial_spans[index.to_s] = merged
+          partial_owners[index.to_s] = spans
+        end
       end
       orientation = signed_area_mm2(points).negative? ? -1.0 : 1.0
       finished_wall_offsets = points.each_index.map do |index|
@@ -796,8 +827,110 @@ module SolidBuildingGroupBuild
         'abutment_edges' => abutment_edges.sort,
         'abutment_wall_pids' => abutment_wall_pids,
         'support_wall_pids' => support_segments.map { |segment| segment['wall_pid'] }.uniq,
-        'finished_wall_offsets_mm' => finished_wall_offsets
+        'finished_wall_offsets_mm' => finished_wall_offsets,
+        'partial_abutment_spans_mm' => partial_spans,
+        'partial_abutment_wall_spans_mm' => partial_owners
       }
+    end
+
+    def finished_generated_return_roles(parameters, model = Sketchup.active_model, indices: nil)
+      perimeter = parameters.fetch('perimeter_mm')
+      sources = Array(parameters['perimeter_source_edges'])
+      return parameters unless sources.length == perimeter.length
+      automatic = parameters.fetch('generated_return_wall_roles', {})
+      retained = automatic.select do |key, owner|
+        i = Integer(key)
+        sources[i].nil? && Array(parameters['abutment_edges']).include?(i) &&
+          Array(parameters.dig('abutment_wall_pids', key)).sort == Array(owner).sort &&
+          !(Array(parameters['gable_edges']) + Array(parameters['exposed_abutment_edges'])).include?(i)
+      end
+      blocked = Array(parameters['abutment_edges']) + Array(parameters['gable_edges']) + Array(parameters['exposed_abutment_edges'])
+      candidates = perimeter.each_index.select { |i| retained.key?(i.to_s) || ((!indices || indices.include?(i)) && sources[i].nil? && !blocked.include?(i)) }
+      return parameters if candidates.empty?
+      bearing = Float(perimeter.first[2])
+      spans = candidates.to_h { |i| [i, []] }
+      model.entities.grep(Sketchup::Group).each do |wall|
+        begin
+        next unless wall.get_attribute(D, 'kind') == 'wall'
+        points = Generators.wall_points(wall)
+        paths = {}
+        points.each_cons(2).with_index do |(a, b), segment|
+          values = SegmentWalls.parameters(wall, segment)
+          bottom = [a.z.to_mm, b.z.to_mm].min + Float(values.fetch('floor_base_offset_mm', 0))
+          top = [a.z.to_mm, b.z.to_mm].max + Float(values.fetch('floor_base_offset_mm', 0)) + Float(values.fetch('wall_height_mm', wall.get_attribute(D, 'height_mm', 0)))
+          next unless (bottom <= bearing + WALL_LEVEL_TOLERANCE_MM && top > bearing + WALL_LEVEL_TOLERANCE_MM) ||
+            (bottom >= bearing + ABUTMENT_BASE_OFFSET_MM && top > bearing + 500)
+          role = values['layer_stack'] ? :finish_outer : :outer
+          first, last = (paths[role] ||= SegmentWalls.path(wall, role))[segment, 2]
+          next unless first && last
+          candidates.each do |index|
+            u, v = perimeter.values_at(index, (index + 1) % perimeter.length)
+            dx = v[0] - u[0]; dy = v[1] - u[1]; length = Math.hypot(dx, dy)
+            next if length <= TOLERANCE_MM
+            ends = [first, last].map { |q| [q.x.to_mm, q.y.to_mm] }
+            next unless ends.all? { |x, y| ((x-u[0])*dy-(y-u[1])*dx).abs <= TOLERANCE_MM*length }
+            lo, hi = ends.map { |x, y| ((x-u[0])*dx+(y-u[1])*dy)/length }.minmax
+            lo = [lo, 0].max; hi = [hi, length].min
+            spans[index] << [lo, hi, wall.persistent_id] if hi-lo > TOLERANCE_MM
+          end
+        end
+        rescue StandardError
+          next # Match wall-context inspection: unrelated invalid walls are not candidates.
+        end
+      end
+      owners = {}
+      spans.each do |index, intervals|
+        covered = 0.0
+        intervals.sort.each do |lo, hi, _id|
+          break if lo > covered + TOLERANCE_MM
+          covered = [covered, hi].max
+        end
+        u, v = perimeter.values_at(index, (index + 1) % perimeter.length)
+        length = Math.hypot(v[0]-u[0], v[1]-u[1])
+        owners[index.to_s] = intervals.map(&:last).uniq if length > TOLERANCE_MM && covered >= length-TOLERANCE_MM
+      end
+      unless retained.keys.all? { |key| owners.key?(key) && Array(owners[key]).sort == Array(retained[key]).sort }
+        raise 'This eave would extend an automatic roof return beyond its finished wall; no roof was changed'
+      end
+      return parameters if owners.empty?
+      parameters.merge('abutment_edges' => (Array(parameters['abutment_edges']) + owners.keys.map(&:to_i)).uniq.sort,
+        'abutment_wall_pids' => parameters.fetch('abutment_wall_pids', {}).merge(owners),
+        'generated_return_wall_roles' => retained.merge(owners))
+    end
+
+    def split_partial_wall_abutments(points, context)
+      spans = context.fetch('partial_abutment_spans_mm', {})
+      return [points, context] if spans.empty?
+
+      result, sources, abutments, owners = [], [], [], {}
+      points.each_with_index do |first, index|
+        second = points[(index + 1) % points.length]
+        dx, dy = second.x.to_mm - first.x.to_mm, second.y.to_mm - first.y.to_mm
+        length = Math.hypot(dx, dy)
+        intervals = spans[index.to_s]
+        wall_spans = context.fetch('partial_abutment_wall_spans_mm', {})[index.to_s]
+        cuts = ([0.0, length] + Array(intervals).flatten + Array(wall_spans).flat_map { |a,b,_pid| [a,b] }).sort.each_with_object([]) do |distance, list|
+          list << distance if list.empty? || distance - list.last > TOLERANCE_MM
+        end
+        cuts.each_cons(2) do |a, b|
+          slot = result.length
+          result << Geom::Point3d.new((first.x.to_mm + dx * a / length).mm, (first.y.to_mm + dy * a / length).mm, first.z)
+          sources << index
+          covered = intervals ? intervals.any? { |low, high| (a + b) / 2.0 >= low && (a + b) / 2.0 <= high } : context['abutment_edges'].include?(index)
+          if covered
+            abutments << slot
+            owners[slot.to_s] = wall_spans ? wall_spans.select { |low,high,_pid| (a+b)/2.0 >= low && (a+b)/2.0 <= high }.map(&:last).uniq : context['abutment_wall_pids'][index.to_s]
+          end
+        end
+      end
+      validate_points!(result)
+      revised = context.merge(
+        'abutment_edges' => abutments,
+        'abutment_wall_pids' => owners,
+        'finished_wall_offsets_mm' => sources.map { |i| context['finished_wall_offsets_mm'][i] },
+        'partial_abutment_spans_mm' => {}
+      )
+      [result, revised]
     end
 
     def collinear_edge_overlap_mm(first, second, wall_first, wall_second)
@@ -1137,7 +1270,7 @@ module SolidBuildingGroupBuild
       begin
         base_face = partition.entities.add_face(points)
         raise 'The traced perimeter could not form a roof face' unless base_face
-        add_partition_lines(partition.entities, points) unless p['stepped_abutment_layout']
+        add_partition_lines(partition.entities, points, inactive_edges) unless p['stepped_abutment_layout']
         edges = partition.entities.grep(Sketchup::Edge)
         partition.entities.intersect_with(true, IDENTITY, partition.entities, IDENTITY, true, edges)
         cells = partition.entities.grep(Sketchup::Face).select do |candidate|
@@ -1200,22 +1333,28 @@ module SolidBuildingGroupBuild
                (!bulk || group.entities.grep(Sketchup::Edge).none? { |edge| edge.faces.length > 2 })
           # Keep the usual partition first, then retry tiny junction faces at a larger scale.
           scales = stepped ? [100.0] : [1.0, 100.0]
+          precision_retry = false
           scales.each do |scale|
             group.entities.clear!
             cells = if stepped
               layout = points.instance_variable_get(:@stepped_abutment_points)
-              FloorOutline.clip(precise_partition_cells(layout), FloorOutline.triangles(points.map { |v| [v.x.to_mm, v.y.to_mm] }))
+              FloorOutline.clip(precise_partition_cells(layout, points.instance_variable_get(:@stepped_abutment_inactive)), FloorOutline.triangles(points.map { |v| [v.x.to_mm, v.y.to_mm] }))
             else
-              precise_partition_cells(points)
+              precise_partition_cells(points, inactive_edges)
             end
             box_gutter_edge = balcony_box_gutter_edge(p) if stepped
-            if stepped && (box_gutter_edge || detail_context&.fetch(:trial_stepped_split, false))
+            if stepped && (box_gutter_edge || !Array(stepped['closed_return_wall_pids']).empty? || detail_context&.fetch(:trial_stepped_split, false))
               split = stepped_split_surface(points, stepped, cells, base_z_mm, tan_pitch, height_at)
             end
             sheets = split ? split.fetch(:sheets) : cells.map do |cell|
               cell.map { |x, y| [x, y, base_z_mm + height_at.call(x, y) * tan_pitch] }
             end
-            emit_roof_faces(group.entities, bulk || stepped) do |builder|
+            if precision_retry
+              sheets = canonical_precision_sheet_vertices(sheets, p.fetch('perimeter_mm')) do |x, y|
+                base_z_mm + height_at.call(x, y) * tan_pitch
+              end
+            end
+            emitted = emit_roof_faces_with_precision_retry(group.entities, bulk || stepped, scale) do |builder|
               sheets.each do |cell|
                 (1...cell.length - 1).each do |fan|
                   vertices = [cell[0], cell[fan], cell[fan + 1]].map do |x, y, z|
@@ -1228,6 +1367,10 @@ module SolidBuildingGroupBuild
                   face.material = face.back_material = material
                 end
               end
+            end
+            unless emitted
+              precision_retry = true
+              next
             end
             group.entities.transform_entities(Geom::Transformation.scaling(1.0 / scale), group.entities.to_a)
             group.entities.grep(Sketchup::Face).each { |face| face.layer = roof_sheet_layer }
@@ -1440,10 +1583,31 @@ module SolidBuildingGroupBuild
       return_edge = outline.fetch(first)
       across = 1 - axis
       inactive = points.instance_variable_get(:@stepped_abutment_inactive)
+      previous = (first - 1) % outline.length
+      fallback = false
+      if return_edge == outline.fetch(first + 1) && inactive.include?(previous) && !Array(stepped['closed_return_wall_pids']).empty?
+        anchor = outline.fetch(previous)
+        edge_map = points.instance_variable_get(:@stepped_abutment_edge_map)
+        actual_eave = outline.each_index.any? do |index|
+          next false if inactive.include?(index) || Array(edge_map[index]).empty?
+          a, b = outline[index], outline[(index + 1) % outline.length]
+          [a, b].include?(anchor) && [a, b].all? do |point|
+            (point[across] - anchor[across]).abs <= TOLERANCE_MM && (point[axis] - coordinate) * direction <= TOLERANCE_MM
+          end && Array(edge_map[index]).any? do |edge|
+            edge.is_a?(Integer) && edge.between?(0, points.length-1) &&
+              [points[edge],points[(edge+1)%points.length]].all? { |point| FloorOutline.on_segment?(a,b,[point.x.to_mm,point.y.to_mm]) }
+          end
+        end
+        if actual_eave
+          return_edge = anchor
+          fallback = true
+        end
+      end
       # Limit the trial to the eave line adjoining this wall return on
       # the balcony side. Use the actual return direction for mirrored roofs.
       balcony_eaves = outline.each_index.select do |index|
         next false if inactive.include?(index)
+        next false if fallback && Array(points.instance_variable_get(:@stepped_abutment_edge_map)[index]).empty?
 
         a, b = outline[index], outline[(index + 1) % outline.length]
         [a, b].all? do |point|
@@ -1474,6 +1638,63 @@ module SolidBuildingGroupBuild
         main_height: main_height, balcony_height: balcony_height
       )
       result unless result.fetch(:flashing).empty?
+    end
+
+    def emit_roof_faces_with_precision_retry(entities, bulk, scale, &block)
+      emit_roof_faces(entities, bulk, &block)
+      true
+    rescue ArgumentError => error
+      raise unless scale == 1.0 && error.message == 'Points are not planar'
+
+      # The existing next attempt rebuilds these same required sheets at 100x.
+      entities.clear!
+      false
+    end
+
+    def canonical_precision_sheet_vertices(sheets, perimeter, &height)
+      weld_mm = 0.0254 # SketchUp's native 0.001-inch coincidence scale.
+      plane_epsilon = 1.0e-6
+      planes = {}
+      plane_for = lambda do |point|
+        next planes[point] if planes.key?(point)
+        x,y,z = point
+        near_boundary = perimeter.each_with_index.any? do |a,index|
+          b=perimeter[(index+1)%perimeter.length];dx=b[0]-a[0];dy=b[1]-a[1];length=dx*dx+dy*dy
+          t=length.zero? ? 0 : [[((x-a[0])*dx+(y-a[1])*dy)/length,0].max,1].min
+          Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)<=2*weld_mm
+        end
+        if near_boundary
+          planes[point]=nil
+          next nil
+        end
+        centre=height.call(x,y)
+        gx=(height.call(x+weld_mm,y)-height.call(x-weld_mm,y))/(2*weld_mm)
+        gy=(height.call(x,y+weld_mm)-height.call(x,y-weld_mm))/(2*weld_mm)
+        affine=(centre-z).abs<=plane_epsilon && [-1,0,1].product([-1,0,1]).all? do |dx,dy|
+          (height.call(x+dx*weld_mm,y+dy*weld_mm)-centre-gx*dx*weld_mm-gy*dy*weld_mm).abs<=plane_epsilon
+        end
+        planes[point]=affine ? [gx,gy] : nil
+      end
+      bins=Hash.new{|hash,key|hash[key]=[]};mapping={}
+      sheets.flatten(1).uniq.sort.each do |point|
+        x,y,z=point;key=[(x/weld_mm).floor,(y/weld_mm).floor]
+        candidates=(-1..1).flat_map{|dx|(-1..1).flat_map{|dy|bins[[key[0]+dx,key[1]+dy]]}}.uniq
+        cluster=candidates.find do |members|
+          next false unless members.all?{|other|Math.sqrt(point.zip(other).sum{|a,b|(a-b)**2})<=weld_mm}
+          own=plane_for.call(point);next false unless own
+          members.all? do |other|
+            plane=plane_for.call(other)
+            plane && own.zip(plane).all?{|a,b|(a-b).abs<=plane_epsilon} &&
+              (other[2]+plane[0]*(x-other[0])+plane[1]*(y-other[1])-z).abs<=plane_epsilon
+          end
+        end
+        if cluster
+          cluster<<point;mapping[point]=cluster.first
+        else
+          cluster=[point];bins[key]<<cluster;mapping[point]=point
+        end
+      end
+      sheets.map{|cell|cell.map{|point|mapping.fetch(point)}}
     end
 
     def emit_roof_faces(entities, bulk, &block)
@@ -1894,6 +2115,26 @@ module SolidBuildingGroupBuild
         Geom::Point3d.new(Float(xyz[0]).mm, Float(xyz[1]).mm, Float(xyz[2]).mm)
       end
       wall_context = detect_wall_context(Sketchup.active_model, wall_points, picked_height_mm:(parameters['bearing_from_picked_height'] ? wall_points.first.z.to_mm : nil))
+      split_geometry = {}
+      unless wall_context.fetch('partial_abutment_spans_mm', {}).empty?
+        sources = Array(parameters['perimeter_source_edges'])
+        saved_abutments = Array(parameters['abutment_edges']).map { |i| sources.empty? ? i : sources[i] }.compact.uniq.sort
+        saved_owners = Array(parameters['abutment_edges']).each_with_object({}) do |index, result|
+          source = sources.empty? ? index : sources[index]
+          result[source.to_s] = Array(result[source.to_s]) | Array(parameters.fetch('abutment_wall_pids', {})[index.to_s])
+        end
+        automatic = wall_context['partial_abutment_spans_mm'].keys.all? do |key|
+          ids = Array(saved_owners[key])
+          !ids.empty? && ids.sort == Array(wall_context['abutment_wall_pids'][key]).sort
+        end
+        protected_keys = RoofEaveLengths::REFERENCE_KEYS + %w[eave_saved_edge_lengths_mm eave_saved_height_controls stepped_abutment_layout square_exposed_balcony_end abutment_ridge_extension_mm]
+        custom = protected_keys.any? { |key| parameters[key] } || %w[gable_edges exposed_abutment_edges insert_gables].any? { |key| !Array(parameters[key]).empty? }
+        unless automatic && !custom && saved_abutments == wall_context['abutment_edges']
+          raise 'This partially abutted footprint has saved custom edge edits. No roof was changed; review its wall-end transition before rebuilding.'
+        end
+        wall_points, wall_context = split_partial_wall_abutments(wall_points, wall_context)
+        split_geometry['wall_footprint_mm'] = wall_points.map { |point| point.to_a.map(&:to_mm) }
+      end
       stored_offsets = Array(parameters['finished_wall_offsets_mm'])
       stored_sources = Array(parameters['perimeter_source_edges'])
       stored_context = stored_offsets.length == wall_points.length && !stored_sources.empty? &&
@@ -1916,11 +2157,18 @@ module SolidBuildingGroupBuild
         source = edge_sources[index]
         source && source_abutments.include?(source)
       end
-      source_wall_pids = stored_context ? parameters.fetch('abutment_wall_pids', {}) : wall_context.fetch('abutment_wall_pids', {})
+      source_wall_pids = if stored_context
+        Array(parameters['abutment_edges']).each_with_object({}) do |index, result|
+          source = stored_sources[index.to_i] || index
+          result[source.to_s] = Array(result[source.to_s]) | Array(parameters.fetch('abutment_wall_pids', {})[index.to_s])
+        end
+      else
+        wall_context.fetch('abutment_wall_pids', {})
+      end
       abutment_wall_pids = abutment_edges.to_h do |index|
         [index.to_s, Array(source_wall_pids[edge_sources[index].to_s])]
       end
-      geometry = {
+      geometry = split_geometry.merge({
         'eave_overhang_mm' => overhang,
         'eave_measurement_basis' => 'external finished wall face to fascia line; gutter excluded',
         'fascia_thickness_mm' => fascia_thickness,
@@ -1932,7 +2180,9 @@ module SolidBuildingGroupBuild
         'abutment_wall_pids' => abutment_wall_pids,
         'support_wall_pids' => stored_context ? parameters['support_wall_pids'] : wall_context['support_wall_pids'],
         'bearing_source' => stored_context ? parameters['bearing_source'] : wall_context['bearing_source']
-      }
+      })
+      classified = finished_generated_return_roles(parameters.merge(geometry))
+      geometry = geometry.merge(classified.select { |key, _| %w[abutment_edges abutment_wall_pids generated_return_wall_roles].include?(key) })
       layout = detect_stepped_abutment_layout(wall_points, geometry)
       return parameters['stepped_abutment_layout'] ? geometry.merge('stepped_abutment_layout' => nil) : geometry unless layout
       # The editor must rebuild from the trace before reapplying the saved cuts.
@@ -2003,7 +2253,13 @@ module SolidBuildingGroupBuild
         next unless ref.length <= MAX_PERIMETER_EDGES
         inactive = blocked.reject { |i| run.include?(i) }.map { |i| (i - rotation) % outline.length }
         inactive.map! { |i| i > last ? i - run.length + 3 : i }
-        return {'outline' => ref, 'inactive' => (inactive + [first, first+1, first+2]).sort, 'cuts' => cuts, 'wall_run' => [along, direction, first]}
+        layout = {'outline' => ref, 'inactive' => (inactive + [first, first+1, first+2]).sort, 'cuts' => cuts, 'wall_run' => [along, direction, first]}
+        previous = (start_index - 1) % outline.length
+        prior_wall_ids = Array(geometry.dig('abutment_wall_pids', previous.to_s))
+        if straight_start == start && blocked.include?(previous) && !prior_wall_ids.empty?
+          layout['closed_return_wall_pids'] = prior_wall_ids
+        end
+        return layout
       end
       nil
     end
@@ -2068,6 +2324,10 @@ module SolidBuildingGroupBuild
         'perimeter_source_edges' => sources.map { |i| geometry['perimeter_source_edges'][i] if i },
         'abutment_edges' => abutments,
         'abutment_wall_pids' => abutments.to_h { |i| [i.to_s, geometry['abutment_wall_pids'].fetch(sources[i].to_s, [])] },
+        'generated_return_wall_roles' => abutments.each_with_object({}) { |i, result|
+          owner = geometry.fetch('generated_return_wall_roles', {})[sources[i].to_s]
+          result[i.to_s] = owner if owner && sources[i] && geometry['perimeter_source_edges'][sources[i]].nil?
+        },
         'stepped_abutment_layout' => layout.merge('edge_map' => edge_map)
       )
     end
@@ -2831,7 +3091,7 @@ module SolidBuildingGroupBuild
         points.instance_variable_set(:@stepped_abutment_points, outline)
         points.instance_variable_set(:@stepped_abutment_inactive, layout.fetch('inactive'))
         points.instance_variable_set(:@stepped_abutment_edge_map, layout.fetch('edge_map'))
-        if include_finished_sections && layout['wall_run'] && balcony_box_gutter_edge(parameters)
+        if include_finished_sections && layout['wall_run'] && (balcony_box_gutter_edge(parameters) || !Array(layout['closed_return_wall_pids']).empty?)
           points.instance_variable_set(:@stepped_split_controls, stepped_split_controls(points, layout))
         end
         if include_finished_sections && parameters['abutment_ridge_extension_mm']
@@ -4579,7 +4839,7 @@ module SolidBuildingGroupBuild
       if (layout = points.instance_variable_get(:@stepped_abutment_points))
         inactive = points.instance_variable_get(:@stepped_abutment_inactive)
         edge_map = points.instance_variable_get(:@stepped_abutment_edge_map)
-        return roof_height_candidates(x, y, layout, inactive, require_visible: false).map do |index, distance|
+        return roof_height_candidates(x, y, layout, inactive, require_visible: require_visible).map do |index, distance|
           edges = Array(edge_map.fetch(index)).select { |i| i.between?(0, points.length - 1) && !gable_edges.include?(i) }
           edge = edges.min_by do |i|
             first, second = points[i], points[(i + 1) % points.length]
@@ -4591,7 +4851,12 @@ module SolidBuildingGroupBuild
         end
       end
       offsets = points.instance_variable_get(:@roof_distance_offsets_mm)
-      points.each_with_index.filter_map do |point, index|
+      corners = require_visible ? roof_corner_distances(points, gable_edges) : []
+      visible = lambda do |qx, qy|
+        !require_visible || (corners.empty? ? visible_path_mm?(x, y, qx, qy, points, projection: projection) :
+                                             interior_roof_path_mm?(x, y, qx, qy, points))
+      end
+      candidates = points.each_with_index.filter_map do |point, index|
         next if gable_edges.include?(index)
         following = points[(index + 1) % points.length]
         x0 = point.x.to_mm
@@ -4601,12 +4866,96 @@ module SolidBuildingGroupBuild
         if (y1 - y0).abs <= TOLERANCE_MM
           qx = [[x, [x0, x1].min].max, [x0, x1].max].min
           distance = [(x - qx).abs, (y - y0).abs].max
-          [index, distance + (offsets ? offsets[index] : 0.0)] if !require_visible || visible_path_mm?(x, y, qx, y0, points, projection: projection)
+          [index, distance + (offsets ? offsets[index] : 0.0)] if visible.call(qx, y0)
         else
           qy = [[y, [y0, y1].min].max, [y0, y1].max].min
           distance = [(y - qy).abs, (x - x0).abs].max
-          [index, distance + (offsets ? offsets[index] : 0.0)] if !require_visible || visible_path_mm?(x, y, x0, qy, points, projection: projection)
+          [index, distance + (offsets ? offsets[index] : 0.0)] if visible.call(x0, qy)
         end
+      end
+      if require_visible
+        corners.each do |cx, cy, index, distance|
+          next unless interior_roof_path_mm?(x, y, cx, cy, points)
+          candidates << [index, distance + [(x - cx).abs, (y - cy).abs].max]
+        end
+      end
+      candidates
+    end
+
+    # An eave's wavefront continues around a recess instead of disappearing there.
+    def roof_corner_distances(points, inactive)
+      return [] if points.instance_variable_get(:@stepped_abutment_points)
+      xy = points.map { |point| [point.x.to_mm, point.y.to_mm] }
+      offsets = points.instance_variable_get(:@roof_distance_offsets_mm)
+      key = [xy, inactive.sort, offsets&.dup]
+      cached = points.instance_variable_get(:@roof_corner_distances)
+      return cached.last if cached && cached.first == key
+
+      orientation = signed_area_mm2(points) < 0 ? -1 : 1
+      # Zero-length reference connectors retain edge identities, not extra turns.
+      ring = xy.chunk_while { |a, b| a == b }.map(&:first)
+      ring.pop if ring.length > 1 && ring.first == ring.last
+      corners = ring.each_index.select do |i|
+        a, b, c = ring[(i - 1) % ring.length], ring[i], ring[(i + 1) % ring.length]
+        ((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])) * orientation < 0
+      end.map { |i| ring[i] }
+      distances = corners.map do |x, y|
+        xy.each_index.filter_map do |index|
+          next if inactive.include?(index)
+          a, b = xy[index], xy[(index + 1) % xy.length]
+          qx, qy = [[x, [a[0], b[0]].min].max, [a[0], b[0]].max].min,
+                   [[y, [a[1], b[1]].min].max, [a[1], b[1]].max].min
+          distance = [[qx,qy],a,b].filter_map do |tx,ty|
+            [(x-tx).abs,(y-ty).abs].max if interior_roof_path_mm?(x,y,tx,ty,points)
+          end.min
+          [index,distance+(offsets ? offsets[index] : 0.0)] if distance
+        end.min_by { |index, distance| [distance, index] }
+      end
+      links = corners.map do |a|
+        corners.map { |b| interior_roof_path_mm?(*a, *b, points) ? [(a[0]-b[0]).abs, (a[1]-b[1]).abs].max : nil }
+      end
+      remaining = corners.each_index.to_a
+      until remaining.empty?
+        current = remaining.select { |i| distances[i] }.min_by { |i| [distances[i][1], distances[i][0]] }
+        break unless current
+        remaining.delete(current)
+        remaining.each do |i|
+          next unless links[current][i]
+          candidate = [distances[current][0], distances[current][1] + links[current][i]]
+          distances[i] = candidate if !distances[i] || ([candidate[1], candidate[0]] <=> [distances[i][1], distances[i][0]]) < 0
+        end
+      end
+      result = corners.each_index.filter_map { |i| [*corners[i], *distances[i]] if distances[i] }
+      points.instance_variable_set(:@roof_corner_distances, [key, result])
+      result
+    end
+
+    def interior_roof_path_mm?(x, y, qx, qy, polygon)
+      dx, dy = qx-x, qy-y
+      fractions = [0.0, 1.0]
+      polygon.each_with_index do |a, index|
+        b = polygon[(index + 1) % polygon.length]
+        ax, ay = a.x.to_mm, a.y.to_mm
+        ex, ey = b.x.to_mm-ax, b.y.to_mm-ay
+        cross = dx*ey-dy*ex
+        if cross.abs > 1.0e-9
+          t = ((ax-x)*ey-(ay-y)*ex)/cross
+          u = ((ax-x)*dy-(ay-y)*dx)/cross
+          fractions << t if t.between?(0.0, 1.0) && u.between?(0.0, 1.0)
+        elsif ((ax-x)*dy-(ay-y)*dx).abs <= 1.0e-9
+          axis = dx.abs >= dy.abs ? 0 : 1
+          span = axis.zero? ? dx : dy
+          next if span.abs < 1.0e-9
+          [a,b].each do |point|
+            t = (axis.zero? ? point.x.to_mm-x : point.y.to_mm-y)/span
+            fractions << t if t.between?(0.0, 1.0)
+          end
+        end
+      end
+      projection = polygon.map { |point| [point.x.to_mm, point.y.to_mm] }
+      fractions.uniq.sort.each_cons(2).all? do |a,b|
+        t = (a+b)/2.0
+        projected_polygon_contains_mm?(x+dx*t, y+dy*t, projection)
       end
     end
 
@@ -4660,7 +5009,7 @@ module SolidBuildingGroupBuild
       end
     end
 
-    def add_partition_lines(entities, points)
+    def add_partition_lines(entities, points, inactive_edges = nil)
       x_values = points.map { |point| point.x.to_mm }.uniq
       y_values = points.map { |point| point.y.to_mm }.uniq
       # L-infinity distance to an orthogonal segment is piecewise linear in
@@ -4668,6 +5017,10 @@ module SolidBuildingGroupBuild
       # ensures the arrangement also cuts the transition rays created by
       # reflex corners, not only the ordinary hip bisectors.
       forms = distance_forms(points)
+      (inactive_edges ? roof_corner_distances(points, inactive_edges) : []).each do |x, y, _index, distance|
+        forms.concat([[1.0,0.0,-x+distance],[-1.0,0.0,x+distance],
+                      [0.0,1.0,-y+distance],[0.0,-1.0,y+distance]])
+      end
       offsets = points.instance_variable_get(:@roof_distance_offsets_mm)
       if offsets
         points.each_with_index do |a,index|
@@ -4720,12 +5073,12 @@ module SolidBuildingGroupBuild
       forms
     end
 
-    def precise_partition_cells(points)
+    def precise_partition_cells(points, inactive_edges = nil)
       cells = FloorOutline.triangles(points.map { |point| [point.x.to_mm, point.y.to_mm] })
       lines = []
       collector = Object.new
       collector.define_singleton_method(:add_line) { |a, b| lines << [[a.x.to_mm, a.y.to_mm], [b.x.to_mm, b.y.to_mm]] }
-      add_partition_lines(collector, points)
+      add_partition_lines(collector, points, inactive_edges)
       lines.uniq! { |a, b| normalised_equation(b[1] - a[1], a[0] - b[0], a[1] * b[0] - a[0] * b[1]) }
       lines.each do |a, b|
         cells = cells.flat_map do |cell|

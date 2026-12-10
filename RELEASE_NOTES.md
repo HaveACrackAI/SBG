@@ -1,3 +1,30 @@
+# SBG 2.6.42 - roof editing and framing update
+
+This update includes the accepted manual takeover/resume control in the existing
+AI Workflow Controller, and connected-wall roof corrections approved since the
+initial public release. Manual takeover preserves the saved workflow stage;
+resume restores the existing AI stage checks.
+
+Roof improvements cover partial wall abutments stopping at the finished wall
+end, zero-eave and high-side preparation, square wall/exposed corner edits,
+and bounded missing upper framing courses. Existing full timber sizes,
+clearances, finite connections and surface/coverage validation remain enforced.
+
+Focused checks exercised fresh roof creation, normal wall/exposed edits,
+framing generation, repeated member geometry, and assembly-SKP disk reload and
+regeneration in SketchUp 2026 on Windows. The owner tested and accepted the
+installed update. These checks do not certify every roof shape or structural
+capacity. Review generated assemblies for the project before construction.
+
+The Australian and US base libraries, installation process, MIT code licence,
+supplier notices and demonstration video are unchanged. Personal company
+settings, logos, project models and private Git history are excluded.
+
+Install the new RBZ through Extension Manager as described in INSTALLATION.md.
+PDF/OCR dependency setup, other host versions and macOS remain unverified.
+
+---
+
 # SBG 2.6.37 - initial public release
 
 This release publishes the approved SBG 2.6.37 software with its source,

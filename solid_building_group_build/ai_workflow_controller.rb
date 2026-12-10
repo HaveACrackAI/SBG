@@ -57,7 +57,8 @@ module SolidBuildingGroupBuild
     end
 
     def start(model = Sketchup.active_model, route: 'new_concept')
-      return state(model) if active?(model)
+      existing = state(model)
+      return existing if existing && %w[active manual].include?(existing['status'])
       value = {
         'schema' => 1,
         'guide_revision' => manifest.fetch('guide_revision'),
@@ -76,7 +77,24 @@ module SolidBuildingGroupBuild
       value = state(model) || start(model)
       return {'state' => value, 'stage' => nil, 'next_prompt' => completion_message} if value['status'] == 'complete'
       row = stage_for(value.fetch('current_stage'))
+      if value['status'] == 'manual'
+        return {'state' => value, 'stage' => row, 'next_prompt' => 'Manual control. AI work is paused; resume AI and review manual changes before continuing.'}
+      end
       {'state' => value, 'stage' => row, 'next_prompt' => "Current stage: #{row.fetch('title')}. #{row.fetch('objective')}"}
+    end
+
+    def take_over_manually(model = Sketchup.active_model)
+      value = state(model) || raise('Start the SBG AI workflow first.')
+      return value if value['status'] == 'manual'
+      raise 'Only an active AI workflow can hand over manual control.' unless value['status'] == 'active'
+      save(model, value.merge('status' => 'manual'), 'Take over SBG model manually')
+    end
+
+    def resume_ai(model = Sketchup.active_model)
+      value = state(model) || raise('Start the SBG AI workflow first.')
+      return value if value['status'] == 'active'
+      raise 'This workflow is not under manual control.' unless value['status'] == 'manual'
+      save(model, value.merge('status' => 'active'), 'Resume SBG AI workflow')
     end
 
     def guard!(model, action)
@@ -156,6 +174,7 @@ module SolidBuildingGroupBuild
 
     def complete_stage(model = Sketchup.active_model, evidence: {}, approved: false)
       value = state(model) || raise('Start the SBG AI workflow first.')
+      raise 'Resume AI and review manual changes before completing a stage.' if value['status'] == 'manual'
       raise 'The SBG AI workflow is already complete.' unless value['status'] == 'active'
       row = stage_for(value.fetch('current_stage'))
       if %w[client_preview final_scenes].include?(row.fetch('id')) && !value['completed_stages'].include?('external_works')
@@ -224,6 +243,7 @@ module SolidBuildingGroupBuild
 
     def revisit_free_draw_stage(model = Sketchup.active_model, stage:)
       value = state(model) || raise('Start the SBG AI workflow first.')
+      raise 'Resume AI and review manual changes before revisiting a stage.' if value['status'] == 'manual'
       unless JobInfo.data(model).dig('project', 'drawing_method') == 'free_draw'
         raise 'Use the applicable site or plan review action for this project.'
       end
@@ -385,6 +405,7 @@ module SolidBuildingGroupBuild
       plan=nil if plan && plan['stage']!=value['current_stage']
       remaining=plan ? plan.fetch('actions',[]).reject{|action|%w[checked saved].include?(plan.dig('results',action,'status'))} : []
       {
+        'status' => value['status'],
         'current_stage' => value['current_stage'],
         'completed_stages' => value['completed_stages'],
         'current_decisions' => value.fetch('current_decisions', {}),
@@ -495,8 +516,23 @@ module SolidBuildingGroupBuild
       @dialog = UI::HtmlDialog.new(dialog_title: 'SBG AI Workflow', preferences_key: 'SBGAIWorkflow', width: 520, height: 620, resizable: true)
       @dialog.set_html(dialog_html(payload))
       @dialog.add_action_callback('refreshWorkflow') { |_context| show(model) }
+      @dialog.add_action_callback('takeOverManually') { |_context| switch_control(model, :take_over_manually) }
+      @dialog.add_action_callback('resumeAI') { |_context| switch_control(model, :resume_ai) }
       @dialog.show
       payload
+    rescue StandardError => error
+      UI.messagebox("SBG AI workflow: #{error.message}")
+      nil
+    end
+
+    def switch_control(model, action)
+      raise 'The active model changed. Open AI Workflow in the current model.' unless Sketchup.active_model == model
+      case action
+      when :take_over_manually then take_over_manually(model)
+      when :resume_ai then resume_ai(model)
+      else raise ArgumentError, 'Choose manual control or resume AI.'
+      end
+      show(model)
     rescue StandardError => error
       UI.messagebox("SBG AI workflow: #{error.message}")
       nil
@@ -651,7 +687,11 @@ module SolidBuildingGroupBuild
     def dialog_html(payload)
       value = payload.fetch('state')
       completed = Array(value['completed_stages'])
-      if value['status'] == 'complete'
+      control = ''
+      if value['status'] == 'manual'
+        body = '<h2>Manual control</h2><p>You can use the normal SBG tools. AI work is paused. Your workflow stage, decisions and approvals are retained.</p><p>When resuming AI, review the current model and recheck work affected by your manual edits before continuing.</p>'
+        control = "<button onclick='sketchup.resumeAI()'>Resume AI</button> "
+      elsif value['status'] == 'complete'
         body = "<h2>Workflow complete</h2><p>#{CGI.escapeHTML(completion_message)}</p>"
       else
         row = payload.fetch('stage')
@@ -661,9 +701,10 @@ module SolidBuildingGroupBuild
         provisional_html = provisional.empty? ? '' : "<h3>Available after explicit provisional approval</h3><ul>#{provisional}</ul>"
         approval = row.fetch('approval_required') ? '<p><strong>Client approval is required to leave this stage.</strong></p>' : ''
         body = "<p class='count'>Stage #{stages.index(row) + 1} of #{stages.length}</p><h2>#{CGI.escapeHTML(row.fetch('title'))}</h2><p>#{CGI.escapeHTML(row.fetch('objective'))}</p>#{approval}<h3>Evidence needed</h3><ul>#{evidence}</ul><h3>Available in this stage</h3><ul>#{allowed}</ul>#{provisional_html}"
+        control = "<button onclick='sketchup.takeOverManually()'>Take over manually</button> "
       end
       completed_html = completed.empty? ? '<li>None yet</li>' : completed.map { |id| "<li>#{CGI.escapeHTML(stage_for(id).fetch('title'))}</li>" }.join
-      "<!doctype html><html><style>body{font:14px Segoe UI;padding:22px;color:#263746}h2{color:#0873a5;margin:4px 0 12px}h3{margin-top:20px}.count{color:#607786;text-transform:uppercase;letter-spacing:.08em}button{padding:9px 14px;border:1px solid #9fb6c3;background:#edf5f8;cursor:pointer}</style><body>#{body}<h3>Completed stages</h3><ul>#{completed_html}</ul><button onclick='sketchup.refreshWorkflow()'>Refresh status</button></body></html>"
+      "<!doctype html><html><style>body{font:14px Segoe UI;padding:22px;color:#263746}h2{color:#0873a5;margin:4px 0 12px}h3{margin-top:20px}.count{color:#607786;text-transform:uppercase;letter-spacing:.08em}button{padding:9px 14px;border:1px solid #9fb6c3;background:#edf5f8;cursor:pointer}</style><body>#{control}<button onclick='sketchup.refreshWorkflow()'>Refresh status</button>#{body}<h3>Completed stages</h3><ul>#{completed_html}</ul></body></html>"
     end
   end
 end

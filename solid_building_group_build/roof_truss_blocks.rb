@@ -152,9 +152,25 @@ module SolidBuildingGroupBuild
     own=rectangular_height(field,x,y)
     own=manual_wall_height(field,x,y,own) if field[:manual_wall_end] && own
     return own unless own && field[:height_controls]
-    p=field[:height_controls];points=framing_height_points(field)
-    actual=SolidBuildingGroupBuild::CompoundRoof.roof_height_mm(x,y,points,Array(p['gable_edges'])+Array(p['abutment_edges']))
+    points=framing_height_points(field)
+    actual=regional_source_height(field,x,y,points)
     [own,actual].min
+  end
+
+  def regional_source_height(field,x,y,points=nil)
+    parameters=field.fetch(:height_controls);polygon=parameters.fetch('perimeter_mm')
+    if field[:regional_closed_return_ownership]
+      boundary=polygon.each_with_index.any? do |a,index|
+        b=polygon[(index+1)%polygon.length];dx=b[0]-a[0];dy=b[1]-a[1];length=dx*dx+dy*dy
+        fraction=length.zero? ? 0 : [[((x-a[0])*dx+(y-a[1])*dy)/length.to_f,0].max,1].min
+        Math.hypot(x-a[0]-fraction*dx,y-a[1]-fraction*dy)<=0.1
+      end
+      # Complete profiles extend beyond the physical footprint before clipping.
+      # Only that virtual portion uses its own existing rectangular reference.
+      return rectangular_height(field,x,y) unless boundary || inside?(x,y,polygon)
+    end
+    points ||= framing_height_points(field)
+    SolidBuildingGroupBuild::CompoundRoof.roof_height_mm(x,y,points,Array(parameters['gable_edges'])+Array(parameters['abutment_edges']))
   end
 
   def manual_wall_height(field,x,y,own)
@@ -227,7 +243,7 @@ module SolidBuildingGroupBuild
     real_eave=lambda do |point|
       polygon.each_with_index.any? do |a,i|
         b=polygon[(i+1)%polygon.length];next false if walls.include?(i)
-        2.times.any?{|axis|(a[axis]-b[axis]).abs<=0.1 && (point[axis]-a[axis]).abs<=0.1 && point[1-axis].between?(*[a[1-axis],b[1-axis]].minmax)}
+        2.times.any?{|axis|(a[axis]-b[axis]).abs<=0.1 && (point[axis]-a[axis]).abs<=0.1 && point[1-axis].between?([a[1-axis],b[1-axis]].min-0.1,[a[1-axis],b[1-axis]].max+0.1)}
       end
     end
     matches=lambda do |field,edge|
@@ -293,6 +309,71 @@ module SolidBuildingGroupBuild
   end
 
   # A wall-high roof has a hidden half for full profiles, not an invented physical ridge.
+  def regional_closed_return_partition(fields,parameters)
+    polygon=parameters.fetch('perimeter_mm')
+    rectangle=->(field){{min:field[:virtual_min].dup,max:field[:virtual_max].dup}}
+    area=->(rect){(rect[:max][0]-rect[:min][0])*(rect[:max][1]-rect[:min][1])}
+    subtract=lambda do |rect,cut|
+      common=regional_rectangle_intersection(rect,cut)
+      next [rect] unless common
+      lo=rect[:min];hi=rect[:max];a=common[:min];b=common[:max]
+      [[lo,[a[0],hi[1]]],[[b[0],lo[1]],hi],[[a[0],lo[1]],[b[0],a[1]]],[[a[0],b[1]],[b[0],hi[1]]]].filter_map do |first,last|
+        {min:first.dup,max:last.dup} if 2.times.all?{|i|last[i]-first[i]>0.1}
+      end
+    end
+    physical_area=lambda do |rect|
+      xs=(polygon.map(&:first)+[rect[:min][0],rect[:max][0]]).sort.uniq
+      ys=(polygon.map{|p|p[1]}+[rect[:min][1],rect[:max][1]]).sort.uniq
+      xs.each_cons(2).sum do |a,b|
+        ys.each_cons(2).sum do |c,d|
+          x=(a+b)/2;y=(c+d)/2
+          [x,y].each_with_index.all?{|value,i|value.between?(rect[:min][i],rect[:max][i])} && inside?(x,y,polygon) ? (b-a)*(d-c) : 0.0
+        end
+      end
+    end
+    roots=fields.select{|f|f[:complete_primary]};mains=fields.select{|f|f[:regional_role]==:wall_main}
+    raise 'Closed-return preparation needs one rear body and one wall-high source' unless roots.one? && mains.one?
+    rear=roots.first;main=mains.first
+    raise 'Closed-return rear body must be finite' unless rear[:body_regions].one?
+    rear_body=rear[:body_regions].first
+    cross=fields.reject{|f|f==rear || f==main}.select{|f|f[:axis]!=rear[:axis]}
+    inner=cross.select{|f|axis=f[:axis];f[:virtual_min][axis]<rear_body[:min][axis]-0.1 && f[:virtual_max][axis]>rear_body[:max][axis]+0.1}
+    raise 'Closed-return preparation has no unique cross source' unless inner.one?
+    inner=inner.first;axis=inner[:axis]
+    alternatives=[:min,:max].filter_map do |side|
+      body=rectangle.call(inner)
+      side==:max ? body[:min][axis]=rear_body[:max][axis] : body[:max][axis]=rear_body[:min][axis]
+      [side,body] if area.call(body)>0.1 && physical_area.call(body)>0.1
+    end
+    raise 'Closed-return extension side is ambiguous' unless alternatives.one?
+    side=alternatives.first.first
+    outer=cross.reject{|f|f==inner}.select{|f|side==:max ? f[:virtual_max][axis]>inner[:virtual_max][axis]+0.1 : f[:virtual_min][axis]<inner[:virtual_min][axis]-0.1}
+    raise 'Closed-return preparation has no unique outer source' unless outer.one? && fields.length==4
+    outer=outer.first;outer_body=rectangle.call(outer)
+    side==:max ? outer_body[:min][axis]=inner[:virtual_max][axis] : outer_body[:max][axis]=inner[:virtual_min][axis]
+    raise 'Closed-return outer source has no physical body' unless physical_area.call(outer_body)>0.1
+    inner_bodies=subtract.call(rectangle.call(inner),rear_body)
+    [[inner,inner_bodies,rear,[rear_body]],[outer,[outer_body],inner,inner_bodies]].each do |field,bodies,parent,parent_bodies|
+      overlaps=parent_bodies.filter_map{|body|regional_rectangle_intersection(rectangle.call(field),body)}
+      raise 'Closed-return source has no finite parent body' if overlaps.empty?
+      field[:body_regions]=bodies
+      field[:min]=2.times.map{|i|bodies.map{|r|r[:min][i]}.min};field[:max]=2.times.map{|i|bodies.map{|r|r[:max][i]}.max}
+      field[:regional_parent_regions]=overlaps.map{|overlap|{parent_id:parent[:id],rect:overlap,axis:axis,side:side}}
+      field[:overbuild_regions]=[]
+    end
+    main[:body_regions]=inner_bodies.reduce(main.fetch(:body_regions)){|regions,body|regions.flat_map{|rect|subtract.call(rect,body)}}.flat_map{|rect|subtract.call(rect,outer_body)}
+    raise 'Closed-return wall-high source has no body' if main[:body_regions].empty?
+    main[:min]=2.times.map{|i|main[:body_regions].map{|r|r[:min][i]}.min};main[:max]=2.times.map{|i|main[:body_regions].map{|r|r[:max][i]}.max}
+    main[:overbuild_regions]=main.fetch(:height_regions).flat_map do |region|
+      inner_bodies.filter_map do |body|
+        overlap=regional_rectangle_intersection(region,body)
+        {parent_id:inner[:id],rect:overlap,axis:main[:axis],course_axis:main[:axis]} if overlap
+      end
+    end
+    fields.each{|field|field[:regional_closed_return_ownership]=true}
+    fields
+  end
+
   def abutment_regional_section_plan(parameters,network)
     roof=SolidBuildingGroupBuild::CompoundRoof
     layout=parameters.fetch('stepped_abutment_layout');points=roof.parameter_points(parameters,include_finished_sections:false)
@@ -382,6 +463,7 @@ module SolidBuildingGroupBuild
       end
     end
     fields<<main
+    regional_closed_return_partition(fields,parameters) unless Array(layout['closed_return_wall_pids']).empty?
     points.instance_variable_set(:@stepped_split_controls,controls)
     regional_hip_courses(fields,parameters,network,points)
     polygon=parameters.fetch('perimeter_mm');samples=[]
@@ -510,6 +592,8 @@ module SolidBuildingGroupBuild
   # corners retain the triangular terminal cap. Existing bodies and grids stay.
   def manual_abutment_section_plan(parameters,network)
     walls=Array(parameters['abutment_edges'])
+    connected=connected_wall_section_plan(parameters,network)
+    return connected if connected
     raise 'Manual end planning requires one wall and no combined gable/insert' unless walls.one? &&
       %w[gable_edges insert_gables].all? { |key| Array(parameters[key]).empty? } && !parameters['stepped_abutment_layout']
     candidate=plan(parameters,network)
@@ -586,6 +670,590 @@ module SolidBuildingGroupBuild
     raise 'Main receiving ridge index is outside the roof network' unless construction.all?
     result=candidate.merge(fields:fields,error_mm:maximum,samples:samples.length,complete_primary_section:main[:id],manual_wall_end:true)
     {parameters:parameters,height_parameters:parameters,network:network.merge('ridge'=>construction),plan:result}
+  end
+
+  def connected_wall_section_plan(parameters,network)
+    walls=Array(parameters['abutment_edges']);polygon=parameters.fetch('perimeter_mm')
+    return unless [4,5,6].include?(walls.length) && %w[gable_edges insert_gables].all?{|key|Array(parameters[key]).empty?} && !parameters['stepped_abutment_layout']
+    owners=parameters['abutment_wall_pids']
+    return unless owners
+    closed=walls.length>=5
+    if closed
+      runs=walls.group_by{|index|Array(owners[index.to_s] || owners[index]).map(&:to_s).sort}.filter_map do |ids,edges|
+        next unless !ids.empty? && edges.length==4
+        start=edges.find{|index|!edges.include?((index-1)%polygon.length)}
+        run=start && (0...4).map{|offset|(start+offset)%polygon.length}
+        run if run && run.sort==edges.sort
+      end
+      return unless runs.one?
+      first=runs.first.first
+    else
+      first=walls.find{|index|!walls.include?((index-1)%polygon.length)}
+    end
+    return unless first
+    run=(0...4).map{|offset|(first+offset)%polygon.length}
+    return unless closed || run.sort==walls.sort
+    return unless owners && run.map{|index|Array(owners[index.to_s] || owners[index]).map(&:to_s).sort}.then{|sets|!sets.first.empty? && sets.uniq.one?}
+    if walls.length==6
+      sources=parameters['perimeter_source_edges'];before=(first-1)%polygon.length;after=(run.last+1)%polygon.length
+      if sources.is_a?(Array) && sources.length==polygon.length && sources[before].nil? && !sources[after].nil? &&
+          walls.sort==(run+[before,after]).sort
+        n=polygon.length;map=->(index){n-1-index}
+        reversed=parameters.merge('perimeter_mm'=>[polygon.first,*polygon.drop(1).reverse],
+          'perimeter_source_edges'=>sources.reverse,'abutment_edges'=>walls.map(&map).sort,
+          'abutment_wall_pids'=>owners.to_h{|key,value|[map.call(Integer(key)).to_s,value]},
+          'exposed_abutment_edges'=>Array(parameters['exposed_abutment_edges']).map(&map))
+        reversed['generated_return_wall_roles']=parameters.fetch('generated_return_wall_roles',{}).to_h{|key,value|[map.call(Integer(key)).to_s,value]}
+        context=connected_wall_section_plan(reversed,network)
+        return unless context
+        context[:plan][:fields].each do |field|
+          provenance=field[:measured_source]
+          %i[wall_edge closed_return_edge finite_end_wall_edge].each{|key|provenance[key]=map.call(provenance[key]) if provenance && provenance[key]}
+          %i[hip_wall_terminals hip_internal_terminals].each do |key|
+            Array(field[key]).each{|terminal|terminal[:edge]=map.call(terminal[:edge]) if terminal[:edge]}
+          end
+        end
+        %i[closed_wall_return finite_end_wall_edge].each{|key|context[:plan][key]=map.call(context[:plan][key]) if context[:plan][key]}
+        context[:plan][:regional_wall_run][:edges]=context[:plan][:regional_wall_run][:edges].map(&map)
+        root=context[:plan][:fields].find{|field|field[:complete_primary]}
+        context[:parameters]=rectangle_context(parameters,root).first;context[:height_parameters]=parameters
+        return context
+      end
+    end
+    if closed
+      connector=(run.last+1)%polygon.length
+      sources=parameters['perimeter_source_edges']
+      return unless walls.include?(connector) && !Array(owners[connector.to_s] || owners[connector]).empty? &&
+        sources.is_a?(Array) && sources.length==polygon.length && sources[connector].nil? && !walls.include?((connector+1)%polygon.length)
+      if walls.length==6
+        extra=(first-1)%polygon.length
+        return unless walls.sort==(run+[connector,extra]).sort && !sources[extra].nil?
+      end
+    end
+    a,b,c=(0..2).map{|offset|polygon[(first+offset)%polygon.length]}
+    vectors=[[a[0]-b[0],a[1]-b[1]],[c[0]-b[0],c[1]-b[1]]]
+    return unless vectors.all?{|v|v.count{|value|value.abs>0.001}==1}
+    basis=vectors.map{|v|length=Math.hypot(*v);v.map{|value|value/length}}
+    return unless basis[0].zip(basis[1]).sum{|x,y|x*y}.abs<0.001
+    local_point=->(point){[basis[0].zip(point).sum{|x,y|x*y},basis[1].zip(point).sum{|x,y|x*y},*point.drop(2)]}
+    world_point=->(point){[basis[0][0]*point[0]+basis[1][0]*point[1],basis[0][1]*point[0]+basis[1][1]*point[1],*point.drop(2)]}
+    p=parameters.merge('perimeter_mm'=>polygon.map(&local_point),'abutment_edges'=>closed ? walls : run)
+    n=network.transform_values{|edges|edges.map{|edge|edge.map(&local_point)}}
+    context=closed ? closed_return_wall_local_plan(p,n,run) : connected_wall_local_plan(p,n,run)
+    return unless context
+    rectangle=->(rect){corners=[rect[:min],rect[:max],[rect[:min][0],rect[:max][1]],[rect[:max][0],rect[:min][1]]].map(&world_point);{min:2.times.map{|i|corners.map{|q|q[i]}.min},max:2.times.map{|i|corners.map{|q|q[i]}.max}}}
+    axis_map=->(axis){basis[axis][0].abs>0.5 ? 0 : 1}
+    context[:plan][:fields].each do |field|
+      old_axis=field[:axis]
+      physical=rectangle.call(min:field[:min],max:field[:max]);virtual=rectangle.call(min:field[:virtual_min],max:field[:virtual_max])
+      field[:min]=physical[:min];field[:max]=physical[:max];field[:virtual_min]=virtual[:min];field[:virtual_max]=virtual[:max]
+      field[:axis]=axis_map.call(old_axis);field[:construction_axis]=axis_map.call(field.fetch(:construction_axis,old_axis))
+      [:body_regions,:height_regions].each{|key|field[key]=field[key].map(&rectangle)}
+      [:regional_parent_regions,:overbuild_regions].each do |key|
+        field[key].each do |row|
+          old=row[:axis];row[:rect]=rectangle.call(row[:rect]);row[:axis]=axis_map.call(old)
+          row[:course_axis]=axis_map.call(row[:course_axis])
+          row[:side]=row[:side]==:min ? :max : :min if basis[old].sum<0
+        end
+      end
+      virtual_parameters,virtual_network=rectangle_context(parameters,field)
+      field[:height_controls]=virtual_parameters.slice('perimeter_mm','pitch_degrees','gable_edges','abutment_edges')
+      boundaries=field[:height_regions].flat_map do |rect|
+        lo,hi=rect[:min],rect[:max];z=polygon.first[2]
+        corners=[[lo[0],lo[1],z],[hi[0],lo[1],z],[hi[0],hi[1],z],[lo[0],hi[1],z]]
+        corners.each_index.map{|i|[corners[i],corners[(i+1)%4]]}
+      end
+      field[:height_network]=virtual_network.merge('physical_controls'=>network.values.flatten(1),'ownership_controls'=>boundaries)
+    end
+    fields=context[:plan][:fields]
+    points=SolidBuildingGroupBuild::CompoundRoof.parameter_points(parameters)
+    regional_hip_courses(fields,parameters,network,points)
+    raise 'Connected wall sections have no finite hierarchy' unless layered_topology(fields)
+    connected_wall_creeper_controls(fields,parameters,network)
+    connected_tail_infill_plan(context[:plan],parameters,network) unless closed
+    raise 'Connected tail sections have no finite hierarchy' unless layered_topology(fields)
+    root=fields.find{|field|field[:complete_primary]}
+    {parameters:rectangle_context(parameters,root).first,height_parameters:parameters,network:network,
+      plan:context[:plan].merge(regional_wall_run:{edges:run})}
+  end
+
+  def closed_return_wall_local_plan(parameters,network,walls)
+    polygon=parameters.fetch('perimeter_mm');blocked=parameters.fetch('abutment_edges')
+    a,b,c,d,e=(0..4).map{|offset|polygon[(walls.first+offset)%polygon.length]}
+    connector=(walls.last+1)%polygon.length;f=polygon[(connector+1)%polygon.length]
+    return unless a[1]==b[1] && b[0]==c[0] && c[1]==d[1] && d[0]==e[0] && a[0]>b[0] && c[1]>b[1] && c[0]>d[0] && e[1]>d[1] && f[1]==e[1] && f[0]>e[0]
+    front=polygon.each_index.reject{|index|blocked.include?(index)}.filter_map do |index|
+      u,v=polygon[index],polygon[(index+1)%polygon.length]
+      u[1] if (u[1]-v[1]).abs<=0.001 && u[1]<a[1] && [u[0],v[0]].min<=d[0] && [u[0],v[0]].max>=a[0]
+    end.max
+    return unless front
+    left=polygon.map(&:first).min;rear=polygon.map{|point|point[1]}.max
+    extra=blocked-walls-[connector]
+    manual_end=nil
+    unless extra.empty?
+      return unless extra.one? && extra.first==(walls.first-1)%polygon.length
+      index=extra.first;u,v=polygon.values_at(index,(index+1)%polygon.length)
+      # An explicit finite end wall removes the front source's natural hip.
+      # Reflect only its virtual control; retain the actual body and edge roles.
+      return unless (u[0]-a[0]).abs<=0.1 && (v[0]-a[0]).abs<=0.1 &&
+        ([u[1],v[1]].min-front).abs<=0.1 && ([u[1],v[1]].max-a[1]).abs<=0.1
+      manual_end=index
+    end
+    width=f[0]-e[0];north=e[1]+width
+    # The closed wall return adds its real travel to the opposing eave source.
+    shift=d[0]-(e[1]-d[1]+width)
+    vertical=Array(network['ridge']).select{|edge|(edge.first[0]-edge.last[0]).abs<=0.1 && (edge.first[1]-edge.last[1]).abs>0.1}
+    return unless vertical.one? && Array(network['ridge']).length==2
+    ridge=vertical.first;base=polygon.first[2];tangent=Math.tan(Float(parameters['pitch_degrees']).degrees)
+    rise=(ridge.first[2]-base)/tangent
+    return unless rise>0 && (ridge.first[2]-ridge.last[2]).abs<=0.1
+    upper_lo=[ridge.first[0]-rise,ridge.map{|point|point[1]}.min-rise]
+    upper_hi=[ridge.first[0]+rise,ridge.map{|point|point[1]}.max+rise]
+    return unless (upper_lo[0]-left).abs<=0.1 && (upper_hi[0]-f[0]).abs<=0.1 && (upper_hi[1]-rear).abs<=0.1
+    occupied=rectangles(polygon,0)
+    if manual_end
+      occupied.each do |rect|
+        [:min,:max].each do |side|
+          2.times do |axis|
+            candidates=polygon.map{|point|point[axis]}.uniq.select{|value|value.round(1)==rect[side][axis].round(1) && (value-rect[side][axis]).abs<=0.1}
+            raise 'Finite end has an ambiguous physical rectangle datum' if candidates.empty? || candidates.max-candidates.min>1.0e-6
+            rect[side][axis]=candidates.first
+          end
+        end
+      end
+    end
+    clip=->(rect){occupied.filter_map{|part|regional_rectangle_intersection(part,rect)}}
+    make=lambda do |id,axis,lo,hi,body,height,role|
+      bounds=body.empty? ? height : body
+      return if bounds.empty?
+      {id:id,axis:axis,construction_axis:axis,min:2.times.map{|i|bounds.map{|rect|rect[:min][i]}.min},
+        max:2.times.map{|i|bounds.map{|rect|rect[:max][i]}.max},virtual_min:lo,virtual_max:hi,
+        gable_ends:[],regional_role:role,body_regions:body,height_regions:height,regional_parent_regions:[],overbuild_regions:[]}
+    end
+    upper_body=clip.call(min:[left,north],max:[f[0],rear])+clip.call(min:e.first(2),max:[f[0],north])
+    upper=make.call(0,1,upper_lo,upper_hi,upper_body,[{min:upper_lo.dup,max:upper_hi.dup}],:wing)
+    front_virtual_max=manual_end ? 2*a[0]-left : a[0]
+    front_field=make.call(1,0,[left,front],[front_virtual_max,2*a[1]-front],clip.call(min:[b[0],front],max:[a[0],a[1]]),clip.call(min:[left,front],max:[a[0],a[1]]),:wall_main)
+    corner=make.call(2,0,[shift,front],[2*b[0]-shift,2*c[1]-front],[],clip.call(min:[shift,front],max:[b[0],c[1]]),:overbuild)
+    # The parent reaches its natural toe only left of the real wall corner.
+    root_body=clip.call(min:[left,front],max:[b[0],e[1]])+clip.call(min:[left,e[1]],max:[e[0],north])
+    root=make.call(3,0,[left,front],[2*d[0]-left,north],root_body,root_body,:regional_main)
+    return unless [upper,front_field,corner,root].all?
+    front_field[:measured_source]={source: :front_wall_reflection,wall_edge:walls[0]}
+    front_field[:measured_source][:finite_end_wall_edge]=manual_end if manual_end
+    corner[:measured_source]={source: :corner_source_reflection,wall_edge:walls[1],closed_return_edge:connector,closed_return_cost_mm:width}
+    root[:measured_source]={source: :return_wall_reflection,wall_edge:walls[3],closed_return_edge:connector,closed_return_cost_mm:width}
+    front_field[:regional_root]=true;root.merge!(regional_root:true,complete_primary:true)
+    fields=[upper,front_field,corner,root]
+    [[upper,:regional_parent_regions],[corner,:overbuild_regions]].each do |field,key|
+      overlap=field[:height_regions].product(root[:height_regions]).filter_map{|x,y|regional_rectangle_intersection(x,y)}
+      return if overlap.empty?
+      field[key]=overlap.map{|rect|{parent_id:root[:id],rect:rect,axis:field[:axis],course_axis:field==corner ? 1-root[:construction_axis] : field[:axis],side: :max}}
+    end
+    fields.each{|field|rectangle_context(parameters,field)}
+    roof=SolidBuildingGroupBuild::CompoundRoof;points=roof.parameter_points(parameters);maximum=0.0
+    geometry=SolidBuildingGroupBuild::FloorOutline
+    physical=geometry.triangles(geometry.validate(polygon.map{|point|point.first(2)}))
+    body_polygons=fields.map{|field|field[:body_regions].map{|rect|geometry.rect([*rect[:min],*rect[:max]])}}
+    missing=geometry.subtract(physical,body_polygons.flatten(1))
+    outside=body_polygons.flatten(1).flat_map{|region|geometry.subtract(geometry.triangles(region),physical)}
+    overlap=body_polygons.combination(2).flat_map{|first,last|geometry.clip(first.flat_map{|region|geometry.triangles(region)},last)}
+    physical_area=physical.sum{|region|geometry.area(region).abs}
+    body_area=body_polygons.flatten(1).sum{|region|geometry.area(region).abs}
+    raise 'Closed wall-return sections do not uniquely cover the physical roof area' unless missing.empty? && outside.empty? && overlap.empty? && (physical_area-body_area).abs<=geometry::EPS
+    boundary_samples=[]
+    roof.precise_partition_cells(points,blocked).each do |cell|
+      centre=[cell.sum(&:first)/cell.length,cell.sum(&:last)/cell.length]
+      owners=fields.select{|field|field[:body_regions].any?{|rect|2.times.all?{|axis|centre[axis].between?(rect[:min][axis],rect[:max][axis])}}}
+      raise 'Closed wall-return sections do not own the physical roof sample' if owners.empty?
+      boundary_samples<<centre if owners.length>1 && boundary_samples.length<10
+      (cell+[centre]).each do |x,y|
+        offered=fields.filter_map{|field|field[:height_regions].any?{|rect|2.times.all?{|axis|[x,y][axis].between?(rect[:min][axis]-0.001,rect[:max][axis]+0.001)}} ? rectangular_height(field,x,y) : nil}.max
+        expected=roof.roof_height_mm(x,y,points,blocked)
+        raise 'Closed wall-return sections do not match the accepted roof' unless offered && (offered-expected).abs<=0.1
+        maximum=[maximum,(offered-expected).abs].max
+      end
+    end
+    result={plan:{fields:fields,error_mm:maximum,complete_primary_section:root[:id],closed_wall_return:connector,closed_return_source_cost_mm:width,
+      body_partition_area_mm2:body_area,physical_partition_area_mm2:physical_area,shared_boundary_samples:boundary_samples}}
+    result[:plan][:finite_end_wall_edge]=manual_end if manual_end
+    result
+  end
+
+  def connected_tail_infill_plan(plan,parameters,network)
+    fields=plan.fetch(:fields)
+    pairs=fields.product(fields).select do |source,tail|
+      source!=tail && !source[:measured_source] && !tail[:measured_source] &&
+        !Array(source[:body_regions]).empty? && !Array(tail[:body_regions]).empty? &&
+        source.fetch(:construction_axis,source[:axis])!=tail.fetch(:construction_axis,tail[:axis]) &&
+        Array(tail[:regional_parent_regions]).any?{|row|row[:parent_id]==source[:id]}
+    end
+    raise 'Connected tail has no unique existing source hierarchy' unless pairs.one?
+    source,tail=pairs.first
+    overlap=Array(source[:height_regions]).product(tail[:body_regions]).filter_map do |first,last|
+      regional_rectangle_intersection(first,last)
+    end
+    raise 'Connected tail has no finite source-plane overlap' if overlap.empty?
+    axis=source.fetch(:construction_axis,source[:axis]);cross=1-axis
+    entry=overlap.product(Array(source[:regional_parent_regions])).filter_map do |rect,opposite|
+      old=opposite[:rect]
+      if (rect[:min][axis]-old[:max][axis]).abs<=0.1
+        [rect[:min][axis],1,opposite[:parent_id]]
+      elsif (rect[:max][axis]-old[:min][axis]).abs<=0.1
+        [rect[:max][axis],-1,opposite[:parent_id]]
+      end
+    end.uniq
+    raise 'Connected tail has no unique opposite closing support' unless entry.one?
+    attachment=((tail[:min][cross]+tail[:max][cross])-(source[:min][cross]+source[:max][cross]))<=>0
+    raise 'Connected tail source attachment direction is ambiguous' if attachment.zero?
+    shared=Array(network['valley']).select do |edge|
+      edge.all?{|point|overlap.any?{|rect|2.times.all?{|i|point[i].between?(rect[:min][i]-0.1,rect[:max][i]+0.1)}}} &&
+        [0,0.25,0.5,0.75,1].all? do |fraction|
+          point=edge.first.zip(edge.last).map{|a,b|a+(b-a)*fraction}
+          a=height(source,*point.first(2));b=height(tail,*point.first(2))
+          a && b && (a-b).abs<=0.1
+        end
+    end
+    raise 'Connected tail has no actual shared valley' if shared.empty?
+    clearance=plan.fetch(:tail_joint_datum).fetch(:existing_clearance_mm)
+    raise 'Connected tail has no positive existing stock clearance' unless clearance>0
+    infill=Marshal.load(Marshal.dump(source))
+    infill[:id]=fields.map{|field|field[:id]}.max+1
+    infill[:source_section_id]=source[:id]
+    infill[:regional_role]=:overbuild
+    infill[:body_regions]=[];infill[:regional_parent_regions]=[]
+    %i[hip_courses upper_hip_courses upper_creeper_courses hip_wall_terminals hip_internal_terminals].each{|key|infill[key]=[]}
+    %i[regional_root complete_primary manual_wall_end measured_source fitted_primary_stations required_support_stations].each{|key|infill.delete(key)}
+    infill[:min]=2.times.map{|i|overlap.map{|rect|rect[:min][i]}.min}
+    infill[:max]=2.times.map{|i|overlap.map{|rect|rect[:max][i]}.max}
+    infill[:overbuild_regions]=overlap.map{|rect|{parent_id:tail[:id],rect:rect,axis:infill[:axis],course_axis:axis,side: :max}}
+    infill[:tail_infill]={source_section_id:source[:id],parent_section_id:tail[:id],axis:axis,
+      entry_coordinate:entry.first[0],entry_direction:entry.first[1],opposite_parent_id:entry.first[2],
+      attachment_direction:attachment,clearance_mm:clearance}
+    fields<<infill
+    parents=fields.to_h{|field|[field[:id],field[:regional_root] ? nil : (Array(field[:regional_parent_regions])+Array(field[:overbuild_regions])).first&.fetch(:parent_id)]}
+    raise 'Connected tail support hierarchy is cyclic' unless parents.keys.all? do |id|
+      seen=[]
+      while id && !seen.include?(id)
+        seen<<id;id=parents[id]
+      end
+      id.nil?
+    end
+    plan
+  end
+
+  def tail_infill_profiles(solver,parameters,field,parent,station)
+    field.fetch(:overbuild_regions).flat_map do |relation|
+      rect=relation.fetch(:rect);axis=relation.fetch(:course_axis);cross=1-axis
+      run=[station-parent[:virtual_min][axis],parent[:virtual_max][axis]-station,
+        (parent[:virtual_max][cross]-parent[:virtual_min][cross])/2.0].min
+      bounds=[[rect[:min][cross],parent[:virtual_min][cross]+run].max,
+        [rect[:max][cross],parent[:virtual_max][cross]-run].min]
+      next [] unless bounds.last-bounds.first>0.1
+      minimum=2/Math.tan(Float(parameters.fetch('pitch_degrees')).degrees)
+      valley_ranges(field,parent,[field,parent],axis,station,minimum,bounds:bounds).flat_map do |left,right|
+        next [] unless right-left>2
+        raw=full_valley_profile(solver,parameters,field,parent,axis,station,left+1,right-1)
+        raw ? regional_profile_rows(raw,parameters,[rect],reject_corner:true) : []
+      end
+    end
+  end
+
+  def tail_infill_board_bounds(board,axis)
+    a,b=board.fetch(:coordinates);along=b.zip(a).map{|x,y|x-y};length=Math.sqrt(along.sum{|v|v*v})
+    raise 'Tail board has no finite stock axis' unless length>1.0e-6
+    along.map!{|v|v/length};across=board.fetch(:across)
+    projection=across.zip(along).sum{|x,y|x*y};across=across.zip(along).map{|x,y|x-y*projection}
+    length=Math.sqrt(across.sum{|v|v*v});raise 'Tail board has no stock section' unless length>1.0e-6
+    across.map!{|v|v/length}
+    normal=[along[1]*across[2]-along[2]*across[1],along[2]*across[0]-along[0]*across[2],along[0]*across[1]-along[1]*across[0]]
+    half=board.fetch(:width)*across[axis].abs/2+board.fetch(:depth)*normal[axis].abs/2
+    lo,hi=[a[axis],b[axis]].minmax;[lo-half,hi+half]
+  end
+
+  def tail_infill_primary_rows(solver,block,axis)
+    block.entities.grep(Sketchup::Group).filter_map do |row|
+      next unless %w[common_truss common_girder_truss truncated_truss truncated_girder_truss].include?(row.get_attribute(solver::D,'layout'))
+      bottom=row.entities.grep(Sketchup::Group).find{|part|part.get_attribute(solver::D,'member_role')=='structural_bottom_chord'}
+      next unless bottom
+      ends=JSON.parse(bottom.get_attribute(solver::D,'member_coordinates_json'))
+      next unless (ends.first[axis]-ends.last[axis]).abs<=1.0e-6
+      {frame:row,station:ends.first[axis]}
+    end.sort_by{|row|row[:station]}
+  end
+
+  def tail_infill_required_station(existing,closing_vertices,template,axis,direction,width,clearance)
+    raise 'Tail infill has no existing primary support rows' if existing.empty?
+    old_edge=closing_vertices.map{|point|point[axis]*direction}.max
+    raise 'Tail infill has no measured opposite board stock' unless old_edge
+    template_station=template.fetch(:bottom).first[axis]
+    offset=tail_infill_board_bounds(template.fetch(:board),axis).map{|v|v*direction}.min-template_station*direction
+    target=old_edge+clearance-offset
+    ordered=existing.map{|station|station*direction}.sort
+    ordered.length.times do
+      near=ordered.find{|station|(station-target).abs<width+clearance-1.0e-6}
+      break unless near
+      return near*direction if near>=target-1.0e-6
+      target=near+width+clearance
+    end
+    target*direction
+  end
+
+  def tail_infill_end_face(part,cross,direction,seam: nil)
+    matches=member_planes(part).select do |plane|
+      (plane[cross]-direction).abs<=1.0e-6 && [0,1,2].reject{|i|i==cross}.all?{|i|plane[i].abs<=1.0e-6} &&
+        (!seam || (-plane[3]/plane[cross]-seam).abs<=0.1)
+    end
+    return unless matches.one?
+    {part:part,plane:matches.first,coordinate:-matches.first[3]/matches.first[cross]}
+  end
+
+  def tail_infill_move_endpoint(line,index,cross,coordinate)
+    a,b=index.zero? ? line.first(2) : line.last(2)
+    raise 'Tail infill has no finite endpoint segment' if (b[cross]-a[cross]).abs<=1.0e-6
+    t=(coordinate-a[cross])/(b[cross]-a[cross]);a.zip(b).map{|x,y|x+(y-x)*t}
+  end
+
+  def tail_infill_section_inside?(part,point,axis,width,half_height)
+    [-1,1].product([-1,1]).all? do |side,vertical|
+      corner=point.dup;corner[axis]+=side*width/2;corner[2]+=vertical*half_height
+      member_contains_point?(part,corner)
+    end
+  end
+
+  def tail_infill_fit_source(solver,profile,row,axis,direction,seam,width,depth)
+    cross=1-axis;index=direction>0 ? 0 : -1
+    parts=row.entities.grep(Sketchup::Group)
+    tops=parts.select{|part|part.name.match?(/top chord/i)}.filter_map{|part|tail_infill_end_face(part,cross,direction,seam:seam)}
+    return unless tops.one?
+    top=tops.first;fitted=Marshal.load(Marshal.dump(profile))
+    fitted[:top][index]=tail_infill_move_endpoint(fitted[:top],index,cross,top[:coordinate])
+    a,b=index.zero? ? fitted[:top].first(2) : fitted[:top].last(2)
+    slope=(b[2]-a[2])/(b[cross]-a[cross])
+    return unless tail_infill_section_inside?(top[:part],fitted[:top][index],axis,width,depth*Math.sqrt(1+slope*slope)/2)
+    posts=parts.select{|part|part.get_attribute(solver::D,'member_role')=='wall_terminal_web'}.filter_map do |part|
+      face=tail_infill_end_face(part,cross,direction);next unless face
+      point=tail_infill_move_endpoint(profile[:bottom],index,cross,face[:coordinate])
+      face.merge(point:point) if tail_infill_section_inside?(part,point,axis,width,depth/2)
+    end
+    return unless posts.one?
+    post=posts.first;fitted[:bottom][index]=post[:point]
+    if fitted[:board]
+      fitted[:board][:coordinates][index]=tail_infill_move_endpoint(fitted[:board][:coordinates],index,cross,post[:coordinate])
+    end
+    raise 'Tail infill must not invent a wall terminal' if Array(fitted[:wall_terminals]).any?{|terminal|terminal[:role]==:wall}
+    {profile:fitted,top:top[:part],post:post[:part]}
+  end
+
+  def tail_infill_overlap!(solver,created,retained)
+    parts=created.flat_map{|frame|solver.descendant_member_groups(frame)}
+    raise 'Tail infill contains an open stock member' unless parts.all?{|_frame,part|part.manifold?}
+    parts.each do |_frame,part|
+      retained.each do |_old_frame,old|
+        a=part.bounds;b=old.bounds
+        next unless 3.times.all?{|i|[a.max[i],b.max[i]].min-[a.min[i],b.min[i]].max>1.0e-6}
+        raise 'Tail infill overlaps retained full stock' if manual_profile_overlap?(part,old)
+      end
+    end
+    parts.combination(2).each do |(a_parent,a),(b_parent,b)|
+      next if a_parent==b_parent
+      raise 'Tail infill frames overlap each other' if manual_profile_overlap?(a,b)
+    end
+  end
+
+  def build_connected_tail_infills(solver,root,parameters,material,fields,blocks,tops,all_hips)
+    count=0;created=[];infill_frames=[];retained=solver.descendant_member_groups(root)
+    fields.select{|field|field[:tail_infill]}.each do |field|
+      info=field.fetch(:tail_infill);axis=info[:axis];cross=1-axis
+      source=fields.find{|item|item[:id]==info[:source_section_id]};parent=fields.find{|item|item[:id]==info[:parent_section_id]}
+      raise 'Tail infill lost its source or receiving section' unless source && parent
+      source_block=blocks.fetch(source[:id]);rows=tail_infill_primary_rows(solver,source_block,axis)
+      p=parameters.merge('_regional_profile_unclipped'=>true)
+      template=rows.filter_map{|row|items=tail_infill_profiles(solver,p,field,parent,row[:station]);items.first if items.one? && items.first[:board]}.first
+      raise 'Tail infill has no genuine stock profile' unless template
+      closing=root.entities.grep(Sketchup::Group).select do |frame|
+        frame.get_attribute(solver::D,'section_id')==source[:id] && frame.get_attribute(solver::D,'supporting_section')==info[:opposite_parent_id]
+      end.flat_map{|frame|solver.descendant_member_groups(frame).map(&:last)}.select{|part|part.name=='Inclined valley side board'}
+      vertices=closing.flat_map{|part|part.entities.grep(Sketchup::Face).flat_map{|face|face.outer_loop.vertices.map{|v|v.position.to_a.map(&:to_mm)}}}
+      width=Float(p.fetch('member_width_mm',45));depth=Float(p.fetch('truss_chord_depth_mm',140));spacing=Float(p.fetch('frame_spacing_mm',600))
+      required=tail_infill_required_station(rows.map{|row|row[:station]},vertices,template,axis,info[:entry_direction],width,info[:clearance_mm])
+      unless rows.any?{|row|(row[:station]-required).abs<=1.0e-6}
+        raise 'Tail required row violates primary stock separation' if rows.any?{|row|(row[:station]-required).abs<width+info[:clearance_mm]-1.0e-6}
+        stations=(rows.map{|row|row[:station]}+[required]).sort
+        raise 'Tail required row violates primary cadence' unless stations.each_cons(2).all?{|a,b|b-a<=spacing+1.0e-6}
+        primary=rectangle_context(p,source).first.merge('_abutment_height_parameters'=>source[:height_controls])
+        raw=primary_section_profile(source,axis,required,primary,seating:solver.roof_frame_seating_mm(primary))
+        profiles=regional_profile_rows(raw,primary,source.fetch(:body_regions))
+        raise 'Tail required ordinary row has no unique full profile' unless profiles.one?
+        hip_roles=section_hip_receivers(tops.fetch(source[:id])+Array(p['_abutment_upper_receivers']),primary)
+        family=profiles.first[:truncated] ? 'truncated_truss' : 'common_truss'
+        built=build_full_profile(solver,source_block,primary,profiles.first,material,family,'Complete primary required tail support',
+          receivers:tops.fetch(source[:id])+Array(p['_abutment_upper_receivers']),hips:hip_roles[:own],all_hips:hip_roles[:all])
+        raise 'Tail required ordinary row failed its unchanged builder' unless built
+        created<<built;count+=1;rows<<{frame:built,station:required};rows.sort_by!{|row|row[:station]}
+        source[:required_support_stations]=(Array(source[:required_support_stations])+[required]).uniq
+      end
+      seam=source[:body_regions].map{|rect|rect[info[:attachment_direction]>0 ? :max : :min][cross]}.then{|values|info[:attachment_direction]>0 ? values.max : values.min}
+      selected=[]
+      rows.each do |row|
+        items=tail_infill_profiles(solver,p,field,parent,row[:station]);next unless items.one?
+        profile=items.first;next unless valley_profile_fits?(profile,p,[],[])
+        board_edge=tail_infill_board_bounds(profile.fetch(:board),axis).map{|v|v*info[:entry_direction]}.min
+        closing_edge=vertices.map{|point|point[axis]*info[:entry_direction]}.max
+        next if board_edge<closing_edge+info[:clearance_mm]-1.0e-6
+        fitted=tail_infill_fit_source(solver,profile,row[:frame],axis,info[:attachment_direction],seam,width,depth)
+        next unless fitted
+        local=p.merge('perimeter_mm'=>p.fetch('_abutment_physical_parameters').fetch('perimeter_mm'),
+          '_abutment_height_parameters'=>source[:height_controls])
+        frame=build_full_profile(solver,root,local,fitted[:profile],material,'valley_overbuild_truss','Regional bounded tail infill',
+          receivers:[fitted[:top],fitted[:post]],hips:[],all_hips:all_hips,require_web:false)
+        raise 'Tail infill failed its unchanged builder' unless frame
+        parts=frame.entities.grep(Sketchup::Group)
+        top_area=parts.select{|part|part.name.match?(/top chord/i)}.sum{|part|manual_profile_contact_area(part,fitted[:top])}
+        bottom=parts.find{|part|part.get_attribute(solver::D,'member_role')=='structural_bottom_chord'}
+        bottom_area=bottom && manual_profile_contact_area(bottom,fitted[:post])
+        raise 'Tail infill has no finite source chord/post bearing' unless top_area>1.0e-6 && bottom_area && bottom_area>1.0e-6
+        frame.set_attribute(solver::D,'section_id',field[:id]);frame.set_attribute(solver::D,'supporting_section',parent[:id])
+        frame.set_attribute(solver::D,'source_receiver_contacts_json',[
+          {receiver_pid:fitted[:top].persistent_id,area_mm2:top_area,role:'top'},
+          {receiver_pid:fitted[:post].persistent_id,area_mm2:bottom_area,role:'bottom'}].to_json)
+        created<<frame;infill_frames<<frame;selected<<row[:station];count+=1
+      end
+      raise 'Tail required support has no fitted infill course' unless selected.any?{|station|(station-required).abs<=1.0e-6}
+      raise 'Tail fitted infill courses exceed selected spacing' unless selected.sort.each_cons(2).all?{|a,b|b-a<=spacing+1.0e-6}
+      field[:fitted_infill_stations]=selected
+    end
+    tail_infill_overlap!(solver,created,retained) unless created.empty?
+    {count:count,frames:infill_frames}
+  end
+
+  def validate_connected_tail_infill_boards(solver,frames)
+    frames.each do |frame|
+      boards=frame.entities.grep(Sketchup::Group).select{|part|part.name=='Inclined valley side board'}
+      raise 'Tail infill has no actual receiving board' if boards.empty?
+      boards.each do |board|
+        contacts=JSON.parse(board.get_attribute(solver::D,'regional_support_contacts_json') || '[]')
+        raise 'Tail infill board has no finite parent bearing' if contacts.empty? || contacts.any?{|row|row['area_mm2']<=1.0e-6}
+      end
+    end
+  end
+
+  def connected_wall_creeper_controls(fields,parameters,network)
+    polygon=parameters.fetch('perimeter_mm');walls=Array(parameters['abutment_edges'])
+    roof=SolidBuildingGroupBuild::CompoundRoof;points=roof.parameter_points(parameters)
+    fields.select{|field|!field[:complete_primary] && !field[:body_regions].empty?}.each do |field|
+      field[:upper_creeper_courses]=rectangle_context(parameters,field).last.fetch('hip').filter_map do |control|
+        toe=control.min_by(&:last)
+        real_eave=polygon.each_index.any? do |index|
+          next false if walls.include?(index)
+          a,b=polygon[index],polygon[(index+1)%polygon.length]
+          2.times.any?{|axis|(a[axis]-b[axis]).abs<=0.1 && (toe[axis]-a[axis]).abs<=0.1 && toe[1-axis].between?(*[a[1-axis],b[1-axis]].minmax)}
+        end
+        next unless real_eave
+        next unless (0..20).all? do |index|
+          q=control.first.zip(control.last).map{|x,y|x+(y-x)*index/20.0}
+          roof.projected_polygon_contains_mm?(*q.first(2),polygon) &&
+            q[2]<=polygon.first[2]+roof.roof_height_mm(*q.first(2),points,walls)*Math.tan(Float(parameters['pitch_degrees']).degrees)+0.1
+        end
+        matches=Array(network['hip']).select do |edge|
+          edge.all?{|q|q[2]>polygon.first[2]+0.1} && finite_course_contains?(control,edge) &&
+            [0,0.25,0.5,0.75,1].all? do |fraction|
+              q=edge.first.zip(edge.last).map{|x,y|x+(y-x)*fraction};own=rectangular_height(field,*q.first(2))
+              own && (polygon.first[2]+own*Math.tan(Float(parameters['pitch_degrees']).degrees)-q[2]).abs<=0.1
+            end
+        end
+        next if matches.empty?
+        raise 'Regional controlled hip has ambiguous actual receiver' unless matches.one?
+        next if field[:hip_courses].any?{|owned,_piece|finite_course_contains?(owned,control)}
+        {control_edge:control,actual_edge:matches.first}
+      end
+    end
+  end
+
+  def connected_wall_local_plan(parameters,network,walls)
+    polygon=parameters.fetch('perimeter_mm');a,b,c,d,e=(0..4).map{|offset|polygon[(walls.first+offset)%polygon.length]}
+    return unless a[1]==b[1] && b[0]==c[0] && c[1]==d[1] && d[0]==e[0] && a[0]>b[0] && c[1]>b[1] && c[0]>d[0] && e[1]>d[1]
+    front=polygon.each_index.reject{|i|walls.include?(i)}.filter_map do |i|
+      u,v=polygon[i],polygon[(i+1)%polygon.length]
+      u[1] if (u[1]-v[1]).abs<0.001 && u[1]<a[1] && [u[0],v[0]].min<=d[0] && [u[0],v[0]].max>=a[0]
+    end.max
+    return unless front
+    return_edge=(walls.last+1)%polygon.length;r,s=polygon[return_edge],polygon[(return_edge+1)%polygon.length]
+    return unless r[1]==s[1] && s[0]>r[0] && !walls.include?(return_edge)
+    candidate=plan(parameters,network);baseline=candidate.fetch(:fields)
+    return unless baseline.length==4 && baseline.count{|field|field[:axis]==1}==1
+    fields=Marshal.load(Marshal.dump(baseline)).map do |field|
+      field.merge(regional_role: :regional_main,body_regions:[{min:field[:min].dup,max:field[:max].dup}],
+        height_regions:[{min:field[:virtual_min].dup,max:field[:virtual_max].dup}],regional_parent_regions:[],overbuild_regions:[])
+    end
+    left=polygon.map(&:first).min;shift=d[0]-(e[1]-d[1])
+    specs=[[[left,front],[a[0],2*a[1]-front],[left,front],[a[0],a[1]],:front_wall_reflection,walls[0]],
+      [[shift,front],[2*b[0]-shift,2*c[1]-front],[shift,front],[b[0],c[1]],:corner_source_reflection,walls[1]],
+      [[left,front],[2*d[0]-left,e[1]],[left,front],[b[0],e[1]],:return_wall_reflection,walls[3]]]
+    derived=specs.map do |lo,hi,body_lo,body_hi,source,wall_edge|
+      regions=rectangles(polygon,0).filter_map{|rect|regional_rectangle_intersection(rect,{min:body_lo,max:body_hi})}
+      field={id:fields.length,axis:0,construction_axis:0,min:body_lo,max:body_hi,virtual_min:lo,virtual_max:hi,
+        gable_ends:[],regional_role: :wall_main,body_regions:regions,height_regions:regions,
+        regional_parent_regions:[],overbuild_regions:[],measured_source:{source:source,wall_edge:wall_edge}}
+      rectangle_context(parameters,field);fields<<field;field
+    end
+    front_field,corner,root=derived
+    upper=fields.find{|field|field[:axis]==1}
+    tail=fields.first(4).find{|field|field[:min][1]>=root[:max][1]-0.1}
+    return unless tail && tail[:axis]==0
+    root.merge!(regional_root:true,complete_primary:true,regional_role: :regional_main)
+    front_field.merge!(regional_root:true,body_regions:[{min:[root[:max][0],front_field[:min][1]],max:front_field[:max].dup}])
+    upper[:body_regions]=[{min:[upper[:min][0],root[:max][1]],max:upper[:max].dup}]
+    base=polygon.first[2];tangent=Math.tan(Float(parameters['pitch_degrees']).degrees)
+    receiving=Array(network['ridge']).select do |edge|
+      [0,0.5,1].all? do |fraction|
+        q=edge.first.zip(edge.last).map{|x,y|x+(y-x)*fraction};own=rectangular_height(tail,*q.first(2))
+        own && (base+own*tangent-q[2]).abs<=0.1
+      end
+    end
+    return unless receiving.one?
+    joint=receiving.first.map(&:first).min
+    return unless joint<tail[:min][0] && joint>upper[:min][0]
+    tail[:min]=tail[:min].dup;tail[:min][0]=joint
+    tail[:body_regions]=[{min:tail[:min].dup,max:tail[:max].dup}]
+    entry=regional_primary_stations([],tail,{'_abutment_physical_parameters'=>parameters},0,Float(parameters.fetch('frame_spacing_mm',600))).select{|station|station>joint}.min
+    return unless entry
+    clearance=entry-joint-Float(parameters.fetch('member_width_mm',45))/2
+    return unless clearance>=0
+    cut=joint-clearance;tail[:min][0]=cut;tail[:body_regions].first[:min][0]=cut
+    upper[:max]=upper[:max].dup;upper[:max][0]=cut;upper[:body_regions].each{|rect|rect[:max]=rect[:max].dup;rect[:max][0]=cut}
+    corner.merge!(body_regions:[],regional_role: :overbuild)
+    [[upper,root],[tail,upper],[corner,root]].each do |child,parent|
+      overlaps=child[:height_regions].product(parent[:height_regions]).filter_map{|x,y|regional_rectangle_intersection(x,y)}
+      return if overlaps.empty?
+      shared=Array(network['valley']).any? do |edge|
+        Math.hypot(edge.last[0]-edge.first[0],edge.last[1]-edge.first[1])>Float(parameters.fetch('member_width_mm',45))+4 &&
+          [0,0.25,0.5,0.75,1].all? do |fraction|
+            q=edge.first.zip(edge.last).map{|x,y|x+(y-x)*fraction}
+            overlaps.any?{|rect|2.times.all?{|axis|q[axis].between?(rect[:min][axis]-0.1,rect[:max][axis]+0.1)}} &&
+              [child,parent].all?{|field|own=rectangular_height(field,*q.first(2));own && (base+own*tangent-q[2]).abs<=0.1}
+          end
+      end
+      return unless shared
+      rows=overlaps.map{|rect|{parent_id:parent[:id],rect:rect,axis:child[:axis],course_axis:child==corner ? 1-parent[:construction_axis] : child[:axis],side: :max}}
+      child[:body_regions].empty? ? child[:overbuild_regions]=rows : child[:regional_parent_regions]=rows
+    end
+    selected=[upper,tail,front_field,corner,root]
+    points=SolidBuildingGroupBuild::CompoundRoof.parameter_points(parameters)
+    maximum_error=0.0
+    SolidBuildingGroupBuild::CompoundRoof.precise_partition_cells(points,walls).each do |cell|
+      probes=cell+[[cell.sum(&:first)/cell.length,cell.sum(&:last)/cell.length]]
+      centre=probes.last
+      owners=selected.count{|field|field[:body_regions].any?{|rect|2.times.all?{|axis|centre[axis]>rect[:min][axis]-0.001 && centre[axis]<rect[:max][axis]+0.001}}}
+      raise 'Connected wall sections do not uniquely own the physical roof' unless owners==1
+      probes.each do |x,y|
+        offered=selected.filter_map{|field|field[:height_regions].any?{|rect|x.between?(rect[:min][0]-0.001,rect[:max][0]+0.001)&&y.between?(rect[:min][1]-0.001,rect[:max][1]+0.001)} ? rectangular_height(field,x,y) : nil}.max
+        expected=SolidBuildingGroupBuild::CompoundRoof.roof_height_mm(x,y,points,walls)
+        raise 'Connected wall sections do not match the accepted roof' unless offered && (offered-expected).abs<=0.1
+        maximum_error=[maximum_error,(offered-expected).abs].max
+      end
+    end
+    {plan:{fields:selected,error_mm:maximum_error,complete_primary_section:root[:id],tail_joint_datum:{receiving_plane:joint,internal_body_plane:cut,existing_clearance_mm:clearance}}}
   end
 
   def plan(parameters,network,sample_parameters: nil)
@@ -714,6 +1382,23 @@ module SolidBuildingGroupBuild
         fitted=row.merge(top:top,bottom:[at.call(row[:bottom],lo),at.call(row[:bottom],hi)],wall_terminals:terminals,
           truncated:top.each_cons(2).any?{|a,b|(a[2]-b[2]).abs<1.0e-6})
         fitted[:board]=row[:board].merge(coordinates:[at.call(row[:board][:coordinates],lo),at.call(row[:board][:coordinates],hi)]) if row[:board]
+        field=Array(parameters['_abutment_section_fields']).find{|item|item[:id]==profile[:section_id]}
+        if field && field.dig(:measured_source,:source)==:corner_source_reflection
+          edge=field[:measured_source][:wall_edge]
+          if Array(physical['abutment_edges']).include?(edge)
+            a,b=physical['perimeter_mm'].values_at(edge,(edge+1)%physical['perimeter_mm'].length)
+            span=[a[axis],b[axis]].minmax
+            if (a[cross]-b[cross]).abs<=0.001 && station-width/2>=span.first && station+width/2<=span.last
+              side=[:min,:max].min_by{|candidate|(fitted[:bottom].map{|point|point[cross]}.minmax[candidate==:min ? 0 : 1]-a[cross]).abs}
+              endpoint=fitted[:bottom].map{|point|point[cross]}.minmax[side==:min ? 0 : 1]
+              gap=(a[cross]-endpoint)*(side==:max ? 1 : -1)
+              if (gap-1.0).abs<=1.0e-6
+                terminal={side:side,edge:edge,coordinate:a[cross],role: :wall}
+                fitted=fitted.merge(manual_wall_terminal:terminal,manual_wall_receiver:true,wall_terminals:(Array(fitted[:wall_terminals])+[terminal]).uniq)
+              end
+            end
+          end
+        end
         fitted
       end
     end
@@ -783,9 +1468,16 @@ module SolidBuildingGroupBuild
     pitch=Float(physical.fetch('pitch_degrees')).degrees;spacing=Float(physical.fetch('frame_spacing_mm',600))
     width=Float(physical.fetch('member_width_mm',45));depth=Float(physical.fetch('truss_chord_depth_mm',140))
     drop=depth/(2*Math.cos(pitch))+solver.roof_frame_seating_mm(physical)
-    boundaries.select{|row|row[:role]==:eave}.flat_map do |boundary|
+    scoped=parameters['_closed_return_wall_upper_owned']
+    if scoped
+      raise 'Prepared wall upper courses require a finite closed-return source' unless physical.dig('stepped_abutment_layout','closed_return_wall_pids')&.any? &&
+        Array(parameters['_abutment_section_fields']).any?{|field|field[:regional_closed_return_ownership] && field[:regional_role]==:wall_main}
+    end
+    courses=boundaries.select{|row|row[:role]==:eave}.flat_map do |boundary|
       a,b=boundary.values_at(:first,:last);run=Math.hypot(b[0]-a[0],b[1]-a[1]);next [] if run<spacing
-      solver.station_distances(run,spacing,[spacing/2,width].max).filter_map do |distance|
+      margin=[spacing/2,width].max
+      stations=scoped ? abutment_station_grid(margin,run-margin,spacing) : solver.station_distances(run,spacing,margin)
+      stations.filter_map do |distance|
         start=a.zip(b).map{|x,y|x+(y-x)*distance/run}
         finish=solver.trace_from_eave_to_skeleton(start,boundary[:inward],boundary[:edge],perimeter,inactive,pitch)
         next unless finish
@@ -798,6 +1490,111 @@ module SolidBuildingGroupBuild
         {coordinates:ends,eave_edge:boundary[:edge],wall_edge:wall[:edge],inward:boundary[:inward],wall_inward:wall[:inward]}
       end
     end
+    if parameters['_closed_return_wall_upper_keys']
+      raise 'Prepared wall upper courses require a finite closed-return source' unless parameters['_closed_return_wall_upper_owned']
+      keys=parameters.fetch('_closed_return_wall_upper_keys')
+      courses.select!{|course|keys.include?(wall_upper_course_key(course))}
+      raise 'Prepared wall upper course changed before construction' unless courses.length==keys.length
+    end
+    courses
+  end
+
+  def wall_upper_course_key(course)
+    [course.fetch(:eave_edge),course.fetch(:wall_edge),course.fetch(:coordinates).flatten.map{|value|value.round(6)}]
+  end
+
+  def finite_member_line_interval(planes,line)
+    return unless !planes.empty? && line.length==2
+    lo=0.0;hi=1.0;a,b=line
+    planes.each do |plane|
+      first=plane.first(3).zip(a).sum{|n,v|n*v}+plane[3]
+      change=plane.first(3).zip(a,b).sum{|n,x,y|n*(y-x)}
+      return if change.abs<=1.0e-12 && first>1.0e-6
+      next if change.abs<=1.0e-12
+      fraction=-first/change
+      change>0 ? hi=[hi,fraction].min : lo=[lo,fraction].max
+      return if hi-lo<=1.0e-6
+    end
+    [lo,hi]
+  end
+
+  def wall_upper_fitted_line(course)
+    a,b=course.fetch(:coordinates);delta=b.zip(a).map{|x,y|x-y};lo=0.0;hi=1.0
+    [[:first,:inward],[:last,:wall_inward]].each do |point_key,normal_key|
+      point=course[:coordinates].send(point_key);normal=course.fetch(normal_key)
+      offset=normal.zip(a,point).sum{|n,x,y|n*(x-y)}-2
+      change=normal.zip(delta).sum{|n,v|n*v}
+      raise 'Wall upper course has no finite existing end fit' if change.abs<=1.0e-12
+      fraction=-offset/change
+      change>0 ? lo=[lo,fraction].max : hi=[hi,fraction].min
+    end
+    raise 'Wall upper course loses its finite span at existing end cuts' unless hi>lo
+    [lo,hi].map{|t|a.zip(delta).map{|x,v|x+t*v}}
+  end
+
+  def wall_upper_stock_vertices(course,width,depth)
+    a,b=wall_upper_fitted_line(course);dx=b[0]-a[0];dy=b[1]-a[1];run=Math.hypot(dx,dy)
+    raise 'Wall upper course has no finite plumb-stock run' unless run>1.0
+    half=depth*Math.sqrt(1+((b[2]-a[2])/run)**2)/2.0
+    [a,b].flat_map{|point|[-1,1].product([-1,1]).map{|side,vertical|[point[0]-side*dy/run*width/2,point[1]+side*dx/run*width/2,point[2]+vertical*half]}}
+  end
+
+  def closed_return_wall_upper_courses(solver,parameters,network,fields,parts)
+    physical=parameters.fetch('_abutment_physical_parameters')
+    return [] unless physical.dig('stepped_abutment_layout','closed_return_wall_pids')&.any?
+    sources=fields.select{|field|field[:regional_closed_return_ownership] && field[:regional_role]==:wall_main}
+    return [] if sources.empty?
+    roof=SolidBuildingGroupBuild::CompoundRoof
+    points=solver.perimeter_points(physical);inactive=Array(physical['gable_edges'])+Array(physical['abutment_edges'])
+    spacing=Float(physical.fetch('frame_spacing_mm',600));width=Float(physical.fetch('member_width_mm',45));depth=Float(physical.fetch('truss_chord_depth_mm',140))
+    existing=parts.select{|part|part.name.match?(/top chord|upper chord|upper rafter/i)}.map{|part|member_planes(part)}
+    selected=abutment_upper_courses(solver,parameters.merge('_closed_return_wall_upper_owned'=>true),network).filter_map do |course|
+      a,b=course.fetch(:coordinates);matches=sources.select do |field|
+        axis=field.fetch(:construction_axis,field[:axis]);cross=1-axis
+        next false unless (a[cross]-b[cross]).abs<=0.1 && [:min,:max].any?{|side|(a[axis]-field["virtual_#{side}".to_sym][axis]).abs<=0.1}
+        wall=physical.fetch('perimeter_mm').values_at(course[:wall_edge],(course[:wall_edge]+1)%physical['perimeter_mm'].length)
+        next false unless (wall.first[axis]-wall.last[axis]).abs<=0.1
+        (0..20).all? do |index|
+          q=solver.interpolate(a,b,index/20.0)
+          [-width/2,0,width/2].all? do |offset|
+            probe=q.dup;probe[cross]+=offset
+            own=height(field,*probe.first(2))
+            roof.projected_polygon_contains_mm?(*probe.first(2),physical['perimeter_mm']) && own &&
+              (own-roof.roof_height_mm(*probe.first(2),points,inactive)).abs<=0.1
+          end
+        end
+      end
+      next if matches.empty?
+      raise 'Wall upper course has ambiguous source ownership' unless matches.one?
+      line=wall_upper_fitted_line(course)
+      stock=wall_upper_stock_vertices(course,width,depth)
+      next if existing.any?{|planes|!planes.empty? && stock.all?{|point|planes.all?{|plane|plane.first(3).zip(point).sum{|n,v|n*v}+plane[3]<=1.0e-6}}}
+      intervals=existing.filter_map{|planes|finite_member_line_interval(planes,line)}.sort
+      merged=[];intervals.each{|lo,hi|!merged.empty? && lo<=merged.last[1]+1.0e-6 ? merged.last[1]=[merged.last[1],hi].max : merged<<[lo,hi]}
+      raise 'Wall upper course needs a bounded existing-stock junction' unless merged.empty?
+      course.merge(source_section:matches.first[:id],station_axis:1-matches.first.fetch(:construction_axis,matches.first[:axis]))
+    end
+    selected.group_by{|course|[course[:source_section],course[:eave_edge],course[:wall_edge]]}.each_value do |courses|
+      axis=courses.first.fetch(:station_axis);stations=courses.map{|course|course[:coordinates].first[axis]}.sort
+      raise 'Finite wall upper-course setout exceeds selected spacing' unless stations.each_cons(2).all?{|a,b|b-a<=spacing+0.1}
+    end
+    selected
+  end
+
+  def build_closed_return_wall_upper_courses(solver,root,parameters,network,material,fields)
+    retained=solver.descendant_member_groups(root).map(&:last)
+    courses=closed_return_wall_upper_courses(solver,parameters,network,fields,retained)
+    return [] if courses.empty?
+    prepared=parameters.merge('_closed_return_wall_upper_owned'=>true,'_closed_return_wall_upper_keys'=>courses.map{|course|wall_upper_course_key(course)})
+    created=build_abutment_upper_courses(solver,root,prepared,network,material,include_high:false,include_main:false)
+    raise 'Finite wall upper-course builder lost a prepared course' unless created.length==courses.length
+    created.each_with_index do |part,index|
+      raise 'Finite wall upper course is not closed full stock' unless part.manifold?
+      raise 'Finite wall upper course intersects accepted timber' if retained.any?{|old|manual_profile_overlap?(part,old)}
+      part.set_attribute(solver::D,'supporting_section',courses[index][:source_section])
+    end
+    raise 'Finite wall upper courses intersect each other' if created.combination(2).any?{|a,b|manual_profile_overlap?(a,b)}
+    created
   end
 
   def build_abutment_upper_courses(solver,root,parameters,network,material,include_high: true,include_main: true)
@@ -1438,10 +2235,10 @@ module SolidBuildingGroupBuild
       end
     end
     cuts=profile_breaks(cuts.select{|value|value.between?(lo,hi)})
-    points=framing_height_points(field);inactive=Array(controls['gable_edges'])+Array(controls['abutment_edges'])
+    points=framing_height_points(field)
     difference=lambda do |u|
       xy=[0,0];xy[axis]=station;xy[cross]=u
-      rectangular_height(field,*xy)-SolidBuildingGroupBuild::CompoundRoof.roof_height_mm(*xy,points,inactive)
+      rectangular_height(field,*xy)-regional_source_height(field,*xy,points)
     end
     extra=cuts.each_cons(2).filter_map do |a,b|
       first=difference.call(a);last=difference.call(b)
@@ -1702,6 +2499,7 @@ module SolidBuildingGroupBuild
         raise 'Regional hip and full-family girder setout did not converge' if attempt==2
       end
     end
+    field[:fitted_primary_stations]=rows.map(&:first) if field[:regional_role] && !Array(field[:upper_creeper_courses]).empty?
     rows.each_with_index do |(_station,profile),index|
       family=(index.zero? || index==rows.length-1) ? 'truncated_girder_truss' : (profile[:truncated] ? 'truncated_truss' : 'common_truss')
       frame=build_full_profile(solver,root,parameters,profile,material,family,"Complete primary #{family.tr('_',' ')} #{index+1}",receivers:receivers,hips:hips,all_hips:hip_receivers[:all])
@@ -1712,10 +2510,116 @@ module SolidBuildingGroupBuild
     end
   end
 
+  def reuse_regional_upper_creepers(solver,root,parameters,field,rows,drop,lower,material)
+    raise 'Regional controlled infill has no fitted primary rows' if rows.empty?
+    axis=field.fetch(:construction_axis,field[:axis])
+    perimeter=[[field[:virtual_min][0],field[:virtual_min][1]],[field[:virtual_max][0],field[:virtual_min][1]],
+      [field[:virtual_max][0],field[:virtual_max][1]],[field[:virtual_min][0],field[:virtual_max][1]]]
+    Array(field[:upper_creeper_courses]).each do |course|
+      control=course.fetch(:control_edge);actual=course.fetch(:actual_edge)
+      raise 'Regional controlled infill receiver is outside its control' unless finite_course_contains?(control,actual)
+      matches=Array(parameters['_abutment_upper_receivers']).select do |part|
+        next false unless part.valid? && part.get_attribute(solver::D,'supporting_section')==field[:id]
+        saved=JSON.parse(part.get_attribute(solver::D,'surface_course_json') || 'null')
+        saved && finite_course_contains?(saved,actual) && finite_course_contains?(actual,saved)
+      end
+      raise 'Regional controlled infill needs one actual owned hip receiver' unless matches.one?
+      eave,peak=control.sort_by(&:last)
+      end_station=eave[axis]<(field[:min][axis]+field[:max][axis])/2 ? rows.first[0] : rows.last[0]
+      direction=eave[axis]>end_station ? 1 : -1
+      bottoms=solver.descendant_member_groups(root).map(&:last).select do |part|
+        next false unless part.get_attribute(solver::D,'member_role')=='structural_bottom_chord'
+        ends=JSON.parse(part.get_attribute(solver::D,'member_coordinates_json'))
+        ends.all?{|q|(q[axis]-end_station).abs<=0.1}
+      end
+      raise 'Regional reused infill has no unique actual girder bottom' unless bottoms.one?
+      face=member_planes(bottoms.first).find{|plane|plane[axis]*direction>0.999999 && plane[1-axis].abs<1.0e-6 && plane[2].abs<1.0e-6}
+      raise 'Regional reused infill has no actual girder face' unless face
+      before=root.entities.grep(Sketchup::Group)
+      build_controlled_creepers(solver,root,parameters.merge('_buried_parent_course'=>true),perimeter,
+        eave,peak,axis,end_station,drop,lower,material,matches.first)
+      (root.entities.grep(Sketchup::Group)-before).each do |infill|
+        finish_reused_creeper_webs(solver,infill,parameters,axis,direction,face,material)
+      end
+    end
+  end
+
   def actual_soffit_plane(part,dictionary='solid_building_group_build')
     a,b=JSON.parse(part.get_attribute(dictionary,'member_coordinates_json'))
     direction=b.zip(a).map{|x,y|x-y};length=Math.sqrt(direction.sum{|value|value*value})
     member_planes(part).find{|plane|plane[2]< -1.0e-6 && plane.first(3).zip(direction).sum{|x,y|x*y}.abs/length<1.0e-6}
+  end
+
+  def reused_post_lower_footprint(post,bottom,dictionary)
+    faces=post.entities.grep(Sketchup::Face).filter_map do |face|
+      polygon=face.outer_loop.vertices.map{|vertex|vertex.position.to_a.map(&:to_mm)}
+      polygon if polygon.length>=3 && polygon.map(&:last).minmax.then{|lo,hi|hi-lo<=1.0e-6}
+    end
+    polygon=faces.min_by{|points|points.first[2]};return unless polygon
+    upper=member_planes(bottom).find{|plane|plane[2]>0.999999 && plane.first(2).all?{|value|value.abs<1.0e-6}}
+    return unless upper && polygon.all?{|point|(point[2]+upper[3]/upper[2]-2).abs<=1.0e-6}
+    projected=polygon.map{|point|[point[0],point[1],point[2]-2]}
+    area=lambda do |points|
+      return 0.0 if points.length<3
+      origin=points.first
+      points.drop(1).each_cons(2).sum{|a,b|((a[0]-origin[0])*(b[1]-origin[1])-(a[1]-origin[1])*(b[0]-origin[0])).abs/2}
+    end
+    original=area.call(projected)
+    clipped=projected
+    member_planes(bottom).each{|plane|clipped=insert_polygon_clip(clipped,plane.map{|value|-value})}
+    retained=area.call(clipped)
+    return unless original>1.0e-6 && (retained-original).abs<=1.0e-6
+    {clearance_mm:2.0,projected_footprint_mm2:retained}
+  end
+
+  def finish_reused_creeper_webs(solver,infill,parameters,axis,direction,girder_face,material)
+    parts=infill.entities.grep(Sketchup::Group)
+    top=parts.find{|part|part.name=='Creeper top chord'}
+    post=parts.find{|part|part.name=='Creeper end web'}
+    return unless post
+    raise 'Reused creeper has no original top chord' unless top
+    ends=JSON.parse(post.get_attribute(solver::D,'member_coordinates_json'))
+    raise 'Reused creeper end post is not vertical' unless 2.times.all?{|i|(ends.first[i]-ends.last[i]).abs<=1.0e-6}
+    raise 'Reused creeper end post is not on actual girder face' unless ends.all?{|q|(girder_face.first(3).zip(q).sum{|a,b|a*b}+girder_face[3]).abs<=0.1}
+    width=Float(parameters.fetch('member_width_mm',45));web=Float(parameters.fetch('web_depth_mm',90))
+    shifted=ends.map{|q|q.dup.tap{|point|point[axis]+=direction*(web/2+2)}}
+    replacement=solver.member(infill,post.name,shifted,width,web,material,post.layer)
+    raise 'Reused creeper end post cannot retain full stock' unless replacement
+    post.erase!
+    infill.entities.grep(Sketchup::Group).select{|part|part.name.match?(/Creeper.*web/)}.each do |part|
+      clip_member(part,RoofJunctionInfill.soffit_plane(top))
+      point=JSON.parse(part.get_attribute(solver::D,'member_coordinates_json')).min_by(&:last)
+      bearing=lower_web_bearing_plane(infill,point,solver::D)
+      raise 'Reused creeper web has no actual lower bearing' unless bearing
+      clip_member(part,bearing)
+    end
+    bottom=infill.entities.grep(Sketchup::Group).find{|part|part.name=='Creeper bottom chord'}
+    raise 'Reused creeper has no original bottom chord' unless bottom
+    if manual_profile_overlap?(bottom,top)
+      fit=abutment_stock_terminal_fit(bottom,top,solver::D)
+      raise 'Reused creeper toe has no existing stock fit' unless fit
+      clip_member(bottom,fit.first)
+      raise 'Reused creeper toe lacks finite bearing' unless !manual_profile_overlap?(bottom,top) && manual_profile_contact_area(bottom,top)>1.0e-6
+    end
+    diagonal=infill.entities.grep(Sketchup::Group).find{|part|part.name=='Creeper diagonal web'}
+    if diagonal && manual_profile_overlap?(diagonal,replacement)
+      plane=member_planes(replacement).find{|q|q[axis]*direction>0.999999 && q[1-axis].abs<1.0e-6 && q[2].abs<1.0e-6}
+      raise 'Reused creeper post has no finite eave-facing side' unless plane
+      q=JSON.parse(diagonal.get_attribute(solver::D,'member_coordinates_json'))
+      signs=q.map{|point|plane.first(3).zip(point).sum{|a,b|a*b}+plane[3]}
+      raise 'Reused creeper post fit is not a longitudinal terminal cut' unless signs.first*signs.last<0
+      clip_member(diagonal,plane)
+      raise 'Reused creeper diagonal lacks finite post bearing' unless !manual_profile_overlap?(diagonal,replacement) && manual_profile_contact_area(diagonal,replacement)>1.0e-6
+    end
+    footprint=reused_post_lower_footprint(replacement,bottom,solver::D)
+    raise 'Reused creeper post lost its existing lower-clearance footprint' unless footprint && !manual_profile_overlap?(replacement,bottom)
+    raise 'Reused creeper post lacks finite top bearing' unless !manual_profile_overlap?(replacement,top) && manual_profile_contact_area(replacement,top)>1.0e-6
+    replacement.set_attribute(solver::D,'lower_bearing_clearance_mm',footprint[:clearance_mm])
+    replacement.set_attribute(solver::D,'lower_bearing_projected_footprint_mm2',footprint[:projected_footprint_mm2])
+    stock=infill.entities.grep(Sketchup::Group)
+    raise 'Reused creeper contains open stock' unless stock.all?(&:manifold?)
+    raise 'Reused creeper contains intersecting stock' if stock.combination(2).any?{|a,b|manual_profile_overlap?(a,b)}
+    infill.set_attribute(solver::D,'reused_source_hip_infill',true)
   end
 
   def truncated_cap_ends(slopes,axis,station,width,depth,ends,dictionary: 'solid_building_group_build')
@@ -2210,9 +3114,9 @@ module SolidBuildingGroupBuild
         raise 'Manual receiver toe lacks finite bearing' unless !manual_profile_overlap?(bottom,top) && manual_profile_contact_area(bottom,top)>1.0e-6
       end
       flat=tops.fetch(local[:main]);z=cap-depth/2
-      positions=vertical_cripple_stations(solver,flat,axis,profile[:bottom].first[axis],z,width,web,Float(parameters.fetch('frame_spacing_mm',600)))
       bay=terminal_web_bay(profile,web).map { |point| point[cross] }.minmax
-      positions.select! { |value| value-web/2>=bay.first && value+web/2<=bay.last }
+      positions=vertical_cripple_stations(solver,flat,axis,profile[:bottom].first[axis],z,width,web,
+        Float(parameters.fetch('frame_spacing_mm',600)),center_bounds:[bay.first+web/2,bay.last-web/2])
       raise 'Manual receiver has no complete finite vertical post family' if positions.empty?
       positions.each do |coordinate|
         first=[0,0,lower+depth/2];first[axis]=profile[:bottom].first[axis];first[cross]=coordinate
@@ -2840,8 +3744,68 @@ module SolidBuildingGroupBuild
     connected.find{|lo,hi|attachment.between?(lo-1.0e-6,hi+1.0e-6)}
   end
 
-  def valley_profile_fits?(profile,p,receivers,hips)
+  def manual_receiver_cap_planes(profile,width,depth,all_hips)
+    axis=profile[:axis];cross=1-axis
+    flat=profile[:top].each_cons(2).find{|a,b|(a[2]-b[2]).abs<=1.0e-6}
+    return unless flat
+    bounds=Array.new(3);bounds[axis]=[flat.first[axis]-width/2,flat.first[axis]+width/2]
+    bounds[cross]=flat.map{|point|point[cross]}.minmax;bounds[2]=[flat.first[2]-depth/2,flat.first[2]+depth/2]
+    planes=bounds.each_with_index.flat_map do |(lo,hi),i|
+      first=[0.0,0.0,0.0,lo];first[i]=-1.0
+      last=[0.0,0.0,0.0,-hi];last[i]=1.0
+      [first,last]
+    end
+    contains=->(point){planes.all?{|plane|plane.first(3).zip(point).sum{|a,b|a*b}+plane[3]<=1.0e-6}}
+    all_hips.each do |hip|
+      inside=flat.map{|point|member_contains_point?(hip,point,strict:true)}
+      next unless inside.count(true)==1
+      incoming=flat[inside[0] ? 0 : 1];outside=flat[inside[0] ? 1 : 0]
+      next if member_contains_point?(hip,outside)
+      unless contains.call(incoming)
+        direction=incoming.zip(outside).map{|a,b|a-b};length=Math.sqrt(direction.sum{|v|v*v})
+        next if length<=1.0e-6
+        heel=planes.combination(3).any? do |a,b,c|
+          line=Geom.intersect_plane_plane(a,b);point=line && Geom.intersect_line_plane(line,c)
+          next false unless point
+          xyz=point.to_a
+          projection=xyz.zip(incoming,direction).sum{|v,origin,d|(v-origin)*d}/length
+          contains.call(xyz) && projection.abs<=1.0e-6 && member_contains_point?(hip,xyz,strict:true)
+        end
+        next unless heel
+      end
+      planes<<RoofJunctionInfill.receiving_side_plane(hip,outside).map{|value|-value}
+    end
+    Array(profile[:wall_terminals]).each do |terminal|
+      inward=terminal[:side]==:min ? 1 : -1
+      plane=[0.0,0.0,0.0,inward*terminal[:coordinate]];plane[cross]=-inward
+      planes<<plane
+    end
+    planes
+  end
+
+  def manual_receiver_post_bounds(profile,p,all_hips)
+    local=manual_wall_profile_layout(profile)
+    return unless local && local[:receiver]
+    width=Float(p.fetch('member_width_mm',45));depth=Float(p.fetch('truss_chord_depth_mm',140));web=Float(p.fetch('web_depth_mm',90))
+    cap=profile[:top].map(&:last).max
+    return unless cap-profile[:bottom].first[2]>depth+2
+    planes=manual_receiver_cap_planes(profile,width,depth,all_hips)
+    return unless planes
+    axis=profile[:axis];bay=terminal_web_bay(profile,web).map{|point|point[1-axis]}.minmax
+    vertical_cripple_center_bounds(planes,axis,profile[:bottom].first[axis],cap-depth/2,width,web,
+      center_bounds:[bay.first+web/2,bay.last-web/2])
+  rescue RuntimeError=>error
+    expected=['Manual receiver must have one finite cap at its actual wall','Terminal posts leave no complete ordinary web bay']
+    raise unless expected.include?(error.message)
+    nil
+  end
+
+  def valley_profile_fits?(profile,p,receivers,hips,all_hips: nil)
     return false unless profile
+    if all_hips && profile[:manual_wall_receiver]
+      raise 'Connected wall receiver has unsupported own hip constraints' unless hips.empty?
+      return !!manual_receiver_post_bounds(profile,p,all_hips)
+    end
     axis=profile[:axis];across=1-axis;station=profile[:bottom].first[axis]
     width=Float(p.fetch('member_width_mm',45));depth=Float(p.fetch('truss_chord_depth_mm',140));web=Float(p.fetch('web_depth_mm',90))
     cap=profile[:top].map(&:last).max
@@ -2973,6 +3937,41 @@ module SolidBuildingGroupBuild
     raise 'Regional full-stock wall setout cannot retain selected spacing' unless result.each_cons(2).all?{|a,b|b-a<=spacing+1.0e-6}
     result
   end
+  def regional_closed_return_setout_breaks(fields,network,axis,width)
+    cross=1-axis
+    corners=network.values.flatten(1).flat_map{|edge|edge.map{|point|point[axis]}}
+    corners+=fields.flat_map do |source|
+      half=(source[:virtual_max][cross]-source[:virtual_min][cross])/2.0
+      [source[:virtual_min][axis]+half,source[:virtual_max][axis]-half]+
+        Array(source[:body_regions]).flat_map{|body|[body[:min][axis],body[:max][axis]]}
+    end
+    corners.flat_map{|station|[station-width/2-2,station,station+width/2+2]}.uniq
+  end
+
+  def regional_closed_return_fitted_stations(lo,hi,spacing,width,breaks: [],&fits)
+    prepared=breaks.dup
+    8.times do
+      last_probe=nil
+      checked=lambda do |station|
+        result=fits.call(station);last_probe=[station,result];result
+      end
+      begin
+        stations=regional_fitted_stations(lo,hi,spacing,breaks:prepared,&checked).sort
+      rescue StandardError=>error
+        raise unless error.message=='Regional upper setout lost a required finite support row' && last_probe && !last_probe.last
+        rejected=last_probe.first
+        raise if prepared.any?{|station|(station-rejected).abs<=1.0e-6}
+        prepared<<rejected
+        next
+      end
+      raise 'Closed-return prepared setout lost a stock-feasible row' unless stations.all?(&fits)
+      raise 'Closed-return prepared setout exceeded selected spacing' unless stations.each_cons(2).all?{|a,b|b-a<=spacing+1.0e-6}
+      raise 'Closed-return prepared setout overlaps full-width rows' unless stations.each_cons(2).all?{|a,b|b-a>=width-0.001}
+      return stations
+    end
+    raise 'Closed-return stock setout preparation did not converge'
+  end
+
   def regional_fitted_stations(lo,hi,spacing,breaks: [],&fits)
     return [] if hi<=lo
     probes=(abutment_station_grid(lo,hi,spacing/4)+breaks.select{|station|station.between?(lo,hi)}).sort.uniq
@@ -3084,8 +4083,14 @@ module SolidBuildingGroupBuild
       blocks[field[:id]]=block
       unless Array(field[:body_regions]).empty?
         p,net=rectangle_context(local,field)
-        build_complete_primary(solver,block,p,field.merge(construction_axis:field[:construction_axis] || field[:axis]),net,material)
+        field[:construction_axis] ||= field[:axis]
+        build_complete_primary(solver,block,p,field,net,material)
         finish_primary_cap_webs(solver,block,p,material)
+        unless Array(field[:upper_creeper_courses]).empty?
+          stations=field[:fitted_primary_stations] || raise('Reused source infill lost its fitted primary stations')
+          reuse_regional_upper_creepers(solver,block,p,field,stations.map{|station|[station,nil]},drop,
+            Float(p['perimeter_mm'].first[2])-depth/2-2,material)
+        end
       end
       parts=solver.descendant_member_groups(block).map(&:last)
       tops[field[:id]]=parts.select{|part|['Hip top chord','Creeper top chord'].include?(part.name)}+upper.select{|part|part.get_attribute(solver::D,'supporting_section')==field[:id]}
@@ -3109,6 +4114,7 @@ module SolidBuildingGroupBuild
     fit_abutment_high_hip_ends(solver,root,local)
     all_hips=(hips.values.flatten+upper).uniq
     fields.each do |field|
+      next if field[:tail_infill]
       regions=Array(field[:regional_parent_regions])+Array(field[:overbuild_regions])
       regions.each do |region|
         parent=fields.find{|candidate|candidate[:id]==region[:parent_id]}
@@ -3122,15 +4128,17 @@ module SolidBuildingGroupBuild
           finite=[ [rect[:min][cross],parent[:virtual_min][cross]+parent_run].max,
             [rect[:max][cross],parent[:virtual_max][cross]-parent_run].min ]
           next [] if finite.last-finite.first<=0.1
-          valley_ranges(field,parent,[field,parent],axis,station,minimum,bounds:finite).flat_map do |left,right|
+          competitors=field[:regional_closed_return_ownership] ? fields : [field,parent]
+          valley_ranges(field,parent,competitors,axis,station,minimum,bounds:finite).flat_map do |left,right|
             next [] if right-left<=0.1
             profile=full_valley_profile(solver,p,field,parent,axis,station,left+1,right-1)
             profile ? regional_profile_rows(profile,p,[rect],reject_corner:true) : []
           end
         end
+        connected_corner=field.dig(:measured_source,:source)==:corner_source_reflection
         fits=lambda do |station|
           rows=profiles.call(station)
-          !rows.empty? && rows.all?{|profile|valley_profile_fits?(profile,p,tops.fetch(field[:id]),hips.fetch(field[:id]))}
+          !rows.empty? && rows.all?{|profile|valley_profile_fits?(profile,p,tops.fetch(field[:id]),hips.fetch(field[:id]),all_hips:connected_corner ? all_hips : nil)}
         end
         lo=rect[:min][axis]+width/2+2;hi=rect[:max][axis]-width/2-2
         breaks=[]
@@ -3139,8 +4147,24 @@ module SolidBuildingGroupBuild
           corners=local.fetch('_abutment_physical_parameters').fetch('perimeter_mm').map{|point|point[axis]}
           corners+=[field[:virtual_min][axis]+half,field[:virtual_max][axis]-half]
           breaks=corners.flat_map{|station|[station-width/2-2,station,station+width/2+2]}
+        elsif field[:regional_closed_return_ownership]
+          breaks=regional_closed_return_setout_breaks(fields,network,axis,width)
         end
-        stations=regional_fitted_stations(lo,hi,spacing,breaks:breaks,&fits)
+        stations=if field[:regional_closed_return_ownership]
+          regional_closed_return_fitted_stations(lo,hi,spacing,width,breaks:breaks,&fits)
+        else
+          regional_fitted_stations(lo,hi,spacing,breaks:breaks,&fits)
+        end
+        if connected_corner && stations.each_cons(2).any?{|a,b|b-a<width-0.001}
+          courses=upper.select{|part|part.get_attribute(solver::D,'supporting_section')==field[:id]}
+          raise 'Connected corner has no unique actual hip course' unless courses.one?
+          course=JSON.parse(courses.first.get_attribute(solver::D,'surface_course_json'))
+          span=course.map{|point|point[axis]}.minmax.then{|a,b|b-a}
+          raise 'Connected corner cannot retain selected course spacing' if span>spacing
+          middle=(stations.first+stations.last)/2.0
+          raise 'Connected corner has no complete single stock course' unless fits.call(middle)
+          stations=[middle]
+        end
         if stations.empty?
           solver.record_fit_skip(root,"Regional section #{field[:id]+1} parent #{parent[:id]+1}",'regional_full_profile',hi-lo,spacing)
           next
@@ -3156,7 +4180,11 @@ module SolidBuildingGroupBuild
         end
       end
     end
+    tail_infill=build_connected_tail_infills(solver,root,local,material,fields,blocks,tops,all_hips)
+    count+=tail_infill[:count]
+    count+=build_closed_return_wall_upper_courses(solver,root,local,network,material,fields).length
     record_regional_board_supports(solver,root,blocks,upper_receivers:roof_courses)
+    validate_connected_tail_infill_boards(solver,tail_infill[:frames])
     root.set_attribute(solver::D,'truss_block_plan_json',plan.merge(support_section_parents:topology[:parents],complete_profile_layout:true).to_json)
     root.set_attribute(solver::D,'regional_connections_status','requires_native_joint_review')
     count
@@ -3566,7 +4594,22 @@ module SolidBuildingGroupBuild
         breaks.concat([lo+cap,hi-cap])
       end
     end
-    sections.each{|section|breaks.concat(bounded_profile_breaks(section,axis,station,[first,last])) if section[:regional_role]}
+    sections.each do |section|
+      next unless section[:regional_role]
+      if field[:regional_closed_return_ownership]
+        # A competing source supplies breaks only in its own finite reference.
+        next unless station.between?(section[:virtual_min][axis],section[:virtual_max][axis])
+        lo=[first,section[:virtual_min][across]].max;hi=[last,section[:virtual_max][across]].min
+        next unless hi-lo>1.0e-6
+        breaks.concat(bounded_profile_breaks(section,axis,station,[lo,hi]))
+        Array(section[:height_regions]).each do |rect|
+          next unless station.between?(rect[:min][axis]-0.1,rect[:max][axis]+0.1)
+          breaks.concat([rect[:min][across],rect[:max][across]])
+        end
+      else
+        breaks.concat(bounded_profile_breaks(section,axis,station,[first,last]))
+      end
+    end
     ranges=[]
     breaks.select{|u|u.between?(first,last)}.uniq.sort.each_cons(2) do |a,b|
       next if b-a<=1.0e-6
@@ -3575,8 +4618,17 @@ module SolidBuildingGroupBuild
       lo=a;hi=b
       sections.reject{|other|other==field}.each do |other|
         next unless height(other,*xy.call(middle))
-        start=height(field,*xy.call(a))-height(other,*xy.call(a))-minimum
-        finish=height(field,*xy.call(b))-height(other,*xy.call(b))-minimum
+        if field[:regional_closed_return_ownership] && other!=parent
+          own=height(field,*xy.call(middle));competing=height(other,*xy.call(middle))
+          if (own-competing).abs<=1.0e-6 && (owns_shared_plane?(field,other,xy.call(middle)) || owns_shared_plane?(other,field,xy.call(middle)))
+            next if owns_shared_plane?(field,other,xy.call(middle))
+            hi=lo;break
+          end
+        end
+        endpoints=[a,b].map{|u|[height(field,*xy.call(u)),height(other,*xy.call(u))]}
+        raise 'Closed-return source interval crosses an unresolved height boundary' if field[:regional_closed_return_ownership] && endpoints.flatten.any?(&:nil?)
+        start=endpoints.first[0]-endpoints.first[1]-minimum
+        finish=endpoints.last[0]-endpoints.last[1]-minimum
         if start<0 && finish<0
           hi=lo;break
         elsif start<0
@@ -3670,20 +4722,31 @@ module SolidBuildingGroupBuild
     end
   end
 
-  def vertical_cripple_stations(solver,flat,axis,station,z,width,web,spacing)
+  def vertical_cripple_center_bounds(planes,axis,station,z,width,web,center_bounds: nil)
     across=1-axis;lo=-Float::INFINITY;hi=Float::INFINITY
-    planes=member_planes(flat);return [] if planes.empty?
+    return if planes.empty?
     planes.each do |plane|
       offset=plane[axis]*station+plane[2]*z+plane[3]+plane[axis].abs*width/2+plane[across].abs*web/2
       if plane[across].abs<1.0e-9
-        return [] if offset>1.0e-6
+        return if offset>1.0e-6
       elsif plane[across]>0
         hi=[hi,-offset/plane[across]].min
       else
         lo=[lo,-offset/plane[across]].max
       end
     end
-    return [] unless lo.finite? && hi.finite? && hi>=lo-1.0e-6
+    if center_bounds
+      lo=[lo,center_bounds.first].max;hi=[hi,center_bounds.last].min
+      return if hi<lo
+    end
+    return unless lo.finite? && hi.finite? && hi>=lo-1.0e-6
+    [lo,hi]
+  end
+
+  def vertical_cripple_stations(solver,flat,axis,station,z,width,web,spacing,center_bounds: nil)
+    bounds=vertical_cripple_center_bounds(member_planes(flat),axis,station,z,width,web,center_bounds:center_bounds)
+    return [] unless bounds
+    lo,hi=bounds
     return [(lo+hi)/2] if hi-lo<=spacing
     solver.station_distances(hi-lo,spacing,0).map{|distance|lo+distance}
   end

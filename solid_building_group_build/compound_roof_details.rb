@@ -141,6 +141,9 @@ module SolidBuildingGroupBuild
           direct = outer_first.distance(inner_first) + outer_second.distance(inner_second)
           crossed = outer_first.distance(inner_second) + outer_second.distance(inner_first)
           inner_first, inner_second = inner_second, inner_first if crossed < direct
+          # A flush eave has no lining strip; SketchUp rejects its collapsed face.
+          strip = [inner_first, inner_second, outer_second, outer_first]
+          next if strip.drop(1).each_cons(2).all? { |a, b| (a - strip.first).cross(b - strip.first).z.abs <= 1.0e-12 }
           if weighted
             [outer_first,outer_second].each do |point|
               point.z = (outer_z+CompoundRoof.roof_height_mm(point.x.to_mm,point.y.to_mm,height_points,inactive)*tangent).mm
