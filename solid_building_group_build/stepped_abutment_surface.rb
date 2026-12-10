@@ -66,6 +66,8 @@ module SolidBuildingGroupBuild
 
         ends = [from, to].map { |offset| axis.zero? ? [coordinate, offset] : [offset, coordinate] }
         pairs = ends.map { |x, y| [main_height.call(x, y), balcony_height.call(x, y)] }
+        # A tapered closure can end exactly on the other sheet within rounding.
+        pairs.each { |pair| pair[1] = pair[0] if (pair[0] - pair[1]).abs <= FloorOutline::EPS }
         differences = pairs.map { |main, balcony| main - balcony }
         next [] if differences.all? { |difference| difference.abs <= FloorOutline::EPS }
         if differences[0] * differences[1] < 0
