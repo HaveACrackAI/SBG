@@ -558,8 +558,31 @@ module SolidBuildingGroupBuild
           'Choose matching corners, then calculate and review alignment. Survey readiness is checked separately.'
         end
       end
-      dialog.add_action_callback('aiAssistPackets') do |_context,json|
-        handle(dialog,'aiStatus') { AIPacketAssist.start(dialog,model,normalize(JSON.parse(json))) }
+      dialog.add_action_callback('getAiAssistant') do |_context|
+        handle(dialog,'aiStatus') do
+          dialog.execute_script("window.receiveAiAssistant(#{JSON.generate(AIAssistant.info)})")
+          'Choose an installed AI assistant, then Save & Test AI.'
+        end
+      end
+      dialog.add_action_callback('saveAiAssistant') do |_context,json|
+        handle(dialog,'aiStatus') do
+          AIAssistant.save(JSON.parse(json))
+          dialog.execute_script("window.receiveAiAssistant(#{JSON.generate(AIAssistant.info)})")
+          'AI assistant preference saved.'
+        end
+      end
+      dialog.add_action_callback('testAiAssistant') do |_context,json|
+        handle(dialog,'aiStatus') do
+          result = AIAssistant.test(JSON.parse(json))
+          dialog.execute_script("window.receiveAiAssistant(#{JSON.generate(result)})")
+          result.fetch('message')
+        end
+      end
+      dialog.add_action_callback('aiAssistPackets') do |_context,json,assistant_json|
+        handle(dialog,'aiStatus') do
+          AIAssistant.save(JSON.parse(assistant_json)) unless assistant_json.to_s.empty?
+          AIPacketAssist.start(dialog,model,normalize(JSON.parse(json)))
+        end
       end
       dialog.add_action_callback('applyAIPackets') do |_context,json|
         handle(dialog,'aiStatus') { AIPacketAssist.apply(dialog,model,normalize(JSON.parse(json))) }

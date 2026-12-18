@@ -4,6 +4,7 @@ require 'open3'
 require 'fileutils'
 require 'securerandom'
 require 'digest'
+require_relative 'ai_assistant'
 
 module SolidBuildingGroupBuild
   module AIPacketAssist
@@ -18,14 +19,13 @@ module SolidBuildingGroupBuild
       engine = DrawingPacket.compatible_engine(packets['architectural'], packets['survey'])
       script = DrawingPacket.backend_script('ai_packet_runner.py', packets['architectural'])
       script = File.join(__dir__,'backend','ai_review','metric_runner.py') if engine == 'metric'
-      codex = Dir.glob(File.join(Dir.home,'AppData','Local','OpenAI','Codex','bin','*','codex.exe')).max_by { |path|File.mtime(path) }
-      raise 'Install Codex and sign in with ChatGPT before requesting AI assistance.' unless codex
+      provider, executable = AIAssistant.resolve
       python = DrawingPacket.send(:find_python)
       raise 'The SBG document reader is unavailable.' unless python
       id = SecureRandom.uuid
       saved_job = model.get_attribute(JobInfo::D,'job_info_json')
       model_path = model.path
-      root = File.join(JobInfo.output_folder, 'AI packet trials', id)
+      root = File.join(review_root(packets), 'AI packet trials', id)
       FileUtils.mkdir_p(root)
       request = File.join(root,'request.json')
       output = File.join(root,'result.json')
@@ -35,7 +35,7 @@ module SolidBuildingGroupBuild
       UI.stop_timer(@timer) if @timer
       @worker = Thread.new do
         begin
-          _stdout, stderr, status = Open3.capture3(python,script,request,output,'--codex',codex)
+          _stdout, stderr, status = Open3.capture3(child_environment(provider, python),python,script,request,output,'--codex',executable)
           raise "AI assistance failed: #{stderr.to_s[-1500..] || stderr}" unless status.success? && File.file?(output)
           @result = JSON.parse(File.read(output))
         rescue StandardError => error
@@ -61,7 +61,25 @@ module SolidBuildingGroupBuild
         end
       end
       @timer = timer
-      'AI review running in a separate session. You can leave this window open; original packets stay unchanged.'
+      "AI review running via #{provider.capitalize} in a separate session. Original packets stay unchanged."
+    end
+
+    def review_root(packets)
+      return JobInfo.output_folder unless JobInfo.company_defaults['output_folder'].to_s.strip.empty?
+      packet = packets.dig('architectural','packet_path').to_s
+      raise 'The imported drawing packet cache is unavailable. Reimport the drawings first.' unless File.file?(packet)
+      File.dirname(packet)
+    end
+
+    def child_environment(provider, python)
+      candidates = [ENV['SBG_POPPLER_BIN'],
+        File.join(__dir__,'runtime','poppler','Library','bin'),
+        File.expand_path('../poppler/Library/bin',File.dirname(python)),
+        File.expand_path('../native/poppler/Library/bin',File.dirname(python))]
+      poppler = candidates.compact.find { |path| File.file?(File.join(path,'pdftoppm.exe')) }
+      env = {'SBG_AI_PROVIDER'=>provider}
+      env['PATH'] = [poppler,ENV.fetch('PATH','')].join(File::PATH_SEPARATOR) if poppler
+      env
     end
 
     def apply(dialog, model, current)

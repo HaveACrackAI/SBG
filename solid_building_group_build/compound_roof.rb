@@ -1014,13 +1014,69 @@ module SolidBuildingGroupBuild
         unless edge_index == count - 1
           result << Geom::Point3d.new(following.first[0].mm, following.first[1].mm, points.first.z)
         end
-        if following.length == 2
+        if following.length == 2 && edge_index != count - 1
           connector_index = result.length - 1
           sources[connector_index] = nil
           result << Geom::Point3d.new(following.last[0].mm, following.last[1].mm, points.first.z)
         end
       end
       sources = sources.first(result.length)
+      # Unequal offsets at a split wall end add generated return connectors.
+      # At a concave corner those connectors can cross and enclose a clockwise
+      # internal loop. Keep the exterior boundary, not that overlapping walk;
+      # never reclassify a finite exposed span as a wall abutment to hide it.
+      corrected = false
+      loop do
+        xy = result.map { |point| [point.x.to_mm, point.y.to_mm] }
+        crossing = nil
+        xy.each_index do |i|
+          next unless sources[i].nil?
+          ((i + 2)...xy.length).each do |j|
+            next unless sources[j].nil?
+            next if i.zero? && j == xy.length - 1
+            a, b = xy[i], xy[(i + 1) % xy.length]
+            c, d = xy[j], xy[(j + 1) % xy.length]
+            u = [b[0] - a[0], b[1] - a[1]]
+            v = [d[0] - c[0], d[1] - c[1]]
+            denominator = u[0] * v[1] - u[1] * v[0]
+            next if denominator.abs <= 1.0e-9
+            q = [c[0] - a[0], c[1] - a[1]]
+            t = (q[0] * v[1] - q[1] * v[0]) / denominator
+            s = (q[0] * u[1] - q[1] * u[0]) / denominator
+            next unless t > 0 && t < 1 && s > 0 && s < 1
+            crossing = [i, j, [a[0] + t * u[0], a[1] + t * u[1]]]
+            break
+          end
+          break if crossing
+        end
+        break unless crossing
+        i, j, intersection = crossing
+        exterior = xy[0..i] + [intersection] + xy[(j + 1)..-1]
+        interior = [intersection] + xy[(i + 1)..j]
+        if FloorOutline.area(exterior) > 0 && FloorOutline.area(interior) < 0
+          next_xy = exterior
+          next_sources = sources[0..i] + sources[j..-1]
+        elsif FloorOutline.area(interior) > 0 && FloorOutline.area(exterior) < 0
+          next_xy = interior
+          next_sources = sources[i..j]
+        else
+          break # Not an internal offset loop; retain the normal rejection.
+        end
+        removed_sources = sources.compact - next_sources.compact
+        if (removed_sources & abutment_edges).any?
+          raise 'The roof eave overlap would remove a wall abutment edge'
+        end
+        result = next_xy.map { |x, y| Geom::Point3d.new(x.mm, y.mm, points.first.z) }
+        sources = next_sources
+        corrected = true
+      end
+      if corrected
+        original = FloorOutline.validate(points.map { |point| [point.x.to_mm, point.y.to_mm] })
+        candidate = FloorOutline.validate(result.map { |point| [point.x.to_mm, point.y.to_mm] })
+        # Check complete coverage, including edges, not just corner samples.
+        missing = FloorOutline.subtract(FloorOutline.triangles(original), FloorOutline.triangles(candidate)).sum { |part| FloorOutline.area(part).abs }
+        raise 'The roof eave offset leaves part of the wall footprint uncovered' if missing > 0.01
+      end
       validate_points!(result)
       [result, sources]
     end
@@ -2183,6 +2239,7 @@ module SolidBuildingGroupBuild
       })
       classified = finished_generated_return_roles(parameters.merge(geometry))
       geometry = geometry.merge(classified.select { |key, _| %w[abutment_edges abutment_wall_pids generated_return_wall_roles].include?(key) })
+      geometry[RoofEaveLengths::MANUAL_BOUNDARIES]=RoofEaveLengths.remapped_manual_boundaries(parameters,parameters.merge(geometry)) if parameters.key?(RoofEaveLengths::MANUAL_BOUNDARIES)
       layout = detect_stepped_abutment_layout(wall_points, geometry)
       return parameters['stepped_abutment_layout'] ? geometry.merge('stepped_abutment_layout' => nil) : geometry unless layout
       # The editor must rebuild from the trace before reapplying the saved cuts.
@@ -3361,7 +3418,7 @@ module SolidBuildingGroupBuild
         'abutment_edges' => abutments.uniq.sort,
         'exposed_abutment_edges' => exposed.uniq.sort
       )
-      [update, state]
+      [RoofEaveLengths.manual_boundary_update(parameters,update,index), state]
     end
 
     def square_exposed_balcony_end_update(parameters, index)
@@ -5047,6 +5104,16 @@ module SolidBuildingGroupBuild
       equations.reject! { |a, b, _c| a.abs < 1.0e-9 && b.abs < 1.0e-9 }
       equations.uniq! { |a, b, c| normalised_equation(a, b, c) }
 
+      # A finite edge distance is a maximum of affine components, not a
+      # collection of independent planes. Comparing components that cannot
+      # both attain their own distance maximum only adds irrelevant cuts.
+      # Keep the established route for weighted and stepped representations.
+      if inactive_edges && !inactive_edges.empty? && !offsets &&
+          !points.instance_variable_get(:@stepped_abutment_points)
+        feasible = feasible_distance_equations(points, inactive_edges)
+        equations.select! { |a, b, c| feasible[normalised_equation(a, b, c)] }
+      end
+
       z = points.first.z
       equations.each do |equation|
         clipped_line_segments(equation, points).each do |first, second|
@@ -5071,6 +5138,56 @@ module SolidBuildingGroupBuild
         forms << [0.0, -1.0, y]
       end
       forms
+    end
+
+    def feasible_distance_equations(points, inactive)
+      groups = points.each_index.filter_map do |index|
+        next if inactive.include?(index)
+        a, b = points[index], points[(index + 1) % points.length]
+        xmin, xmax = [a.x.to_mm, b.x.to_mm].minmax
+        ymin, ymax = [a.y.to_mm, b.y.to_mm].minmax
+        [[-1.0, 0.0, xmin], [1.0, 0.0, -xmax],
+         [0.0, -1.0, ymin], [0.0, 1.0, -ymax]]
+      end
+      roof_corner_distances(points, inactive).each do |x, y, _index, distance|
+        groups << [[1.0, 0.0, -x + distance], [-1.0, 0.0, x + distance],
+                   [0.0, 1.0, -y + distance], [0.0, -1.0, y + distance]]
+      end
+      terms = groups.flat_map { |group| group.map { |form| [form, group] } }
+      accepted = {}
+      terms.combination(2) do |(a, ga), (b, gb)|
+        equation = a.zip(b).map { |u, v| u - v }
+        next if equation[0].abs < 1.0e-9 && equation[1].abs < 1.0e-9
+        key = normalised_equation(*equation)
+        next if accepted[key]
+        constraints = ga.map { |other| a.zip(other).map { |u, v| u - v } } +
+          gb.map { |other| b.zip(other).map { |u, v| u - v } }
+        accepted[key] = clipped_line_segments(equation, points).any? do |first, last|
+          low, high = 0.0, 1.0
+          dx, dy = last[0] - first[0], last[1] - first[1]
+          constraints.each do |x, y, constant|
+            initial = x * first[0] + y * first[1] + constant
+            change = x * dx + y * dy
+            if change.abs < 1.0e-9
+              high = -1.0 if initial < -1.0e-7
+            elsif change.positive?
+              low = [low, -initial / change].max
+            else
+              high = [high, -initial / change].min
+            end
+            break if high < low - 1.0e-9
+          end
+          high >= low - 1.0e-9
+        end
+      end
+      # Preserve the original ordinate and vertex-ray domain partitions.
+      points.each do |point|
+        x, y = point.x.to_mm, point.y.to_mm
+        [[1, 0, -x], [0, 1, -y], [1, 1, -x - y], [1, -1, -x + y]].each do |equation|
+          accepted[normalised_equation(*equation)] = true
+        end
+      end
+      accepted
     end
 
     def precise_partition_cells(points, inactive_edges = nil)
