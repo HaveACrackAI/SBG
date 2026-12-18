@@ -1,3 +1,34 @@
+# SBG 2.6.46 - AI assistant choice and wall splitting
+
+Project Setup now offers Auto, Codex, Claude, Gemini and Custom AI assistants,
+with saved selection and a Save & Test CLI check. Windows executable and command
+wrappers are supported. AI review can use the existing drawing-packet cache
+when no output folder is configured. Existing packet and geometry validation,
+source checks and explicit candidate Apply remain in place.
+
+Codex detection and Save & Test were verified in the installed SketchUp extension.
+Claude/Gemini transport and validation were checked with synthetic responses;
+authenticated reviews with those services remain unverified. Install and sign
+in to the chosen CLI separately. Custom adapters must accept prompts on stdin
+and return the requested JSON on stdout. Running a review sends selected packet
+data and drawing images to the chosen service. Save & Test only checks the CLI.
+
+This update also includes the previously accepted internal/external Split Wall
+tool and finite/manual roof-abutment preparation corrections since 2.6.42.
+Opening hosts and offsets are preserved when splitting supported walls. The
+accepted dual-roof framing comparison was regenerated for the roof corrections
+and matched the baseline. Existing timber construction and validations remain.
+
+Australian/US base libraries, personal-library preservation, setup, MIT code
+licence and supplier notices are unchanged. No personal database, company
+defaults, logo, client model or private repository history is included.
+
+Verified host: SketchUp 2026 on Windows. Other host releases, macOS and complete
+fresh-machine PDF/OCR dependency discovery remain unverified. Review assemblies
+for the project before construction; these checks are not structural certification.
+
+---
+
 # SBG 2.6.42 - roof editing and framing update
 
 This update includes the accepted manual takeover/resume control in the existing

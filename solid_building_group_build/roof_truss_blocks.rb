@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 require 'json'
+require_relative 'roof_measured_sections'
+require_relative 'roof_upper_setout'
+require_relative 'roof_upper_support'
 
 # Truss arrangement only: section geometry and existing member builders share one owner.
 module SolidBuildingGroupBuild
@@ -594,6 +597,10 @@ module SolidBuildingGroupBuild
     walls=Array(parameters['abutment_edges'])
     connected=connected_wall_section_plan(parameters,network)
     return connected if connected
+    unless walls.one?
+      measured=MeasuredRoofSections.try_prepare(parameters,network)
+      return measured if measured
+    end
     raise 'Manual end planning requires one wall and no combined gable/insert' unless walls.one? &&
       %w[gable_edges insert_gables].all? { |key| Array(parameters[key]).empty? } && !parameters['stepped_abutment_layout']
     candidate=plan(parameters,network)
@@ -1951,7 +1958,7 @@ module SolidBuildingGroupBuild
         next unless outside || stock
         outside=stock.last if stock
         endpoint=ends.each_index.max_by{|i|ends[i].zip(outside).sum{|a,b|(a-b)**2}}
-        fits[[endpoint,receiver.persistent_id]]=[receiver,stock ? stock.first : abutment_terminal_plane(part,receiver,outside,solver::D)]
+        fits[[endpoint,receiver.persistent_id]]=[receiver,stock ? stock.first : RoofTerminalReceiverHandoff.resolve(self,part,receiver,outside,solver::D,parameters)]
       end
       fits.each_value{|receiver,plane|clip_member(part,plane)}
       part.set_attribute(solver::D,'terminal_receiver_pids_json',fits.values.map{|receiver,_plane|receiver.persistent_id}.to_json)
@@ -1968,7 +1975,7 @@ module SolidBuildingGroupBuild
       primary_receivers.each do |receiver|
         outside=incoming_hip_end(part,receiver,solver::D) || board_terminal_receiver(part,receiver,solver::D)
         stock=outside ? nil : abutment_stock_terminal_fit(part,receiver,solver::D)
-        clip_member(part,outside ? abutment_terminal_plane(part,receiver,outside,solver::D) : stock.first) if outside || stock
+        clip_member(part,outside ? RoofTerminalReceiverHandoff.resolve(self,part,receiver,outside,solver::D,parameters) : stock.first) if outside || stock
       end
     end
   end
@@ -2953,7 +2960,9 @@ module SolidBuildingGroupBuild
         part.set_attribute(solver::D,'member_role','vertical_cripple') if part
       end
     end
-    build_wall_terminal_webs(solver,frame,parameters,profile,material,tops,bottom) unless Array(profile[:wall_terminals]).empty?
+    closing=Array(profile[:finite_closing_terminals])
+    post_profile=closing.empty? ? profile : profile.merge(wall_terminals:Array(profile[:wall_terminals])+closing)
+    build_wall_terminal_webs(solver,frame,parameters,post_profile,material,tops,bottom,terminal_hips:all_hips) unless Array(post_profile[:wall_terminals]).empty?
     frame.set_attribute(solver::D,'role','roof_truss');frame.set_attribute(solver::D,'layout',family)
     frame.set_attribute(solver::D,'profile_family',profile[:truncated] ? 'truncated' : 'full_valley')
     frame.set_attribute(solver::D,'requires_engineering_review',true)
@@ -3189,7 +3198,7 @@ module SolidBuildingGroupBuild
     [a,b]
   end
 
-  def build_wall_terminal_webs(solver,frame,p,profile,material,tops,bottom)
+  def build_wall_terminal_webs(solver,frame,p,profile,material,tops,bottom,terminal_hips: [])
     axis=profile[:axis];across=1-axis;station=profile[:bottom].first[axis]
     width=Float(p.fetch('member_width_mm',45));web=Float(p.fetch('web_depth_mm',90));depth=Float(p.fetch('truss_chord_depth_mm',140))
     lower=profile[:bottom].first[2]+depth/2
@@ -3197,6 +3206,9 @@ module SolidBuildingGroupBuild
     profile[:wall_terminals].each do |terminal|
       side=terminal[:side]==:min ? 1 : -1
       u=terminal[:coordinate]+side*(web/2+2)
+      if Array(profile[:finite_closing_terminals]).include?(terminal) && terminal.key?(:web_center_mm)
+        u=RoofFiniteTerminalHandoff.verified_center(profile,terminal,p,terminal_hips)
+      end
       raise 'Wall terminal cannot fit its complete end web' unless u.between?(*profile[:bottom].map{|point|point[across]}.minmax)
       point=[0.0,0.0,lower];point[axis]=station;point[across]=u
       receivers=tops.filter_map do |part|
@@ -3272,6 +3284,7 @@ module SolidBuildingGroupBuild
       limit=[projected,length].min
       next unless limit>=spacing
       stations=controlled_creeper_stations(solver,parameters,limit,eave,direction,axis)
+      stations=RoofUpperSetout.creeper_stations(solver,parameters,stations,eave,peak,direction,axis,girder,drop,lower,hip,limit) if parameters['_measured_section_handoff']
       stations.each do |distance|
         start=[eave[0]+direction[0]*distance,eave[1]+direction[1]*distance,eave[2]-drop]
         next if (start[axis]-eave[axis])*inward>body_limit+0.1
@@ -3999,9 +4012,20 @@ module SolidBuildingGroupBuild
     frames=root.entities.grep(Sketchup::Group).select{|group|group.get_attribute(solver::D,'supporting_section') && group.get_attribute(solver::D,'layout')=='valley_overbuild_truss'}
     frames.each do |frame|
       parent=frame.get_attribute(solver::D,'supporting_section')
-      parents=[blocks.fetch(parent)]+frames.select{|candidate|candidate!=frame && candidate.get_attribute(solver::D,'section_id')==parent}
+      raw=frame.get_attribute(solver::D,'receiver_section_ids_json')
+      if raw
+        receiver_ids=JSON.parse(raw)
+        raise 'Saved upper receiver union is invalid' unless receiver_ids.is_a?(Array)&&!receiver_ids.empty?&&receiver_ids.uniq==receiver_ids&&receiver_ids.include?(parent)&&receiver_ids.all?{|id|id.is_a?(Integer)&&blocks.key?(id)}
+        parents=receiver_ids.map{|id|blocks.fetch(id)}
+      else
+        parents=[blocks.fetch(parent)]+frames.select{|candidate|candidate!=frame && candidate.get_attribute(solver::D,'section_id')==parent}
+      end
       receivers=parents.flat_map{|group|solver.descendant_member_groups(group).map(&:last)}.select{|part|part.name.match?(/top chord/i)}
-      receivers+=upper_receivers.select{|part|part.get_attribute(solver::D,'supporting_section')==parent}
+      receivers+=if raw
+        upper_receivers.select{|part|receiver_ids.include?(part.get_attribute(solver::D,'supporting_section'))}
+      else
+        upper_receivers.select{|part|part.get_attribute(solver::D,'supporting_section')==parent}
+      end
       solver.descendant_member_groups(frame).map(&:last).select{|part|part.name=='Inclined valley side board'}.each do |board|
         contacts=receivers.filter_map do |receiver|
           planes=member_planes(receiver)
@@ -4044,8 +4068,11 @@ module SolidBuildingGroupBuild
 
   def build_regional_layered_sections(solver,root,parameters,network,material,plan,topology)
     fields=plan.fetch(:fields);blocks={};tops={};hips={};count=0
+    measured=plan[:measured_upper_handoff]==true
+    RoofUpperDomains.validate_capability!(plan,parameters.fetch('_abutment_physical_parameters',parameters)) if measured
     local=parameters.merge('_regional_wall_run'=>true,'_regional_primary_restoration'=>!!plan[:regional_primary_restoration],'_abutment_physical_network'=>network,'_abutment_section_fields'=>fields,
       '_abutment_upper_receivers'=>[],'_abutment_bearing_courses'=>[])
+    local=local.merge('_measured_section_handoff'=>true) if measured
     width=Float(parameters.fetch('member_width_mm',45));depth=Float(parameters.fetch('truss_chord_depth_mm',140))
     pitch=Float(parameters.fetch('pitch_degrees')).degrees;drop=depth/(2*Math.cos(pitch))+solver.roof_frame_seating_mm(parameters)
     owned=fields.flat_map{|field|Array(field[:hip_courses]).map(&:last)}
@@ -4113,9 +4140,15 @@ module SolidBuildingGroupBuild
     end
     fit_abutment_high_hip_ends(solver,root,local)
     all_hips=(hips.values.flatten+upper).uniq
+    if measured
+      selection=RoofUpperSetout.solve(plan:plan,parameters:local,network:network,primary_root:root,outer_operation_owned:true,support_certifier:RoofUpperSupport.method(:certify))
+      raise 'Measured upper handoff lacks complete actual-stock support certification' unless selection[:complete_layout_certified]
+      plan=selection.fetch(:plan);fields=plan.fetch(:fields)
+      local=local.merge('_abutment_section_fields'=>fields)
+    end
     fields.each do |field|
       next if field[:tail_infill]
-      regions=Array(field[:regional_parent_regions])+Array(field[:overbuild_regions])
+      regions=measured ? field.fetch(:upper_course_relations) : Array(field[:regional_parent_regions])+Array(field[:overbuild_regions])
       regions.each do |region|
         parent=fields.find{|candidate|candidate[:id]==region[:parent_id]}
         raise 'Regional upper course has no actual parent section' unless parent
@@ -4128,11 +4161,14 @@ module SolidBuildingGroupBuild
           finite=[ [rect[:min][cross],parent[:virtual_min][cross]+parent_run].max,
             [rect[:max][cross],parent[:virtual_max][cross]-parent_run].min ]
           next [] if finite.last-finite.first<=0.1
-          competitors=field[:regional_closed_return_ownership] ? fields : [field,parent]
-          valley_ranges(field,parent,competitors,axis,station,minimum,bounds:finite).flat_map do |left,right|
+          competitors=(field[:regional_closed_return_ownership] || measured) ? fields : [field,parent]
+          valley_ranges(field,parent,competitors,axis,station,minimum,bounds:finite,global_ownership:measured).flat_map do |left,right|
             next [] if right-left<=0.1
-            profile=full_valley_profile(solver,p,field,parent,axis,station,left+1,right-1)
-            profile ? regional_profile_rows(profile,p,[rect],reject_corner:true) : []
+            inset=measured ? 0.0 : 1.0
+            profile=full_valley_profile(solver,p,field,parent,axis,station,left+inset,right-inset)
+            profile=RoofFiniteTerminalHandoff.decorate(profile,p,field,axis,station,left+inset,right-inset,seating:solver.roof_frame_seating_mm(p),relation:region) if profile && measured
+            rows=profile ? regional_profile_rows(profile,p,[rect],reject_corner:true) : []
+            measured ? rows.map{|row|RoofFiniteTerminalHandoff.prepare(row,p,all_hips)} : rows
           end
         end
         connected_corner=field.dig(:measured_source,:source)==:corner_source_reflection
@@ -4147,10 +4183,16 @@ module SolidBuildingGroupBuild
           corners=local.fetch('_abutment_physical_parameters').fetch('perimeter_mm').map{|point|point[axis]}
           corners+=[field[:virtual_min][axis]+half,field[:virtual_max][axis]-half]
           breaks=corners.flat_map{|station|[station-width/2-2,station,station+width/2+2]}
-        elsif field[:regional_closed_return_ownership]
+        elsif (field[:regional_closed_return_ownership] || measured)
           breaks=regional_closed_return_setout_breaks(fields,network,axis,width)
         end
-        stations=if field[:regional_closed_return_ownership]
+        stations=if measured
+          selected=region.fetch(:selected_upper_stations)
+          raise 'Measured upper setout must be finite sorted unique stations' unless selected.is_a?(Array)&&selected.all?{|v|v.is_a?(Numeric)&&v.finite?}&&selected==selected.sort&&selected.uniq==selected
+          raise 'Measured upper setout lost full stock bounds or spacing' unless selected.all?{|v|v>=lo-1e-6&&v<=hi+1e-6}&&selected.each_cons(2).all?{|a,b|b-a<=spacing+1e-6&&b-a>=width+2-1e-6}
+          raise 'Measured selected upper profile no longer fits unchanged stock rules' unless selected.all?{|station|fits.call(station)}
+          selected
+        elsif field[:regional_closed_return_ownership]
           regional_closed_return_fitted_stations(lo,hi,spacing,width,breaks:breaks,&fits)
         else
           regional_fitted_stations(lo,hi,spacing,breaks:breaks,&fits)
@@ -4170,11 +4212,18 @@ module SolidBuildingGroupBuild
           next
         end
         stations.each do |station|
-          profiles.call(station).each do |profile|
+          construction_profiles=profiles.call(station)
+          raise 'Measured upper station lost its witnessed complete profile' if measured&&construction_profiles.empty?
+          construction_profiles.each do |profile|
             frame=build_full_profile(solver,root,p,profile,material,'valley_overbuild_truss',"Regional upper course #{field[:id]+1}",
               receivers:tops.fetch(field[:id]),hips:hips.fetch(field[:id]),all_hips:all_hips,require_web:false)
+            raise 'Measured upper builder rejected its witnessed complete family' if measured&&!frame
             next unless frame
             frame.set_attribute(solver::D,'section_id',field[:id]);frame.set_attribute(solver::D,'supporting_section',parent[:id])
+            if measured
+              frame.set_attribute(solver::D,'receiver_section_ids_json',region.fetch(:receiver_section_ids).to_json)
+              frame.set_attribute(solver::D,'receiver_plane_json',region.fetch(:receiver_plane).to_json)
+            end
             frame.set_attribute(solver::D,'regional_parent_rect_json',rect.to_json);count+=1
           end
         end
@@ -4576,7 +4625,7 @@ module SolidBuildingGroupBuild
     end
   end
 
-  def valley_ranges(field,parent,fields,axis,station,minimum,bounds: nil)
+  def valley_ranges(field,parent,fields,axis,station,minimum,bounds: nil,global_ownership: false)
     across=1-axis
     return [] unless station.between?(*receiving_bounds(parent,axis))
     first=[field[:virtual_min][across],receiving_bounds(parent,across).first].max
@@ -4596,7 +4645,7 @@ module SolidBuildingGroupBuild
     end
     sections.each do |section|
       next unless section[:regional_role]
-      if field[:regional_closed_return_ownership]
+      if (field[:regional_closed_return_ownership] || global_ownership)
         # A competing source supplies breaks only in its own finite reference.
         next unless station.between?(section[:virtual_min][axis],section[:virtual_max][axis])
         lo=[first,section[:virtual_min][across]].max;hi=[last,section[:virtual_max][across]].min
@@ -4618,7 +4667,7 @@ module SolidBuildingGroupBuild
       lo=a;hi=b
       sections.reject{|other|other==field}.each do |other|
         next unless height(other,*xy.call(middle))
-        if field[:regional_closed_return_ownership] && other!=parent
+        if (field[:regional_closed_return_ownership] || global_ownership) && other!=parent
           own=height(field,*xy.call(middle));competing=height(other,*xy.call(middle))
           if (own-competing).abs<=1.0e-6 && (owns_shared_plane?(field,other,xy.call(middle)) || owns_shared_plane?(other,field,xy.call(middle)))
             next if owns_shared_plane?(field,other,xy.call(middle))
@@ -4626,7 +4675,7 @@ module SolidBuildingGroupBuild
           end
         end
         endpoints=[a,b].map{|u|[height(field,*xy.call(u)),height(other,*xy.call(u))]}
-        raise 'Closed-return source interval crosses an unresolved height boundary' if field[:regional_closed_return_ownership] && endpoints.flatten.any?(&:nil?)
+        raise 'Closed-return source interval crosses an unresolved height boundary' if (field[:regional_closed_return_ownership] || global_ownership) && endpoints.flatten.any?(&:nil?)
         start=endpoints.first[0]-endpoints.first[1]-minimum
         finish=endpoints.last[0]-endpoints.last[1]-minimum
         if start<0 && finish<0

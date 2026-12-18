@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import time
+from ai_provider_cli import run_review
 from ai_packet_geometry import prepare_sources, check_geometry, extracted_dimensions, refresh_callouts
 
 
@@ -320,7 +321,7 @@ def run(request_path, output_path, codex):
         response_path = root / ('assistant-response.json' if attempt == 0 else 'assistant-response-retry.json')
         command[command.index('--output-last-message')+1] = str(response_path)
         with (root / ('assistant-run.log' if attempt == 0 else 'assistant-retry.log')).open('w', encoding='utf-8') as log:
-            process = subprocess.run(command, input=prompt, text=True, encoding='utf-8',
+            process = run_review(command, input=prompt, text=True, encoding='utf-8',
                 errors='replace', stdout=log, stderr=log,
                 timeout=max(1,900-(time.monotonic()-started)), creationflags=flags)
         if process.returncode or not response_path.is_file():

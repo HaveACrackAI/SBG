@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'digest'
+
 module SolidBuildingGroupBuild
   # Eave editing retains round-trip settings; framing uses the current roof.
   module RoofEaveLengths
@@ -329,7 +331,102 @@ module SolidBuildingGroupBuild
       end
     end
 
+    MANUAL_BOUNDARIES = 'manual_abutment_boundaries'.freeze
+
+    def manual_boundary_geometry(parameters)
+      Digest::SHA256.hexdigest(JSON.generate(parameters.values_at('perimeter_mm','wall_footprint_mm','perimeter_source_edges')))
+    end
+
+    def manual_boundary_record(parameters,index,prior)
+      polygon=parameters.fetch('perimeter_mm');trace=parameters.fetch('wall_footprint_mm');sources=parameters.fetch('perimeter_source_edges')
+      raise 'Manual abutment has no unique traced source edge' unless index.is_a?(Integer) && index.between?(0,polygon.length-1) && sources.length==polygon.length && sources[index].is_a?(Integer) && sources[index].between?(0,trace.length-1)
+      source=sources[index];edge=[polygon[index],polygon[(index+1)%polygon.length]];datum=[trace[source],trace[(source+1)%trace.length]]
+      raise 'Manual abutment requires finite traced geometry' unless (edge+datum).all?{|point|point.is_a?(Array) && point.length==3 && point.all?{|value|value.is_a?(Numeric) && value.finite?}}
+      dx=datum.last[0]-datum.first[0];dy=datum.last[1]-datum.first[1];length=Math.hypot(dx,dy)
+      raise 'Manual abutment has no complete traced datum' unless length>0.1 && edge.all?{|point|((point[0]-datum.first[0])*dy-(point[1]-datum.first[1])*dx).abs/length<=0.1 && (point[2]-datum.first[2]).abs<=0.1}
+      spans=edge.map{|point|((point[0]-datum.first[0])*dx+(point[1]-datum.first[1])*dy)/length}.minmax
+      raise 'Manual abutment does not overlap its traced source' unless [spans.last,length].min-[spans.first,0.0].max>0.1
+      value=Float(prior);raise 'Manual abutment has invalid saved eave evidence' unless value.finite? && value.between?(0.0,2000.0)
+      {'kind'=>'manual_inactive_boundary','version'=>1,'tool'=>'wall_abutment','source_edge'=>source,'edge_mm'=>edge.map(&:dup),
+        'trace_edge_mm'=>datum.map(&:dup),'prior_eave_mm'=>value,'geometry_sha256'=>manual_boundary_geometry(parameters)}
+    end
+
+    def valid_manual_boundary?(parameters,index,record)
+      return false unless record.is_a?(Hash) && record['kind']=='manual_inactive_boundary' && record['version']==1 && record['tool']=='wall_abutment' && Array(parameters['abutment_edges']).include?(index)
+      return false unless Array(parameters.fetch('abutment_wall_pids',{})[index.to_s] || parameters.fetch('abutment_wall_pids',{})[index]).empty?
+      return false if parameters[REFERENCE] || parameters['stepped_abutment_layout'] || parameters['square_exposed_balcony_end'] || parameters[WEIGHTS]
+      manual_boundary_record(parameters,index,record.fetch('prior_eave_mm'))==record
+    rescue ArgumentError,KeyError,IndexError,TypeError,NoMethodError,RuntimeError
+      false
+    end
+
+    def valid_manual_boundaries?(parameters)
+      return true unless parameters.key?(MANUAL_BOUNDARIES)
+      records=parameters[MANUAL_BOUNDARIES]
+      records.is_a?(Hash) && records.all?{|key,record|key.is_a?(String) && key==Integer(key).to_s && valid_manual_boundary?(parameters,Integer(key),record)}
+    rescue ArgumentError,TypeError
+      false
+    end
+
+    def remapped_manual_boundaries(parameters,update)
+      records=parameters[MANUAL_BOUNDARIES] || {};raise 'Invalid manual abutment provenance collection' unless records.is_a?(Hash)
+      raise 'Stale manual abutment provenance; no roof was changed' unless valid_manual_boundaries?(parameters)
+      return {} if update[REFERENCE] || update['stepped_abutment_layout'] || update['square_exposed_balcony_end'] || update[WEIGHTS]
+      result={}
+      records.each do |key,record|
+        index=Integer(key);raise 'Stale manual abutment provenance; no roof was changed' unless valid_manual_boundary?(parameters,index,record)
+        candidates=Array(update['perimeter_source_edges']).each_index.select{|i|update['perimeter_source_edges'][i]==record['source_edge'] && Array(update['abutment_edges']).include?(i)}
+        next unless candidates.one?
+        target=candidates.first
+        trace=update.fetch('wall_footprint_mm');source=record.fetch('source_edge')
+        next unless [trace[source],trace[(source+1)%trace.length]]==record.fetch('trace_edge_mm')
+        next unless Array(update.fetch('abutment_wall_pids',{})[target.to_s] || update.fetch('abutment_wall_pids',{})[target]).empty?
+        begin;result[target.to_s]=manual_boundary_record(update,target,record.fetch('prior_eave_mm'));rescue ArgumentError,KeyError,IndexError,TypeError,RuntimeError;end
+      end
+      result
+    end
+
+    def manual_boundary_update(parameters,update,index)
+      return update unless parameters.key?(MANUAL_BOUNDARIES) ||
+        (Array(update['abutment_edges']).include?(index) && Array(update.fetch('abutment_wall_pids',{})[index.to_s] || update.fetch('abutment_wall_pids',{})[index]).empty?)
+      records=remapped_manual_boundaries(parameters,update)
+      if Array(update['abutment_edges']).include?(index) && Array(update.fetch('abutment_wall_pids',{})[index.to_s] || update.fetch('abutment_wall_pids',{})[index]).empty? &&
+        !update['stepped_abutment_layout'] && !update['square_exposed_balcony_end'] && !update[WEIGHTS]
+        prior=update.fetch(SAVED_LENGTHS,{}).fetch(index.to_s){parameters.fetch(SAVED_LENGTHS,{}).fetch(index.to_s){CompoundRoof.selected_eave_projection(parameters,index)}}
+        records[index.to_s]=manual_boundary_record(update,index,prior)
+      end
+      records.empty? ? update.reject{|key,_|key==MANUAL_BOUNDARIES} : update.merge(MANUAL_BOUNDARIES=>records)
+    end
+
+    # The existing tool's inverse and forward operations witness legacy intent;
+    # absence of a physical owner is never itself admission evidence.
+    def manual_boundary_framing_parameters(parameters)
+      records=parameters[MANUAL_BOUNDARIES] || {};raise 'Invalid manual abutment provenance collection' unless records.is_a?(Hash)
+      raise 'Stale manual abutment provenance; framing was not changed' unless valid_manual_boundaries?(parameters)
+      result=records.dup
+      unless parameters[REFERENCE] || parameters['stepped_abutment_layout'] || parameters['square_exposed_balcony_end'] || parameters[WEIGHTS]
+        Array(parameters['abutment_edges']).each do |index|
+          next unless Array(parameters.fetch('abutment_wall_pids',{})[index.to_s] || parameters.fetch('abutment_wall_pids',{})[index]).empty? && !records.key?(index.to_s)
+          prior=parameters.fetch(SAVED_LENGTHS,{})[index.to_s]
+          next unless prior.is_a?(Numeric) && prior.finite? && prior>0.1 && prior<=2000 && !Array(parameters['exposed_abutment_edges']).include?(index)
+          eave,_=wall_abutment_geometry_update(parameters,index)
+          restored,_=wall_abutment_geometry_update(eave,index)
+          a=parameters.fetch('perimeter_mm');b=restored.fetch('perimeter_mm')
+          exact=a.length==b.length && a.zip(b).all?{|first,last|first.zip(last).all?{|x,y|(x-y).abs<=1e-6}} &&
+            %w[perimeter_source_edges wall_footprint_mm abutment_edges exposed_abutment_edges abutment_wall_pids].all?{|key|parameters[key]==restored[key]}
+          next unless exact
+          result[index.to_s]=manual_boundary_record(parameters,index,prior)
+        end
+      end
+      result.empty? ? parameters : parameters.merge(MANUAL_BOUNDARIES=>result)
+    end
+
     def wall_abutment_update(parameters, index)
+      update,state=wall_abutment_geometry_update(parameters,index)
+      [manual_boundary_update(parameters,update,canonical_eave_index(parameters,index)),state]
+    end
+
+    def wall_abutment_geometry_update(parameters, index)
       index=canonical_eave_index(parameters,index)
       if parameters[REFERENCE] && parameters['stepped_abutment_layout']
         return paired_role_update(parameters,index,:wall)
@@ -684,6 +781,13 @@ module SolidBuildingGroupBuild
     end
 
     def reconcile_update(parameters, update, operation)
+      if parameters.key?(MANUAL_BOUNDARIES) && update.key?(MANUAL_BOUNDARIES)
+        if update[MANUAL_BOUNDARIES]==parameters[MANUAL_BOUNDARIES] && manual_boundary_geometry(parameters)!=manual_boundary_geometry(update)
+          update=update.merge(MANUAL_BOUNDARIES=>remapped_manual_boundaries(parameters,update))
+        else
+          raise 'Stale manual abutment provenance; no roof was changed' unless valid_manual_boundaries?(update)
+        end
+      end
       return update if operation=='SBG change compound roof eave'
       edge_role_change=['SBG change compound roof wall abutment','SBG change compound roof exposed abutment'].include?(operation)
       paired=edge_role_change && update[REFERENCE] && update.key?('eave_reference_network') && update['eave_reference_network'].nil?
@@ -770,6 +874,7 @@ module SolidBuildingGroupBuild
     end
 
     def framing_inputs(parameters)
+      parameters=manual_boundary_framing_parameters(parameters)
       result=parameters.reject { |key,_| ((REFERENCE_KEYS-[WEIGHTS])+[SAVED_LENGTHS,SAVED_CONTROLS]).include?(key) }
       if parameters[WEIGHTS]
         validated_surface_offsets(parameters)

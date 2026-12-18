@@ -1172,8 +1172,8 @@ module SolidBuildingGroupBuild
       choice=UI.inputbox(['Spanner action'],[ACTIONS.keys.first],[ACTIONS.keys.join('|')],'SBG Spanner')
       return unless choice
       if ACTIONS.fetch(choice.first) == :split
-        require_relative 'roof_step_split'
-        Sketchup.active_model.select_tool(RoofStepSplit::Tool.new)
+        require_relative 'wall_split'
+        Sketchup.active_model.select_tool(WallSplit::Tool.new)
         return
       end
       Sketchup.active_model.select_tool(Tool.new(ACTIONS.fetch(choice.first)))
